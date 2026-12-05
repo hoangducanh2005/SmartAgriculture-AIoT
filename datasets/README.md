@@ -43,7 +43,7 @@ Manifest được sinh bằng:
 | `TEST/` | 239 `.jpg` | 237 | — |
 | gốc | — | — | `train_labels.csv`, `test_labels.csv`, `README.md`, `LICENSE.txt` |
 
-### Quan sát cần xử lý ở P1.3 (chưa kết luận)
+### Quan sát ban đầu từ P1.2 (đã được audit P1.3 giải thích — xem `experiments/data-audit/report.md`)
 
 - Số file ảnh ≠ số file `.xml` ở cả TRAIN (2.364 vs 2.356) và TEST (239 vs 237); tổng file ảnh 2.603 trong khi README upstream nêu "2,598 data points". Audit phải đối chiếu ảnh ↔ XML ↔ CSV thay vì giả định.
 - 7 file TRAIN có ký tự `?`, `=`, `&` trong tên; cần resolve đường dẫn cẩn thận và sinh tên ổn định khi convert (không đổi tên trong raw).

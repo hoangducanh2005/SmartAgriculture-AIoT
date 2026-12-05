@@ -26,6 +26,9 @@ models/*
 # Ultralytics default weights_dir resolves to <repo>/weights
 weights/
 
+# --- Audit previews are derived from dataset images: not committed (redistribution needs approval) ---
+experiments/data-audit/previews/
+
 # --- Training / evaluation runs (large); small reports under experiments/ are committed ---
 runs/
 experiments/smoke/

@@ -15,12 +15,19 @@
 - `datasets/README.md`: provenance, attribution, reproduce commands, raw file counts, open observations for P1.3.
 - `docs/CV-PIPELINE.md` §3: added `make_raw_manifest.py`, requirement files, manifest and env report paths to the P1 contract list.
 
+### Added — P1.3 Data audit (2026-12-05)
+- `cv/scripts/plantdoc_annotations.py` (CSV/VOC parsing, safe XML, reconciliation, box validation), `cv/scripts/image_checks.py` (full decode, EXIF, sha256, pHash/dHash), `cv/scripts/audit_dataset.py` (orchestration, report, previews). Read-only; every file read is checked against the P1.2 manifest sha256 (5,198 files verified).
+- `experiments/data-audit/{report.md, stats.json, issues.csv, images.csv, near-duplicates.csv}` generated from snapshot `4730a233`, seed 42, runtime ~54 s. `previews/` (27 contact sheets) generated but git-ignored (derived dataset images).
+- `experiments/data-audit/visual-review.md`: agent visual inspection of 88 preview tiles (not an expert review).
+- Measured findings: 2,603 images all decode (TRAIN 2,364 / TEST 239); CSV↔XML identical for 2,341 TRAIN / 236 TEST images; CSV `filename` column follows the XML `<filename>` field, producing 3 orphan CSV names and 1 CSV/XML conflict (`Early-blight.jpg`); 35 blocker / 133 warning / 166 info findings; 11 exact-duplicate image groups across TRAIN/TEST plus further pHash-0 cross-split pairs; 31 pHash-0 pairs carry different labels (incl. tomato vs potato, early vs late blight); 24 images in TRAIN+TEST have EXIF rotation with labels in the stored frame, 5 with labels in the rotated frame; 9 raw tomato labels, every one with < 20 TEST images; `Tomato two spotted spider mites leaf` has 2 TRAIN images (one collage, duplicated) and 0 TEST.
+- `docs/CV-PIPELINE.md` §3: added the new modules and audit outputs to the P1 contract list; `.gitignore`: audit previews.
+
 ### Tests
-- `cv/tests/` (synthetic fixtures only): 22 passed (`.venv/bin/python -m pytest cv/tests -v`).
+- `cv/tests/` (synthetic fixtures only): 64 passed (`.venv/bin/python -m pytest cv/tests -v`), incl. an end-to-end audit on a synthetic dataset with planted defects and a raw-tamper abort test.
 
 ### Not yet done
-- P1.3 audit, P1.4 class map, P1.5 conversion, P1.6 dataset validation. No annotation statistics computed yet; raw counts above are file counts only.
-- Observed, to be resolved in P1.3: image vs `.xml` file counts differ (TRAIN 2,364 vs 2,356; TEST 239 vs 237); 2,603 image files vs "2,598 data points" in upstream README; 7 TRAIN filenames contain URL query strings.
+- P1.4 class map (needs owner decision on the findings above), P1.5 conversion, P1.6 dataset validation. C1 not reached.
+- Only part of the preview sheets was visually reviewed; species/disease observations in `visual-review.md` are unconfirmed.
 
 ## [0.1.0] — 2026-12-05
 

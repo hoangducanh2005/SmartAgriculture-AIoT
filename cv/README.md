@@ -27,6 +27,16 @@ VIRTUAL_ENV=.venv uv pip install -r cv/requirements.txt         # ultralytics, p
 
 Xem `datasets/README.md`. Script: `cv/scripts/make_raw_manifest.py build|verify`.
 
+## Data audit (P1.3)
+
+```bash
+.venv/bin/python -I cv/scripts/audit_dataset.py --raw-dir datasets/raw/plantdoc \
+    --manifest-dir datasets/manifests --name plantdoc \
+    --out-dir experiments/data-audit --seed 42 --overwrite-previews
+```
+
+Chỉ đọc raw; mọi file đọc được đối chiếu sha256 với manifest P1.2 (lệch → exit 1). Kết quả: `experiments/data-audit/report.md` (tự sinh), `stats.json`, `issues.csv` (mỗi dòng một phát hiện, severity blocker/warning/info), `images.csv`, `near-duplicates.csv`, `previews/` (không commit). Ghi chú soát bằng mắt: `visual-review.md`.
+
 ## Tests
 
 ```bash

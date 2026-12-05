@@ -1,0 +1,335 @@
+severity,code,split,image,source,detail
+blocker,annotation_size_mismatch,TRAIN,Early-blight-example.ashx?mw=250.jpg,xml,"declared=(640.0, 480.0) actual=(536.0, 299.0) exif=None scale_x=0.8375 scale_y=0.6229 aspect_delta=0.3445"
+blocker,annotation_size_mismatch,TRAIN,Early-blight.jpg,csv,"declared=(640.0, 480.0) actual=(598.0, 332.0) exif=None scale_x=0.9344 scale_y=0.6917 aspect_delta=0.3509"
+blocker,annotation_size_mismatch,TRAIN,Fig%202b.%20GLS%20backlit%20copy.jpg,csv,"declared=(3264.0, 2448.0) actual=(852.0, 639.0) exif=None scale_x=0.2610 scale_y=0.2610 aspect_delta=0.0000"
+blocker,annotation_size_mismatch,TRAIN,Fig%202b.%20GLS%20backlit%20copy.jpg,xml,"declared=(3264.0, 2448.0) actual=(852.0, 639.0) exif=None scale_x=0.2610 scale_y=0.2610 aspect_delta=0.0000"
+blocker,annotation_size_mismatch,TRAIN,Figure%201.jpg,csv,"declared=(400.0, 227.0) actual=(1080.0, 614.0) exif=1 scale_x=2.7000 scale_y=2.7048 aspect_delta=0.0018"
+blocker,annotation_size_mismatch,TRAIN,Figure%201.jpg,xml,"declared=(400.0, 227.0) actual=(1080.0, 614.0) exif=1 scale_x=2.7000 scale_y=2.7048 aspect_delta=0.0018"
+blocker,annotation_size_mismatch,TRAIN,early-blight-1-la_potatoleaf.jpg,xml,"declared=(590.0, 443.0) actual=(600.0, 894.0) exif=None scale_x=1.0169 scale_y=2.0181 aspect_delta=0.4961"
+blocker,annotation_size_mismatch,TRAIN,markjones-corn-001.jpg,csv,"declared=(3264.0, 2448.0) actual=(500.0, 375.0) exif=1 scale_x=0.1532 scale_y=0.1532 aspect_delta=0.0000"
+blocker,annotation_size_mismatch,TRAIN,markjones-corn-001.jpg,xml,"declared=(3264.0, 2448.0) actual=(500.0, 375.0) exif=1 scale_x=0.1532 scale_y=0.1532 aspect_delta=0.0000"
+blocker,annotation_size_mismatch,TRAIN,powdery-mildew-on-squash-leaves.jpg?w=300&h=200,xml,"declared=(680.0, 454.0) actual=(300.0, 201.0) exif=1 scale_x=0.4412 scale_y=0.4427 aspect_delta=0.0035"
+blocker,csv_inconsistent_dims,TRAIN,Early-blight.jpg,csv,"[(598.0, 332.0), (640.0, 480.0)]"
+blocker,csv_xml_conflict,TRAIN,Early-blight.jpg,reconcile,csv_rows=4 xml_boxes=2
+blocker,exact_duplicate_image_cross_split,TEST,1421_0.jpeg?itok=FMtmgePj.jpg,image,same sha256 as ['TRAIN/1421_0.jpeg?itok=FMtmgePj.jpg']
+blocker,exact_duplicate_image_cross_split,TEST,2015070295153021.jpg,image,same sha256 as ['TRAIN/2015070295153021.jpg']
+blocker,exact_duplicate_image_cross_split,TEST,5816740026_d42ef24413_Phytophthora-Infestans.jpg,image,same sha256 as ['TRAIN/5816740026_d42ef24413_Phytophthora-Infestans.jpg']
+blocker,exact_duplicate_image_cross_split,TEST,IMG_42231.jpg,image,same sha256 as ['TRAIN/IMG_42231.jpg']
+blocker,exact_duplicate_image_cross_split,TEST,backus-056-potato-blight.jpg,image,same sha256 as ['TRAIN/backus-056-potato-blight.jpg']
+blocker,exact_duplicate_image_cross_split,TEST,blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg,image,same sha256 as ['TRAIN/blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg']
+blocker,exact_duplicate_image_cross_split,TEST,corn-gray-leaf-spot-f4.jpg,image,same sha256 as ['TRAIN/corn-gray-leaf-spot-f4.jpg']
+blocker,exact_duplicate_image_cross_split,TEST,early-blight-septoria-ls-fig-3.jpg,image,same sha256 as ['TRAIN/early-blight-septoria-ls-fig-3.jpg']
+blocker,exact_duplicate_image_cross_split,TEST,irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,image,same sha256 as ['TRAIN/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg']
+blocker,exact_duplicate_image_cross_split,TEST,tomato_V8.jpg,image,same sha256 as ['TRAIN/tomato_V8.jpg']
+blocker,exact_duplicate_image_cross_split,TEST,tylcv-seminar-1-638.jpg,image,same sha256 as ['TRAIN/tylcv-seminar-1-638.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,1421_0.jpeg?itok=FMtmgePj.jpg,image,same sha256 as ['TEST/1421_0.jpeg?itok=FMtmgePj.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,2015070295153021.jpg,image,same sha256 as ['TEST/2015070295153021.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,5816740026_d42ef24413_Phytophthora-Infestans.jpg,image,same sha256 as ['TEST/5816740026_d42ef24413_Phytophthora-Infestans.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,IMG_42231.jpg,image,same sha256 as ['TEST/IMG_42231.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,backus-056-potato-blight.jpg,image,same sha256 as ['TEST/backus-056-potato-blight.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg,image,same sha256 as ['TEST/blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,corn-gray-leaf-spot-f4.jpg,image,same sha256 as ['TEST/corn-gray-leaf-spot-f4.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,early-blight-septoria-ls-fig-3.jpg,image,same sha256 as ['TEST/early-blight-septoria-ls-fig-3.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,image,same sha256 as ['TEST/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,tomato_V8.jpg,image,same sha256 as ['TEST/tomato_V8.jpg']
+blocker,exact_duplicate_image_cross_split,TRAIN,tylcv-seminar-1-638.jpg,image,same sha256 as ['TEST/tylcv-seminar-1-638.jpg']
+blocker,outside_image,TRAIN,powdery-mildew-on-squash-leaves.jpg?w=300&h=200,xml,"'Squash Powdery mildew leaf': box=(323.0, 57.0, 680.0, 442.0) image=300x201"
+warning,annotation_in_exif_rotated_frame,TRAIN,IMG_1526.jpg,image,"declared=(2448.0, 3264.0) stored=(3264.0, 2448.0) orientation=6"
+warning,annotation_in_exif_rotated_frame,TRAIN,IMG_2348.jpg,image,"declared=(2448.0, 3264.0) stored=(3264.0, 2448.0) orientation=6"
+warning,annotation_in_exif_rotated_frame,TRAIN,tomato-septoria-3.jpg,image,"declared=(1152.0, 1497.0) stored=(1497.0, 1152.0) orientation=6"
+warning,annotation_in_exif_rotated_frame,TRAIN,tomato-septoria-5.jpg,image,"declared=(1154.0, 1500.0) stored=(1500.0, 1154.0) orientation=8"
+warning,annotation_in_exif_rotated_frame,TRAIN,tomato_plants_1_original.JPG?1407178095.jpg,image,"declared=(1224.0, 1632.0) stored=(1632.0, 1224.0) orientation=6"
+warning,annotation_size_missing,TRAIN,2f73110f80014a25a53f9551c94bf164.png.jpg,csv,"declared=(0.0, 0.0) actual=(525.0, 395.0) exif=None"
+warning,annotation_size_missing,TRAIN,2f73110f80014a25a53f9551c94bf164.png.jpg,xml,"declared=(0.0, 0.0) actual=(525.0, 395.0) exif=None"
+warning,annotation_size_missing,TRAIN,SouthernRustLeaf.png.jpg,csv,"declared=(0.0, 0.0) actual=(666.0, 443.0) exif=None"
+warning,annotation_size_missing,TRAIN,SouthernRustLeaf.png.jpg,xml,"declared=(0.0, 0.0) actual=(666.0, 443.0) exif=None"
+warning,annotation_size_missing,TRAIN,ppth-friskop-1-corn-rust.png.jpg,csv,"declared=(0.0, 0.0) actual=(578.0, 224.0) exif=None"
+warning,annotation_size_missing,TRAIN,ppth-friskop-1-corn-rust.png.jpg,xml,"declared=(0.0, 0.0) actual=(578.0, 224.0) exif=None"
+warning,annotation_size_missing,TRAIN,southernrust1.png.jpg,csv,"declared=(0.0, 0.0) actual=(471.0, 628.0) exif=None"
+warning,annotation_size_missing,TRAIN,southernrust1.png.jpg,xml,"declared=(0.0, 0.0) actual=(471.0, 628.0) exif=None"
+warning,csv_orphan_filename,TRAIN,NCLB.jpg,csv,2 CSV row(s); XML files whose <filename> is this name: ['NCLB.xml']
+warning,csv_orphan_filename,TRAIN,early-blight-1.jpg,csv,6 CSV row(s); XML files whose <filename> is this name: ['early-blight-1-la_potatoleaf.xml']
+warning,csv_orphan_filename,TRAIN,powdery-mildew-on-squash-leaves.jpg,csv,3 CSV row(s); XML files whose <filename> is this name: ['powdery-mildew-on-squash-leaves.xml']
+warning,exact_duplicate_image_within_split,TRAIN,18028_1.jpg,image,same sha256 as ['TRAIN/24064_1.jpg']
+warning,exact_duplicate_image_within_split,TRAIN,24064_1.jpg,image,same sha256 as ['TRAIN/18028_1.jpg']
+warning,exif_orientation_present,TEST,20130610_110514.jpg,image,orientation=6
+warning,exif_orientation_present,TEST,Shoemaker_7068.JPG.jpg,image,orientation=6
+warning,exif_orientation_present,TEST,e33155.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,00009.jpg,image,orientation=0
+warning,exif_orientation_present,TRAIN,102_0829.JPG.jpg,image,orientation=0
+warning,exif_orientation_present,TRAIN,20130610_110525.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,20130802_111648.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,387502.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,Blueberries+autumn+leaves7.jpg,image,orientation=0
+warning,exif_orientation_present,TRAIN,Hydrangea+%2527Claudie%2527%252C+Powdery+Mildew.JPG.jpg,image,orientation=0
+warning,exif_orientation_present,TRAIN,IMG_1385.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,IMG_1526.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,IMG_2348.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,IMG_5251.jpg,image,orientation=3
+warning,exif_orientation_present,TRAIN,LB_potato_leaf_topside.jpg,image,orientation=8
+warning,exif_orientation_present,TRAIN,Mildew-on-cucumber-leaf-1024x768.jpg,image,orientation=0
+warning,exif_orientation_present,TRAIN,NoCornLeafBlight13b.jpg,image,orientation=8
+warning,exif_orientation_present,TRAIN,bb2581.jpg,image,orientation=3
+warning,exif_orientation_present,TRAIN,corn-leaf-rust.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,downy-mildew-on-soybeans-2csq9n7.jpg,image,orientation=3
+warning,exif_orientation_present,TRAIN,e4d0e5.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,early-blight-in-high-tunnel-tomatoes-19tm74h.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,ed8e20.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,flies.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,gosswilt_TMB.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,happier-inside.jpg,image,orientation=8
+warning,exif_orientation_present,TRAIN,i-have-a-cherry-tree-5252.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,image1.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,lateblightTom_lesion.jpg,image,orientation=0
+warning,exif_orientation_present,TRAIN,leafblightcorn.jpg,image,orientation=8
+warning,exif_orientation_present,TRAIN,pepperplantwithbacterialspotimg3206.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,photo-1.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,spotonleaf1.jpg,image,orientation=0
+warning,exif_orientation_present,TRAIN,tomato-septoria-3.jpg,image,orientation=6
+warning,exif_orientation_present,TRAIN,tomato-septoria-5.jpg,image,orientation=8
+warning,exif_orientation_present,TRAIN,tomato_plants_1_original.JPG?1407178095.jpg,image,orientation=6
+warning,filename_in_both_splits,TEST,0.jpg,file,
+warning,filename_in_both_splits,TEST,0000.jpg,file,
+warning,filename_in_both_splits,TEST,1421_0.jpeg?itok=FMtmgePj.jpg,file,
+warning,filename_in_both_splits,TEST,2013Corn_GrayLeafSpot_0815_0003.JPG.jpg,file,
+warning,filename_in_both_splits,TEST,2015070295153021.jpg,file,
+warning,filename_in_both_splits,TEST,5816740026_d42ef24413_Phytophthora-Infestans.jpg,file,
+warning,filename_in_both_splits,TEST,IMG_42231.jpg,file,
+warning,filename_in_both_splits,TEST,backus-056-potato-blight.jpg,file,
+warning,filename_in_both_splits,TEST,blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg,file,
+warning,filename_in_both_splits,TEST,corn-gray-leaf-spot-f4.jpg,file,
+warning,filename_in_both_splits,TEST,early-blight-septoria-ls-fig-3.jpg,file,
+warning,filename_in_both_splits,TEST,earlyblightpotato.jpg,file,
+warning,filename_in_both_splits,TEST,image.jpg,file,
+warning,filename_in_both_splits,TEST,irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,file,
+warning,filename_in_both_splits,TEST,tomato_V8.jpg,file,
+warning,filename_in_both_splits,TEST,tylcv-seminar-1-638.jpg,file,
+warning,filename_in_both_splits,TRAIN,0.jpg,file,
+warning,filename_in_both_splits,TRAIN,0000.jpg,file,
+warning,filename_in_both_splits,TRAIN,1421_0.jpeg?itok=FMtmgePj.jpg,file,
+warning,filename_in_both_splits,TRAIN,2013Corn_GrayLeafSpot_0815_0003.JPG.jpg,file,
+warning,filename_in_both_splits,TRAIN,2015070295153021.jpg,file,
+warning,filename_in_both_splits,TRAIN,5816740026_d42ef24413_Phytophthora-Infestans.jpg,file,
+warning,filename_in_both_splits,TRAIN,IMG_42231.jpg,file,
+warning,filename_in_both_splits,TRAIN,backus-056-potato-blight.jpg,file,
+warning,filename_in_both_splits,TRAIN,blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg,file,
+warning,filename_in_both_splits,TRAIN,corn-gray-leaf-spot-f4.jpg,file,
+warning,filename_in_both_splits,TRAIN,early-blight-septoria-ls-fig-3.jpg,file,
+warning,filename_in_both_splits,TRAIN,earlyblightpotato.jpg,file,
+warning,filename_in_both_splits,TRAIN,image.jpg,file,
+warning,filename_in_both_splits,TRAIN,irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,file,
+warning,filename_in_both_splits,TRAIN,tomato_V8.jpg,file,
+warning,filename_in_both_splits,TRAIN,tylcv-seminar-1-638.jpg,file,
+warning,near_duplicate_candidate_cross_split,TEST,07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg,image,pHash d=0 vs TRAIN/bacterial-canker3x2400-2ia1kgd.jpg
+warning,near_duplicate_candidate_cross_split,TEST,1421_0.jpeg?itok=FMtmgePj.jpg,image,pHash d=0 vs TRAIN/1421_0.jpeg?itok=FMtmgePj.jpg
+warning,near_duplicate_candidate_cross_split,TEST,18c.jpg,image,pHash d=0 vs TRAIN/late_blight1.jpg
+warning,near_duplicate_candidate_cross_split,TEST,2015070295153021.jpg,image,pHash d=0 vs TRAIN/2015070295153021.jpg
+warning,near_duplicate_candidate_cross_split,TEST,5816740026_d42ef24413_Phytophthora-Infestans.jpg,image,pHash d=0 vs TRAIN/5816740026_d42ef24413_Phytophthora-Infestans.jpg
+warning,near_duplicate_candidate_cross_split,TEST,5816740026_d42ef24413_Phytophthora-Infestans.jpg,image,pHash d=0 vs TRAIN/tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg
+warning,near_duplicate_candidate_cross_split,TEST,IMG_42231.jpg,image,pHash d=0 vs TRAIN/IMG_42231.jpg
+warning,near_duplicate_candidate_cross_split,TEST,backus-056-potato-blight.jpg,image,pHash d=0 vs TRAIN/backus-056-potato-blight.jpg
+warning,near_duplicate_candidate_cross_split,TEST,blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg,image,pHash d=0 vs TRAIN/blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg
+warning,near_duplicate_candidate_cross_split,TEST,corn-gray-leaf-spot-f4.jpg,image,pHash d=0 vs TRAIN/corn-gray-leaf-spot-f4.jpg
+warning,near_duplicate_candidate_cross_split,TEST,depositphotos_6898486-stock-photo-grape-leaves.jpg,image,pHash d=6 vs TRAIN/grape-leave-clipping-path-3817989.jpg
+warning,near_duplicate_candidate_cross_split,TEST,early-blight-septoria-ls-fig-3.jpg,image,pHash d=0 vs TRAIN/early-blight-septoria-ls-fig-3.jpg
+warning,near_duplicate_candidate_cross_split,TEST,earlyblightpotato.jpg,image,pHash d=0 vs TRAIN/earlyblightpotato.jpg
+warning,near_duplicate_candidate_cross_split,TEST,irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,image,pHash d=0 vs TRAIN/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg
+warning,near_duplicate_candidate_cross_split,TEST,tomato_V8.jpg,image,pHash d=0 vs TRAIN/tomato_V8.jpg
+warning,near_duplicate_candidate_cross_split,TEST,tylcv-seminar-1-638.jpg,image,pHash d=0 vs TRAIN/tylcv-seminar-1-638.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,1421_0.jpeg?itok=FMtmgePj.jpg,image,pHash d=0 vs TEST/1421_0.jpeg?itok=FMtmgePj.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,2015070295153021.jpg,image,pHash d=0 vs TEST/2015070295153021.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,5816740026_d42ef24413_Phytophthora-Infestans.jpg,image,pHash d=0 vs TEST/5816740026_d42ef24413_Phytophthora-Infestans.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,IMG_42231.jpg,image,pHash d=0 vs TEST/IMG_42231.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,backus-056-potato-blight.jpg,image,pHash d=0 vs TEST/backus-056-potato-blight.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,bacterial-canker3x2400-2ia1kgd.jpg,image,pHash d=0 vs TEST/07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg,image,pHash d=0 vs TEST/blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,corn-gray-leaf-spot-f4.jpg,image,pHash d=0 vs TEST/corn-gray-leaf-spot-f4.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,early-blight-septoria-ls-fig-3.jpg,image,pHash d=0 vs TEST/early-blight-septoria-ls-fig-3.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,earlyblightpotato.jpg,image,pHash d=0 vs TEST/earlyblightpotato.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,grape-leave-clipping-path-3817989.jpg,image,pHash d=6 vs TEST/depositphotos_6898486-stock-photo-grape-leaves.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,image,pHash d=0 vs TEST/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,late_blight1.jpg,image,pHash d=0 vs TEST/18c.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg,image,pHash d=0 vs TEST/5816740026_d42ef24413_Phytophthora-Infestans.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,tomato_V8.jpg,image,pHash d=0 vs TEST/tomato_V8.jpg
+warning,near_duplicate_candidate_cross_split,TRAIN,tylcv-seminar-1-638.jpg,image,pHash d=0 vs TEST/tylcv-seminar-1-638.jpg
+warning,out_of_bounds,TRAIN,Early-blight-example.ashx?mw=250.jpg,xml,"'Potato leaf early blight': overflow_px=104 box=(411.0, 1.0, 640.0, 238.0) image=536x299"
+warning,out_of_bounds,TRAIN,Early-blight-example.ashx?mw=250.jpg,xml,"'Potato leaf early blight': overflow_px=180 box=(3.0, 1.0, 472.0, 479.0) image=536x299"
+warning,out_of_bounds,TRAIN,Early-blight.jpg,csv,"'Potato leaf early blight': overflow_px=147 box=(3.0, 1.0, 472.0, 479.0) image=598x332"
+warning,out_of_bounds,TRAIN,Early-blight.jpg,csv,"'Potato leaf early blight': overflow_px=42 box=(411.0, 1.0, 640.0, 238.0) image=598x332"
+warning,out_of_bounds,TRAIN,Fig%202b.%20GLS%20backlit%20copy.jpg,csv+xml,"'Corn Gray leaf spot': overflow_px=2412 box=(1.0, 1.0, 3264.0, 2443.0) image=852x639"
+warning,out_of_bounds,TRAIN,markjones-corn-001.jpg,csv+xml,"'Corn rust leaf': overflow_px=2764 box=(6.0, 26.0, 3264.0, 2274.0) image=500x375"
+warning,out_of_bounds,TRAIN,powdery-mildew-on-squash-leaves.jpg?w=300&h=200,xml,"'Squash Powdery mildew leaf': overflow_px=253 box=(77.0, 170.0, 347.0, 454.0) image=300x201"
+warning,out_of_bounds,TRAIN,powdery-mildew-on-squash-leaves.jpg?w=300&h=200,xml,"'Squash Powdery mildew leaf': overflow_px=62 box=(7.0, 1.0, 324.0, 263.0) image=300x201"
+warning,xml_filename_field_mismatch,TRAIN,Early-blight-example.ashx?mw=250.jpg,xml,xml_filename_field='Early-blight.jpg'
+warning,xml_filename_field_mismatch,TRAIN,early-blight-1-la_potatoleaf.jpg,xml,xml_filename_field='early-blight-1.jpg'
+warning,xml_filename_field_mismatch,TRAIN,powdery-mildew-on-squash-leaves.jpg?w=300&h=200,xml,xml_filename_field='powdery-mildew-on-squash-leaves.jpg'
+warning,xml_only,TRAIN,Early-blight-example.ashx?mw=250.jpg,reconcile,csv_rows=0 xml_boxes=2 xml_filename_field='Early-blight.jpg'
+warning,xml_only,TRAIN,early-blight-1-la_potatoleaf.jpg,reconcile,csv_rows=0 xml_boxes=6 xml_filename_field='early-blight-1.jpg'
+warning,xml_only,TRAIN,powdery-mildew-on-squash-leaves.jpg?w=300&h=200,reconcile,csv_rows=0 xml_boxes=3 xml_filename_field='powdery-mildew-on-squash-leaves.jpg'
+warning,xml_orphan,TRAIN,NCLB.xml,xml,"<filename>='NCLB.jpg', 2 box(es), size=510.0x347.0"
+info,extension_format_mismatch,TRAIN,2f73110f80014a25a53f9551c94bf164.png.jpg,image,ext='jpg' decoded=PNG
+info,extension_format_mismatch,TRAIN,Resized_DSC_0191_Rust-Closeup.jpg,image,ext='jpg' decoded=MPO
+info,extension_format_mismatch,TRAIN,SouthernRustLeaf.png.jpg,image,ext='jpg' decoded=PNG
+info,extension_format_mismatch,TRAIN,late-blight-midwest_twitter.jpg,image,ext='jpg' decoded=MPO
+info,extension_format_mismatch,TRAIN,ppth-friskop-1-corn-rust.png.jpg,image,ext='jpg' decoded=PNG
+info,extension_format_mismatch,TRAIN,southernrust1.png.jpg,image,ext='jpg' decoded=PNG
+info,multi_frame_image,TRAIN,Resized_DSC_0191_Rust-Closeup.jpg,image,n_frames=3
+info,multi_frame_image,TRAIN,late-blight-midwest_twitter.jpg,image,n_frames=2
+info,near_duplicate_box_same_label,TRAIN,004-10.jpg,csv+xml,"boxes #3,#5: iou=0.914 'Bell_pepper leaf' / 'Bell_pepper leaf'"
+info,near_duplicate_candidate_within_split,TRAIN,126689-004-D622CD2F.jpg,image,pHash d=0 vs TRAIN/Symptom_potato_late_blight.jpg
+info,near_duplicate_candidate_within_split,TRAIN,14321627273_58d893c3e2_b.jpg,image,pHash d=0 vs TRAIN/14321627273_58d893c3e2_potato-plant.jpg
+info,near_duplicate_candidate_within_split,TRAIN,14321627273_58d893c3e2_potato-plant.jpg,image,pHash d=0 vs TRAIN/14321627273_58d893c3e2_b.jpg
+info,near_duplicate_candidate_within_split,TRAIN,18028_1.jpg,image,pHash d=0 vs TRAIN/24064_1.jpg
+info,near_duplicate_candidate_within_split,TRAIN,20150619d.jpg,image,pHash d=0 vs TRAIN/IMG_5360.jpg
+info,near_duplicate_candidate_within_split,TRAIN,24064_1.jpg,image,pHash d=0 vs TRAIN/18028_1.jpg
+info,near_duplicate_candidate_within_split,TRAIN,28430_rel.jpg,image,pHash d=2 vs TRAIN/28430_web.jpg
+info,near_duplicate_candidate_within_split,TRAIN,28430_web.jpg,image,pHash d=2 vs TRAIN/28430_rel.jpg
+info,near_duplicate_candidate_within_split,TRAIN,2OBH_29_Gardening_early_blight.jpg,image,pHash d=2 vs TRAIN/Early_Blight_of_Tomato1687.jpg
+info,near_duplicate_candidate_within_split,TRAIN,36-early-blight-concentric-rings.jpg,image,pHash d=0 vs TRAIN/EBTomato.jpg
+info,near_duplicate_candidate_within_split,TRAIN,36-early-blight-concentric-rings.jpg,image,pHash d=0 vs TRAIN/tomatoblight.jpg
+info,near_duplicate_candidate_within_split,TRAIN,3606630.jpg,image,pHash d=4 vs TRAIN/early-blight-pp-labeled_orig.jpg
+info,near_duplicate_candidate_within_split,TRAIN,45035_1.jpg,image,pHash d=0 vs TRAIN/Late+blight+on+potato.jpg
+info,near_duplicate_candidate_within_split,TRAIN,4633813-sweet-apple-with-leaf.jpg,image,pHash d=6 vs TRAIN/stock-photo-sweet-apple-with-leaf-111143150.jpg
+info,near_duplicate_candidate_within_split,TRAIN,579a1aa0c6b3fd0354d1a6b57a40ac42--red-raspberry-medicinal-plants.jpg,image,pHash d=0 vs TRAIN/Raspberry-Suckers1.jpg
+info,near_duplicate_candidate_within_split,TRAIN,5816740026_d42ef24413_Phytophthora-Infestans.jpg,image,pHash d=0 vs TRAIN/tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg
+info,near_duplicate_candidate_within_split,TRAIN,5c77186a4ea326e5495c9d03cd89ce16.jpg,image,pHash d=0 vs TRAIN/eb56b488e349c2de423ab6afbcc4bd5b.jpg
+info,near_duplicate_candidate_within_split,TRAIN,6c460a55e7e8607e922d98e1416448d4.jpg,image,pHash d=0 vs TRAIN/Aug+16+2010+051.jpg
+info,near_duplicate_candidate_within_split,TRAIN,924977LateBlightLeaf.jpg,image,pHash d=0 vs TRAIN/LateBlightLeaf.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Apple-Scab1.jpg,image,pHash d=0 vs TRAIN/applescab.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Aug+16+2010+051.jpg,image,pHash d=0 vs TRAIN/6c460a55e7e8607e922d98e1416448d4.jpg
+info,near_duplicate_candidate_within_split,TRAIN,BCH%20medium%20thumbnail%20for%20upload%20%2814%29.jpg,image,pHash d=0 vs TRAIN/BCH%20small%20thumbnail%20for%20upload%20%2814%29.jpg
+info,near_duplicate_candidate_within_split,TRAIN,BCH%20small%20thumbnail%20for%20upload%20%2814%29.jpg,image,pHash d=0 vs TRAIN/BCH%20medium%20thumbnail%20for%20upload%20%2814%29.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Blght.jpg,image,pHash d=0 vs TRAIN/LBleaf2INIA_0.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Cherry-Fruit-and-Leaves-tp1263.jpg,image,pHash d=0 vs TRAIN/i-have-a-cherry-tree-5252.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Corn-Common-Rust-300x225.jpg,image,pHash d=0 vs TRAIN/Corn-Common-Rust.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Corn-Common-Rust.jpg,image,pHash d=0 vs TRAIN/Corn-Common-Rust-300x225.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Corn-gray-leaf-spot-8-14-15-F1.jpg,image,pHash d=4 vs TRAIN/corn_gray_leaf_spot.jpg
+info,near_duplicate_candidate_within_split,TRAIN,EBTomato.jpg,image,pHash d=0 vs TRAIN/36-early-blight-concentric-rings.jpg
+info,near_duplicate_candidate_within_split,TRAIN,EBTomato.jpg,image,pHash d=0 vs TRAIN/tomatoblight.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Early-Blight-Leaves-56a348bf3df78cf7727cb35e.jpg,image,pHash d=0 vs TRAIN/Pest2369.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Early-bligh_t.jpg,image,pHash d=0 vs TRAIN/Early-blight.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Early-blight.jpg,image,pHash d=0 vs TRAIN/Early-bligh_t.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Early_Blight_of_Tomato1687.jpg,image,pHash d=2 vs TRAIN/2OBH_29_Gardening_early_blight.jpg
+info,near_duplicate_candidate_within_split,TRAIN,FS547-4-big.jpg,image,pHash d=0 vs TRAIN/Sept9-300x225.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Figure-2-.jpg,image,pHash d=0 vs TRAIN/Northern-corn-leaf-blight-NM-F2.jpg
+info,near_duplicate_candidate_within_split,TRAIN,IMG_5360.jpg,image,pHash d=0 vs TRAIN/20150619d.jpg
+info,near_duplicate_candidate_within_split,TRAIN,IMG_5813-1024x768.jpg,image,pHash d=0 vs TRAIN/IMG_5813.jpg
+info,near_duplicate_candidate_within_split,TRAIN,IMG_5813.jpg,image,pHash d=0 vs TRAIN/IMG_5813-1024x768.jpg
+info,near_duplicate_candidate_within_split,TRAIN,IMG_9055.JPG.jpg,image,pHash d=0 vs TRAIN/caf212ccf4696675469a0beaa9e57213.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Jessore-potato-late-blight-8-2h2fdkl.jpg,image,pHash d=0 vs TRAIN/symptoms_of_late_blight_0.jpg
+info,near_duplicate_candidate_within_split,TRAIN,LB_potato_leaf_topside.jpg,image,pHash d=0 vs TRAIN/PotatoLateBlight2.jpg
+info,near_duplicate_candidate_within_split,TRAIN,LBleaf2INIA_0.jpg,image,pHash d=0 vs TRAIN/Blght.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Late+blight+on+potato.jpg,image,pHash d=0 vs TRAIN/45035_1.jpg
+info,near_duplicate_candidate_within_split,TRAIN,LateBlightLeaf.jpg,image,pHash d=0 vs TRAIN/924977LateBlightLeaf.jpg
+info,near_duplicate_candidate_within_split,TRAIN,MPC105550.jpg.rendition.largest.550.jpg,image,pHash d=0 vs TRAIN/MPC105550.jpg.rendition.largest.ss.jpg
+info,near_duplicate_candidate_within_split,TRAIN,MPC105550.jpg.rendition.largest.ss.jpg,image,pHash d=0 vs TRAIN/MPC105550.jpg.rendition.largest.550.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Northern-corn-leaf-blight-NM-F2.jpg,image,pHash d=0 vs TRAIN/Figure-2-.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Pest2369.jpg,image,pHash d=0 vs TRAIN/Early-Blight-Leaves-56a348bf3df78cf7727cb35e.jpg
+info,near_duplicate_candidate_within_split,TRAIN,PotatoLateBlight2.jpg,image,pHash d=0 vs TRAIN/LB_potato_leaf_topside.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Raspberry-Suckers1.jpg,image,pHash d=0 vs TRAIN/579a1aa0c6b3fd0354d1a6b57a40ac42--red-raspberry-medicinal-plants.jpg
+info,near_duplicate_candidate_within_split,TRAIN,RyBx7MH.jpg,image,pHash d=0 vs TRAIN/Tomato%20bacterial%20spot%20closeup-050S.JPG.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Sept9-300x225.jpg,image,pHash d=0 vs TRAIN/FS547-4-big.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Septoria-Tomato.jpg,image,pHash d=2 vs TRAIN/tomatofactsheet.png.png
+info,near_duplicate_candidate_within_split,TRAIN,Septoria-leaf-spot.jpg,image,pHash d=2 vs TRAIN/tomato-blight-treatment-blight.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Symptom_potato_late_blight.jpg,image,pHash d=0 vs TRAIN/126689-004-D622CD2F.jpg
+info,near_duplicate_candidate_within_split,TRAIN,TYLCVDFerrinlr.jpg,image,pHash d=2 vs TRAIN/tomato-plant-virus-tomato-yellow-leaf-curl-virus-tomato-plant-disease-mosaic-virus.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Tomato%20bacterial%20spot%20closeup-050S.JPG.jpg,image,pHash d=0 vs TRAIN/RyBx7MH.jpg
+info,near_duplicate_candidate_within_split,TRAIN,Tomato2.jpg,image,pHash d=4 vs TRAIN/ab40cce958c60d8b6e0ec2e4fdb8f526.jpg
+info,near_duplicate_candidate_within_split,TRAIN,TomatoBacterialSpot2.jpg,image,pHash d=6 vs TRAIN/bact-spot-leaf-big.jpg
+info,near_duplicate_candidate_within_split,TRAIN,TomatoLateBlight-3-Underside-2ebj05b-300x225.jpg,image,pHash d=0 vs TRAIN/symptoms_of_late_blight.jpg2__0.jpg
+info,near_duplicate_candidate_within_split,TRAIN,a7710b5901ba1f8e9759ef7576cd9f09.jpg,image,pHash d=2 vs TRAIN/backus-045-potato-blight.jpg
+info,near_duplicate_candidate_within_split,TRAIN,ab40cce958c60d8b6e0ec2e4fdb8f526.jpg,image,pHash d=4 vs TRAIN/Tomato2.jpg
+info,near_duplicate_candidate_within_split,TRAIN,applescab.jpg,image,pHash d=0 vs TRAIN/Apple-Scab1.jpg
+info,near_duplicate_candidate_within_split,TRAIN,b3a52d4eda0deedc34260c4dee847a5b.jpg,image,pHash d=0 vs TRAIN/early_blight.jpg
+info,near_duplicate_candidate_within_split,TRAIN,b54d0e40027ff5e90e8ba7e1e9abf9bd--garden-guide-garden-ideas.jpg,image,pHash d=0 vs TRAIN/b54d0e40027ff5e90e8ba7e1e9abf9bd.jpg
+info,near_duplicate_candidate_within_split,TRAIN,b54d0e40027ff5e90e8ba7e1e9abf9bd.jpg,image,pHash d=0 vs TRAIN/b54d0e40027ff5e90e8ba7e1e9abf9bd--garden-guide-garden-ideas.jpg
+info,near_duplicate_candidate_within_split,TRAIN,backus-045-potato-blight.jpg,image,pHash d=2 vs TRAIN/a7710b5901ba1f8e9759ef7576cd9f09.jpg
+info,near_duplicate_candidate_within_split,TRAIN,bact-spot-leaf-big.jpg,image,pHash d=6 vs TRAIN/TomatoBacterialSpot2.jpg
+info,near_duplicate_candidate_within_split,TRAIN,bacterial-corn-1.jpg,image,pHash d=0 vs TRAIN/bacterial-corn-300x300.jpg
+info,near_duplicate_candidate_within_split,TRAIN,bacterial-corn-300x300.jpg,image,pHash d=0 vs TRAIN/bacterial-corn-1.jpg
+info,near_duplicate_candidate_within_split,TRAIN,caf212ccf4696675469a0beaa9e57213.jpg,image,pHash d=0 vs TRAIN/IMG_9055.JPG.jpg
+info,near_duplicate_candidate_within_split,TRAIN,confused-bacterial-canker-early-blight-zoom.JPG.jpg,image,pHash d=4 vs TRAIN/tomato_D2b-Early-blight---RPitblado_zoom.jpg
+info,near_duplicate_candidate_within_split,TRAIN,corn-short-backlit-Xanth-lesions-halos-f2-.jpg,image,pHash d=6 vs TRAIN/corn-short-backlit-Xanth-lesions-halos-f2.jpg
+info,near_duplicate_candidate_within_split,TRAIN,corn-short-backlit-Xanth-lesions-halos-f2.jpg,image,pHash d=6 vs TRAIN/corn-short-backlit-Xanth-lesions-halos-f2-.jpg
+info,near_duplicate_candidate_within_split,TRAIN,corn_gray_leaf_spot.jpg,image,pHash d=4 vs TRAIN/Corn-gray-leaf-spot-8-14-15-F1.jpg
+info,near_duplicate_candidate_within_split,TRAIN,depositphotos_55202179-stock-photo-green-apple-with-leaf-and.jpg,image,pHash d=6 vs TRAIN/green-apple-leaf-slice-isolated-white-ripe-background-clipping-path-45471482.jpg
+info,near_duplicate_candidate_within_split,TRAIN,early-blight-closeup-NCSU.jpg,image,pHash d=0 vs TRAIN/early-blight-closeup-sm.jpg
+info,near_duplicate_candidate_within_split,TRAIN,early-blight-closeup-sm.jpg,image,pHash d=0 vs TRAIN/early-blight-closeup-NCSU.jpg
+info,near_duplicate_candidate_within_split,TRAIN,early-blight-pp-labeled_orig.jpg,image,pHash d=4 vs TRAIN/3606630.jpg
+info,near_duplicate_candidate_within_split,TRAIN,early_blight.jpg,image,pHash d=0 vs TRAIN/b3a52d4eda0deedc34260c4dee847a5b.jpg
+info,near_duplicate_candidate_within_split,TRAIN,eb56b488e349c2de423ab6afbcc4bd5b.jpg,image,pHash d=0 vs TRAIN/5c77186a4ea326e5495c9d03cd89ce16.jpg
+info,near_duplicate_candidate_within_split,TRAIN,fresh-peach-fruits-green-leaves-15654533.jpg,image,pHash d=6 vs TRAIN/stock-photo-fresh-peach-fruits-with-green-leaves-isolated-on-white-background-59305621.jpg
+info,near_duplicate_candidate_within_split,TRAIN,fresh-soy-leaves-white-46020567.jpg,image,pHash d=2 vs TRAIN/stock-photo-fresh-soy-leaves-isolated-on-white-224197243.jpg
+info,near_duplicate_candidate_within_split,TRAIN,gls99-anamosa-400x334.jpg,image,pHash d=0 vs TRAIN/gls99-anamosa.jpg
+info,near_duplicate_candidate_within_split,TRAIN,gls99-anamosa.jpg,image,pHash d=0 vs TRAIN/gls99-anamosa-400x334.jpg
+info,near_duplicate_candidate_within_split,TRAIN,gray-leaf-spot.jpg,image,pHash d=0 vs TRAIN/xgray-leaf-spot.jpg.pagespeed.ic.ltF8KfKtQ1.jpg
+info,near_duplicate_candidate_within_split,TRAIN,green-apple-leaf-slice-isolated-white-ripe-background-clipping-path-45471482.jpg,image,pHash d=6 vs TRAIN/depositphotos_55202179-stock-photo-green-apple-with-leaf-and.jpg
+info,near_duplicate_candidate_within_split,TRAIN,green-pepper-plant-diseases-bacterial-spot-on-pepper-plant-green-pepper-plant-diseases-photos.jpg,image,pHash d=0 vs TRAIN/peppers_bacterial_spot_zoom.jpg
+info,near_duplicate_candidate_within_split,TRAIN,i-have-a-cherry-tree-5252.jpg,image,pHash d=0 vs TRAIN/Cherry-Fruit-and-Leaves-tp1263.jpg
+info,near_duplicate_candidate_within_split,TRAIN,image66.jpg,image,pHash d=0 vs TRAIN/muscals2.jpg
+info,near_duplicate_candidate_within_split,TRAIN,image_1500x1500%253E.jpeg?1467983528.jpg,image,pHash d=0 vs TRAIN/image_original.jpeg?1472603886.jpg
+info,near_duplicate_candidate_within_split,TRAIN,image_1500x1500%253E.jpeg?1472603885.jpg,image,pHash d=0 vs TRAIN/image_original.jpeg?1472603885.jpg
+info,near_duplicate_candidate_within_split,TRAIN,image_original.jpeg?1472603885.jpg,image,pHash d=0 vs TRAIN/image_1500x1500%253E.jpeg?1472603885.jpg
+info,near_duplicate_candidate_within_split,TRAIN,image_original.jpeg?1472603886.jpg,image,pHash d=0 vs TRAIN/image_1500x1500%253E.jpeg?1467983528.jpg
+info,near_duplicate_candidate_within_split,TRAIN,muscals2.jpg,image,pHash d=0 vs TRAIN/image66.jpg
+info,near_duplicate_candidate_within_split,TRAIN,p1020084s.jpg,image,pHash d=0 vs TRAIN/tomato_late-blight_04_zoom.jpg
+info,near_duplicate_candidate_within_split,TRAIN,peppers_bacterial_spot_zoom.jpg,image,pHash d=0 vs TRAIN/green-pepper-plant-diseases-bacterial-spot-on-pepper-plant-green-pepper-plant-diseases-photos.jpg
+info,near_duplicate_candidate_within_split,TRAIN,potato-blight-phytophora-infestans-close-up-of-infected-leaf-top-surface-A60HXG.jpg,image,pHash d=6 vs TRAIN/potato-blight-phytophora-infestans-close-up-of-infected-leaf-top-surface-a60hxg.jpg
+info,near_duplicate_candidate_within_split,TRAIN,potato-blight-phytophora-infestans-close-up-of-infected-leaf-top-surface-a60hxg.jpg,image,pHash d=6 vs TRAIN/potato-blight-phytophora-infestans-close-up-of-infected-leaf-top-surface-A60HXG.jpg
+info,near_duplicate_candidate_within_split,TRAIN,squash-plant-identification-squash-powdery-mildew-garden-squash-varieties-pictures.jpg,image,pHash d=0 vs TRAIN/squash-powdery-mildew.jpg
+info,near_duplicate_candidate_within_split,TRAIN,squash-powdery-mildew.jpg,image,pHash d=0 vs TRAIN/squash-plant-identification-squash-powdery-mildew-garden-squash-varieties-pictures.jpg
+info,near_duplicate_candidate_within_split,TRAIN,stock-photo-fresh-peach-fruits-with-green-leaves-isolated-on-white-background-59305621.jpg,image,pHash d=6 vs TRAIN/fresh-peach-fruits-green-leaves-15654533.jpg
+info,near_duplicate_candidate_within_split,TRAIN,stock-photo-fresh-soy-leaves-isolated-on-white-224197243.jpg,image,pHash d=2 vs TRAIN/fresh-soy-leaves-white-46020567.jpg
+info,near_duplicate_candidate_within_split,TRAIN,stock-photo-sweet-apple-with-leaf-111143150.jpg,image,pHash d=6 vs TRAIN/4633813-sweet-apple-with-leaf.jpg
+info,near_duplicate_candidate_within_split,TRAIN,stock-photo-two-peach-leaves-isolated-on-white-311533217.jpg,image,pHash d=4 vs TRAIN/two-peach-leaves-isolated-on-white-picture-id519433636.jpg
+info,near_duplicate_candidate_within_split,TRAIN,symptoms_of_late_blight.jpg2__0.jpg,image,pHash d=0 vs TRAIN/TomatoLateBlight-3-Underside-2ebj05b-300x225.jpg
+info,near_duplicate_candidate_within_split,TRAIN,symptoms_of_late_blight_0.jpg,image,pHash d=0 vs TRAIN/Jessore-potato-late-blight-8-2h2fdkl.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomato-blight-treatment-blight.jpg,image,pHash d=2 vs TRAIN/Septoria-leaf-spot.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg,image,pHash d=0 vs TRAIN/5816740026_d42ef24413_Phytophthora-Infestans.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomato-plant-virus-tomato-yellow-leaf-curl-virus-tomato-plant-disease-mosaic-virus.jpg,image,pHash d=2 vs TRAIN/TYLCVDFerrinlr.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomato-septoria-3-500x384.jpg,image,pHash d=0 vs TRAIN/tomato-septoria-3.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomato-septoria-3.jpg,image,pHash d=0 vs TRAIN/tomato-septoria-3-500x384.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomato-septoria-5-500x384.jpg,image,pHash d=0 vs TRAIN/tomato-septoria-5.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomato-septoria-5.jpg,image,pHash d=0 vs TRAIN/tomato-septoria-5-500x384.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomato-yellow-leaf-curl-disease.jpg,image,pHash d=0 vs TRAIN/tylc.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomato_D2b-Early-blight---RPitblado_zoom.jpg,image,pHash d=4 vs TRAIN/confused-bacterial-canker-early-blight-zoom.JPG.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomato_late-blight_04_zoom.jpg,image,pHash d=0 vs TRAIN/p1020084s.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomatoblight.jpg,image,pHash d=0 vs TRAIN/36-early-blight-concentric-rings.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomatoblight.jpg,image,pHash d=0 vs TRAIN/EBTomato.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tomatofactsheet.png.png,image,pHash d=2 vs TRAIN/Septoria-Tomato.jpg
+info,near_duplicate_candidate_within_split,TRAIN,two-peach-leaves-isolated-on-white-picture-id519433636.jpg,image,pHash d=4 vs TRAIN/stock-photo-two-peach-leaves-isolated-on-white-311533217.jpg
+info,near_duplicate_candidate_within_split,TRAIN,tylc.jpg,image,pHash d=0 vs TRAIN/tomato-yellow-leaf-curl-disease.jpg
+info,near_duplicate_candidate_within_split,TRAIN,xgray-leaf-spot.jpg.pagespeed.ic.ltF8KfKtQ1.jpg,image,pHash d=0 vs TRAIN/gray-leaf-spot.jpg
+info,non_rgb_mode,TRAIN,2f73110f80014a25a53f9551c94bf164.png.jpg,image,mode=RGBA
+info,non_rgb_mode,TRAIN,6-14-11%20ANNEMIEK%20blkRotSp.jpg,image,mode=CMYK
+info,non_rgb_mode,TRAIN,Fig-17-Apple-rust-on-lower-surface-on-leaf-at-extreme.jpg,image,mode=L
+info,non_rgb_mode,TRAIN,Gray%20Leaf%20SpotCORN039.JPG.jpg,image,mode=CMYK
+info,non_rgb_mode,TRAIN,Rust--CA.jpg,image,mode=CMYK
+info,non_rgb_mode,TRAIN,SouthernRustLeaf.png.jpg,image,mode=RGBA
+info,non_rgb_mode,TRAIN,WildGrapeLeaf_cutout.jpg,image,mode=CMYK
+info,non_rgb_mode,TRAIN,powderymildew_300.jpg,image,mode=CMYK
+info,non_rgb_mode,TRAIN,ppth-friskop-1-corn-rust.png.jpg,image,mode=RGBA
+info,non_rgb_mode,TRAIN,southernrust1.png.jpg,image,mode=RGBA
+info,non_rgb_mode,TRAIN,tomatofactsheet.png.png,image,mode=RGBA
+info,unannotated,TEST,stock-photo-cultivar-marrow-leaf-strongly-affected-with-a-powdery-mildew-in-the-summer-garden-707948062.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,unannotated,TEST,summersquashpowderymildew.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,unannotated,TRAIN,Acorn_squash_leaves_155937_original.jpg?1472584664,reconcile,csv_rows=0 xml_boxes=0
+info,unannotated,TRAIN,Tomato%20physiologic%20leaf%20roll1F.JPG.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,unannotated,TRAIN,ac-0018.pdf-2_2.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,unannotated,TRAIN,image_%281%29.jpg?1438794239,reconcile,csv_rows=0 xml_boxes=0
+info,unannotated,TRAIN,image_1500x1500%253E.jpg?1472881613,reconcile,csv_rows=0 xml_boxes=0
+info,unannotated,TRAIN,nclb-2016-tytorrence.jpg?w=500&h=889,reconcile,csv_rows=0 xml_boxes=0
+info,unannotated,TRAIN,powdery_mildew2_by_pollinator-wikimedia_commons.jpg?itok=PnSi4Nfy,reconcile,csv_rows=0 xml_boxes=0
+info,unannotated,TRAIN,powdery_mildew_002_full_width.jpg?itok=lKNpiywu,reconcile,csv_rows=0 xml_boxes=0
+info,unannotated,TRAIN,tdisease_1.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TEST,squashsilver2.JPG.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TRAIN,270412tglr-wild-strawberry-flowers-and-leaf-patch.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TRAIN,Black+Raspberry+Leaves+3.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TRAIN,Downy%20mildew.JPG.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TRAIN,Hydrangea+%2527Claudie%2527%252C+Powdery+Mildew.JPG.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TRAIN,aquilegia-powdery-mildew-erysiphe-aquilegiae-on-columbine-leaves-bga5xr.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TRAIN,pm1_600px.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TRAIN,powdery-mildew-erysiphe-plantani-on-young-sycamore-leaf-b372wn.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TRAIN,raspberries.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TRAIN,raspberry-db.jpg,reconcile,csv_rows=0 xml_boxes=0
+info,xml_empty,TRAIN,tomato_D4a-TobRingspotVirus-1000077_zoom.jpg,reconcile,csv_rows=0 xml_boxes=0

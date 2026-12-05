@@ -23,6 +23,8 @@ Class candidates (chưa freeze): healthy, early_blight, late_blight, bacterial_s
 cv/scripts/check_env.py
 cv/scripts/make_raw_manifest.py   # P1.2 provenance: build/verify raw snapshot checksums
 cv/scripts/audit_dataset.py
+cv/scripts/plantdoc_annotations.py # P1.3/P1.5 shared: CSV/VOC parsing, reconciliation, box checks
+cv/scripts/image_checks.py         # P1.3 shared: decode, EXIF, sha256, perceptual hashes
 cv/scripts/prepare_dataset.py
 cv/scripts/validate_dataset.py
 cv/scripts/train.py          # P2
@@ -36,7 +38,8 @@ datasets/manifests/plantdoc.raw-manifest.json, plantdoc.raw-files.csv
 experiments/env/environment-report.{json,md}
 experiments/data-audit/report.md
 experiments/data-audit/stats.json
-experiments/data-audit/previews/
+experiments/data-audit/{issues,images,near-duplicates}.csv, visual-review.md
+experiments/data-audit/previews/   # generated, git-ignored (derived dataset images)
 ```
 
 ### 3.1 Environment and raw input

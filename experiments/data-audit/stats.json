@@ -1,0 +1,2432 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-12-05T05:20:44Z",
+    "generated_by": "cv/scripts/audit_dataset.py",
+    "repo_git_head": "8408385b1361304025d33adff108ae6709dd3d99",
+    "raw_dir": "datasets/raw/plantdoc",
+    "raw_commit": "4730a233a555b30ee98e0879c63ad25d82407455",
+    "raw_tree_sha256": "5f32e04d61193832283e9630ef5e701ba106a9998d0f267c86c788e796fbe3e0",
+    "files_verified_against_manifest": 5198,
+    "seed": 42,
+    "params": {
+      "per_class": 2,
+      "phash_threshold": 6,
+      "dup_box_iou": 0.9,
+      "imgsz_for_box_size": 640
+    },
+    "versions": {
+      "python": "3.11.17",
+      "numpy": "2.4.6",
+      "pillow": "13.0.0"
+    },
+    "elapsed_s": 54.0
+  },
+  "files": {
+    "TRAIN": {
+      "image_files": 2364,
+      "xml_files": 2356,
+      "decoded_ok": 2364,
+      "decode_failed": 0,
+      "formats": {
+        "JPEG": 2357,
+        "PNG": 5,
+        "MPO": 2
+      },
+      "modes": {
+        "RGB": 2353,
+        "RGBA": 5,
+        "CMYK": 5,
+        "L": 1
+      },
+      "extensions_normalized": {
+        "jpg": 2362,
+        "jpeg": 1,
+        "png": 1
+      },
+      "exif_orientation": {
+        "None": 1747,
+        "0": 7,
+        "1": 584,
+        "6": 18,
+        "3": 3,
+        "8": 5
+      },
+      "csv_header": [
+        "filename",
+        "width",
+        "height",
+        "class",
+        "xmin",
+        "ymin",
+        "xmax",
+        "ymax"
+      ],
+      "csv_rows": 8469,
+      "csv_unique_filenames": 2345,
+      "csv_raw_label_counts": {
+        "Apple Scab Leaf": 158,
+        "Apple leaf": 237,
+        "Apple rust leaf": 168,
+        "Bell_pepper leaf": 312,
+        "Bell_pepper leaf spot": 249,
+        "Blueberry leaf": 827,
+        "Cherry leaf": 221,
+        "Corn Gray leaf spot": 75,
+        "Corn leaf blight": 360,
+        "Corn rust leaf": 117,
+        "Peach leaf": 610,
+        "Potato leaf": 11,
+        "Potato leaf early blight": 316,
+        "Potato leaf late blight": 240,
+        "Raspberry leaf": 539,
+        "Soyabean leaf": 246,
+        "Squash Powdery mildew leaf": 251,
+        "Strawberry leaf": 462,
+        "Tomato Early blight leaf": 195,
+        "Tomato Septoria leaf spot": 412,
+        "Tomato leaf": 369,
+        "Tomato leaf bacterial spot": 266,
+        "Tomato leaf late blight": 207,
+        "Tomato leaf mosaic virus": 225,
+        "Tomato leaf yellow virus": 787,
+        "Tomato mold leaf": 277,
+        "Tomato two spotted spider mites leaf": 2,
+        "grape leaf": 205,
+        "grape leaf black rot": 125
+      },
+      "xml_boxes_total": 8469,
+      "xml_difficult_boxes": 1,
+      "xml_truncated_boxes": 1314,
+      "reconciliation_status": {
+        "consistent": 2341,
+        "csv_xml_conflict": 1,
+        "unannotated": 9,
+        "xml_empty": 10,
+        "xml_only": 3
+      },
+      "orphans": {
+        "csv_filenames_without_image": [
+          "NCLB.jpg",
+          "early-blight-1.jpg",
+          "powdery-mildew-on-squash-leaves.jpg"
+        ],
+        "xml_without_image": [
+          "NCLB"
+        ]
+      },
+      "annotation_frame": {
+        "stored": 2359,
+        "exif_transposed": 5
+      },
+      "exif_orientation_by_annotation_frame": {
+        "0|stored": 7,
+        "1|stored": 584,
+        "3|stored": 3,
+        "6|exif_transposed": 4,
+        "6|stored": 14,
+        "8|exif_transposed": 1,
+        "8|stored": 4,
+        "None|stored": 1747
+      }
+    },
+    "TEST": {
+      "image_files": 239,
+      "xml_files": 237,
+      "decoded_ok": 239,
+      "decode_failed": 0,
+      "formats": {
+        "JPEG": 239
+      },
+      "modes": {
+        "RGB": 239
+      },
+      "extensions_normalized": {
+        "jpg": 239
+      },
+      "exif_orientation": {
+        "None": 190,
+        "1": 46,
+        "6": 3
+      },
+      "csv_header": [
+        "filename",
+        "width",
+        "height",
+        "class",
+        "xmin",
+        "ymin",
+        "xmax",
+        "ymax"
+      ],
+      "csv_rows": 452,
+      "csv_unique_filenames": 236,
+      "csv_raw_label_counts": {
+        "Apple Scab Leaf": 13,
+        "Apple leaf": 10,
+        "Apple rust leaf": 11,
+        "Bell_pepper leaf": 11,
+        "Bell_pepper leaf spot": 15,
+        "Blueberry leaf": 22,
+        "Cherry leaf": 19,
+        "Corn Gray leaf spot": 4,
+        "Corn leaf blight": 12,
+        "Corn rust leaf": 10,
+        "Peach leaf": 10,
+        "Potato leaf early blight": 17,
+        "Potato leaf late blight": 10,
+        "Raspberry leaf": 17,
+        "Soyabean leaf": 20,
+        "Squash Powdery mildew leaf": 6,
+        "Strawberry leaf": 30,
+        "Tomato Early blight leaf": 19,
+        "Tomato Septoria leaf spot": 24,
+        "Tomato leaf": 27,
+        "Tomato leaf bacterial spot": 14,
+        "Tomato leaf late blight": 14,
+        "Tomato leaf mosaic virus": 36,
+        "Tomato leaf yellow virus": 42,
+        "Tomato mold leaf": 16,
+        "grape leaf": 15,
+        "grape leaf black rot": 8
+      },
+      "xml_boxes_total": 452,
+      "xml_difficult_boxes": 0,
+      "xml_truncated_boxes": 66,
+      "reconciliation_status": {
+        "consistent": 236,
+        "unannotated": 2,
+        "xml_empty": 1
+      },
+      "orphans": {
+        "csv_filenames_without_image": [],
+        "xml_without_image": []
+      },
+      "annotation_frame": {
+        "stored": 239
+      },
+      "exif_orientation_by_annotation_frame": {
+        "1|stored": 46,
+        "6|stored": 3,
+        "None|stored": 190
+      }
+    }
+  },
+  "splits": {
+    "TRAIN": {
+      "classes": {
+        "Apple Scab Leaf": {
+          "images": 83,
+          "boxes": 158,
+          "images_single_class": 83
+        },
+        "Apple leaf": {
+          "images": 82,
+          "boxes": 237,
+          "images_single_class": 82
+        },
+        "Apple rust leaf": {
+          "images": 79,
+          "boxes": 168,
+          "images_single_class": 79
+        },
+        "Bell_pepper leaf": {
+          "images": 53,
+          "boxes": 312,
+          "images_single_class": 53
+        },
+        "Bell_pepper leaf spot": {
+          "images": 62,
+          "boxes": 249,
+          "images_single_class": 62
+        },
+        "Blueberry leaf": {
+          "images": 106,
+          "boxes": 827,
+          "images_single_class": 106
+        },
+        "Cherry leaf": {
+          "images": 47,
+          "boxes": 221,
+          "images_single_class": 47
+        },
+        "Corn Gray leaf spot": {
+          "images": 64,
+          "boxes": 75,
+          "images_single_class": 64
+        },
+        "Corn leaf blight": {
+          "images": 180,
+          "boxes": 358,
+          "images_single_class": 180
+        },
+        "Corn rust leaf": {
+          "images": 106,
+          "boxes": 117,
+          "images_single_class": 106
+        },
+        "Peach leaf": {
+          "images": 103,
+          "boxes": 610,
+          "images_single_class": 103
+        },
+        "Potato leaf": {
+          "images": 3,
+          "boxes": 11,
+          "images_single_class": 0
+        },
+        "Potato leaf early blight": {
+          "images": 110,
+          "boxes": 308,
+          "images_single_class": 105
+        },
+        "Potato leaf late blight": {
+          "images": 98,
+          "boxes": 240,
+          "images_single_class": 96
+        },
+        "Raspberry leaf": {
+          "images": 112,
+          "boxes": 539,
+          "images_single_class": 112
+        },
+        "Soyabean leaf": {
+          "images": 57,
+          "boxes": 246,
+          "images_single_class": 57
+        },
+        "Squash Powdery mildew leaf": {
+          "images": 124,
+          "boxes": 248,
+          "images_single_class": 124
+        },
+        "Strawberry leaf": {
+          "images": 88,
+          "boxes": 462,
+          "images_single_class": 88
+        },
+        "Tomato Early blight leaf": {
+          "images": 80,
+          "boxes": 193,
+          "images_single_class": 70
+        },
+        "Tomato Septoria leaf spot": {
+          "images": 140,
+          "boxes": 412,
+          "images_single_class": 139
+        },
+        "Tomato leaf": {
+          "images": 64,
+          "boxes": 369,
+          "images_single_class": 52
+        },
+        "Tomato leaf bacterial spot": {
+          "images": 104,
+          "boxes": 266,
+          "images_single_class": 101
+        },
+        "Tomato leaf late blight": {
+          "images": 102,
+          "boxes": 207,
+          "images_single_class": 101
+        },
+        "Tomato leaf mosaic virus": {
+          "images": 45,
+          "boxes": 225,
+          "images_single_class": 44
+        },
+        "Tomato leaf yellow virus": {
+          "images": 70,
+          "boxes": 787,
+          "images_single_class": 70
+        },
+        "Tomato mold leaf": {
+          "images": 85,
+          "boxes": 277,
+          "images_single_class": 85
+        },
+        "Tomato two spotted spider mites leaf": {
+          "images": 2,
+          "boxes": 2,
+          "images_single_class": 0
+        },
+        "grape leaf": {
+          "images": 57,
+          "boxes": 205,
+          "images_single_class": 57
+        },
+        "grape leaf black rot": {
+          "images": 56,
+          "boxes": 125,
+          "images_single_class": 56
+        }
+      },
+      "boxes_in_non_consistent_images_by_label": {
+        "Potato leaf early blight": 10,
+        "Squash Powdery mildew leaf": 3,
+        "Tomato Early blight leaf": 2
+      },
+      "consistent_images": 2341,
+      "consistent_boxes": 8454,
+      "boxes_per_image": {
+        "p00": 1.0,
+        "p05": 1.0,
+        "p25": 1.0,
+        "p50": 2.0,
+        "p75": 5.0,
+        "p95": 11.0,
+        "p100": 42.0
+      },
+      "mixed_class_images": 19,
+      "mixed_tomato_and_non_tomato_images": 0,
+      "top_label_combinations": {
+        "Tomato Early blight leaf + Tomato leaf": 8,
+        "Potato leaf + Potato leaf early blight": 3,
+        "Tomato Early blight leaf + Tomato leaf bacterial spot + Tomato two spotted spider mites leaf": 2,
+        "Potato leaf early blight + Potato leaf late blight": 2,
+        "Tomato Septoria leaf spot + Tomato leaf": 1,
+        "Tomato leaf + Tomato leaf bacterial spot": 1,
+        "Tomato leaf + Tomato leaf mosaic virus": 1,
+        "Tomato leaf + Tomato leaf late blight": 1
+      },
+      "box_rel_area_quantiles": {
+        "Apple Scab Leaf": {
+          "p00": 0.00011,
+          "p05": 0.03204,
+          "p25": 0.08566,
+          "p50": 0.16885,
+          "p75": 0.39432,
+          "p95": 0.7897,
+          "p100": 0.98374
+        },
+        "Apple leaf": {
+          "p00": 0.00903,
+          "p05": 0.0205,
+          "p25": 0.04966,
+          "p50": 0.09728,
+          "p75": 0.15634,
+          "p95": 0.57045,
+          "p100": 0.76443
+        },
+        "Apple rust leaf": {
+          "p00": 0.00494,
+          "p05": 0.02419,
+          "p25": 0.06856,
+          "p50": 0.16875,
+          "p75": 0.42475,
+          "p95": 0.90685,
+          "p100": 0.99109
+        },
+        "Bell_pepper leaf": {
+          "p00": 0.00572,
+          "p05": 0.01187,
+          "p25": 0.02235,
+          "p50": 0.04208,
+          "p75": 0.08366,
+          "p95": 0.20303,
+          "p100": 0.58277
+        },
+        "Bell_pepper leaf spot": {
+          "p00": 0.00634,
+          "p05": 0.01458,
+          "p25": 0.0286,
+          "p50": 0.05211,
+          "p75": 0.12687,
+          "p95": 0.50808,
+          "p100": 0.87786
+        },
+        "Blueberry leaf": {
+          "p00": 0.0028,
+          "p05": 0.00952,
+          "p25": 0.01912,
+          "p50": 0.03636,
+          "p75": 0.06692,
+          "p95": 0.15606,
+          "p100": 0.86455
+        },
+        "Cherry leaf": {
+          "p00": 0.01178,
+          "p05": 0.02341,
+          "p25": 0.0483,
+          "p50": 0.07673,
+          "p75": 0.12359,
+          "p95": 0.27081,
+          "p100": 0.81618
+        },
+        "Corn Gray leaf spot": {
+          "p00": 0.07402,
+          "p05": 0.11282,
+          "p25": 0.38647,
+          "p50": 0.7375,
+          "p75": 0.91367,
+          "p95": 0.98992,
+          "p100": 14.636
+        },
+        "Corn leaf blight": {
+          "p00": 0.001,
+          "p05": 0.03609,
+          "p25": 0.10656,
+          "p50": 0.27066,
+          "p75": 0.5607,
+          "p95": 0.87795,
+          "p100": 0.96407
+        },
+        "Corn rust leaf": {
+          "p00": 0.13953,
+          "p05": 0.29445,
+          "p25": 0.50062,
+          "p50": 0.752,
+          "p75": 0.921,
+          "p95": 0.99285,
+          "p100": 39.06125
+        },
+        "Peach leaf": {
+          "p00": 0.00227,
+          "p05": 0.00439,
+          "p25": 0.01454,
+          "p50": 0.04462,
+          "p75": 0.08717,
+          "p95": 0.21423,
+          "p100": 0.45222
+        },
+        "Potato leaf": {
+          "p00": 0.01481,
+          "p05": 0.01719,
+          "p25": 0.02155,
+          "p50": 0.03264,
+          "p75": 0.09267,
+          "p95": 0.10585,
+          "p100": 0.10929
+        },
+        "Potato leaf early blight": {
+          "p00": 0.00285,
+          "p05": 0.0108,
+          "p25": 0.04098,
+          "p50": 0.08847,
+          "p75": 0.25821,
+          "p95": 0.90862,
+          "p100": 0.99489
+        },
+        "Potato leaf late blight": {
+          "p00": 0.01274,
+          "p05": 0.01996,
+          "p25": 0.04903,
+          "p50": 0.10837,
+          "p75": 0.27119,
+          "p95": 0.74017,
+          "p100": 0.98006
+        },
+        "Raspberry leaf": {
+          "p00": 0.00521,
+          "p05": 0.01383,
+          "p25": 0.03154,
+          "p50": 0.06207,
+          "p75": 0.10268,
+          "p95": 0.24887,
+          "p100": 0.98506
+        },
+        "Soyabean leaf": {
+          "p00": 0.00241,
+          "p05": 0.00895,
+          "p25": 0.03027,
+          "p50": 0.0684,
+          "p75": 0.11712,
+          "p95": 0.22652,
+          "p100": 0.93435
+        },
+        "Squash Powdery mildew leaf": {
+          "p00": 0.01513,
+          "p05": 0.04486,
+          "p25": 0.09996,
+          "p50": 0.20616,
+          "p75": 0.6158,
+          "p95": 0.94451,
+          "p100": 0.99909
+        },
+        "Strawberry leaf": {
+          "p00": 0.00651,
+          "p05": 0.01637,
+          "p25": 0.03793,
+          "p50": 0.06582,
+          "p75": 0.15358,
+          "p95": 0.24761,
+          "p100": 0.71604
+        },
+        "Tomato Early blight leaf": {
+          "p00": 0.00559,
+          "p05": 0.01103,
+          "p25": 0.03844,
+          "p50": 0.0755,
+          "p75": 0.28061,
+          "p95": 0.75639,
+          "p100": 0.98407
+        },
+        "Tomato Septoria leaf spot": {
+          "p00": 0.00868,
+          "p05": 0.02025,
+          "p25": 0.04684,
+          "p50": 0.0938,
+          "p75": 0.2099,
+          "p95": 0.74767,
+          "p100": 0.97347
+        },
+        "Tomato leaf": {
+          "p00": 0.00395,
+          "p05": 0.00641,
+          "p25": 0.01598,
+          "p50": 0.0338,
+          "p75": 0.0707,
+          "p95": 0.1623,
+          "p100": 0.88502
+        },
+        "Tomato leaf bacterial spot": {
+          "p00": 0.00261,
+          "p05": 0.00878,
+          "p25": 0.03516,
+          "p50": 0.11272,
+          "p75": 0.26547,
+          "p95": 0.7363,
+          "p100": 0.97186
+        },
+        "Tomato leaf late blight": {
+          "p00": 0.01408,
+          "p05": 0.03055,
+          "p25": 0.08784,
+          "p50": 0.1781,
+          "p75": 0.43824,
+          "p95": 0.90707,
+          "p100": 0.97983
+        },
+        "Tomato leaf mosaic virus": {
+          "p00": 0.00669,
+          "p05": 0.00907,
+          "p25": 0.02364,
+          "p50": 0.05558,
+          "p75": 0.10094,
+          "p95": 0.24559,
+          "p100": 0.93444
+        },
+        "Tomato leaf yellow virus": {
+          "p00": 0.00053,
+          "p05": 0.00209,
+          "p25": 0.00596,
+          "p50": 0.01452,
+          "p75": 0.03014,
+          "p95": 0.08007,
+          "p100": 0.18562
+        },
+        "Tomato mold leaf": {
+          "p00": 0.00226,
+          "p05": 0.00763,
+          "p25": 0.02844,
+          "p50": 0.06983,
+          "p75": 0.20646,
+          "p95": 0.87209,
+          "p100": 0.98308
+        },
+        "Tomato two spotted spider mites leaf": {
+          "p00": 0.15133,
+          "p05": 0.15328,
+          "p25": 0.16108,
+          "p50": 0.17083,
+          "p75": 0.18058,
+          "p95": 0.18839,
+          "p100": 0.19034
+        },
+        "__all__": {
+          "p00": 0.00011,
+          "p05": 0.00743,
+          "p25": 0.02724,
+          "p50": 0.06419,
+          "p75": 0.15545,
+          "p95": 0.72117,
+          "p100": 39.06125
+        },
+        "grape leaf": {
+          "p00": 0.00778,
+          "p05": 0.01429,
+          "p25": 0.03654,
+          "p50": 0.08241,
+          "p75": 0.14882,
+          "p95": 0.59439,
+          "p100": 0.96877
+        },
+        "grape leaf black rot": {
+          "p00": 0.00992,
+          "p05": 0.0303,
+          "p25": 0.05984,
+          "p50": 0.15758,
+          "p75": 0.37519,
+          "p95": 0.94989,
+          "p100": 0.99362
+        }
+      },
+      "box_min_side_at_640_quantiles": {
+        "Apple Scab Leaf": {
+          "p00": 6.82667,
+          "p05": 83.02222,
+          "p25": 129.54906,
+          "p50": 187.23758,
+          "p75": 274.66667,
+          "p95": 419.62,
+          "p100": 527.32394
+        },
+        "Apple leaf": {
+          "p00": 39.04762,
+          "p05": 58.96127,
+          "p25": 98.125,
+          "p50": 144.85854,
+          "p75": 196.26667,
+          "p95": 343.48133,
+          "p100": 472.51064
+        },
+        "Apple rust leaf": {
+          "p00": 36.8,
+          "p05": 68.94255,
+          "p25": 120.70012,
+          "p50": 182.72593,
+          "p75": 285.67742,
+          "p95": 432.38392,
+          "p100": 516.81257
+        },
+        "Bell_pepper leaf": {
+          "p00": 28.125,
+          "p05": 46.56356,
+          "p25": 66.71875,
+          "p50": 91.09127,
+          "p75": 128.83529,
+          "p95": 206.3318,
+          "p100": 390.4
+        },
+        "Bell_pepper leaf spot": {
+          "p00": 25.77778,
+          "p05": 52.02614,
+          "p25": 72.8,
+          "p50": 104.8,
+          "p75": 153.0,
+          "p95": 325.44,
+          "p100": 570.29703
+        },
+        "Blueberry leaf": {
+          "p00": 23.61702,
+          "p05": 45.26163,
+          "p25": 63.41235,
+          "p50": 87.87234,
+          "p75": 117.55,
+          "p95": 189.18667,
+          "p100": 440.76358
+        },
+        "Cherry leaf": {
+          "p00": 37.73585,
+          "p05": 61.53846,
+          "p25": 96.89489,
+          "p50": 123.33333,
+          "p75": 162.4,
+          "p95": 238.43137,
+          "p100": 329.60506
+        },
+        "Corn Gray leaf spot": {
+          "p00": 63.15169,
+          "p05": 116.71555,
+          "p25": 204.01283,
+          "p50": 337.6378,
+          "p75": 426.13333,
+          "p95": 489.1274,
+          "p100": 1834.3662
+        },
+        "Corn leaf blight": {
+          "p00": 3.33333,
+          "p05": 63.88,
+          "p25": 114.43036,
+          "p50": 179.00288,
+          "p75": 284.07798,
+          "p95": 414.18667,
+          "p100": 618.24
+        },
+        "Corn rust leaf": {
+          "p00": 140.8,
+          "p05": 191.10211,
+          "p25": 285.09091,
+          "p50": 362.53968,
+          "p75": 428.0,
+          "p95": 479.46078,
+          "p100": 2877.44
+        },
+        "Peach leaf": {
+          "p00": 16.4,
+          "p05": 26.19718,
+          "p25": 48.4,
+          "p50": 87.10877,
+          "p75": 131.35273,
+          "p95": 206.41187,
+          "p100": 348.55385
+        },
+        "Potato leaf": {
+          "p00": 55.2,
+          "p05": 58.4,
+          "p25": 68.4,
+          "p50": 80.0,
+          "p75": 139.75417,
+          "p95": 152.5,
+          "p100": 156.875
+        },
+        "Potato leaf early blight": {
+          "p00": 24.88889,
+          "p05": 43.8249,
+          "p25": 88.9638,
+          "p50": 135.53231,
+          "p75": 223.23636,
+          "p95": 425.14489,
+          "p100": 622.44973
+        },
+        "Potato leaf late blight": {
+          "p00": 41.84615,
+          "p05": 62.99077,
+          "p25": 100.22175,
+          "p50": 152.0,
+          "p75": 219.28201,
+          "p95": 397.244,
+          "p100": 632.32
+        },
+        "Raspberry leaf": {
+          "p00": 25.0,
+          "p05": 50.79077,
+          "p25": 83.33913,
+          "p50": 111.6,
+          "p75": 150.9545,
+          "p95": 248.17396,
+          "p100": 476.4
+        },
+        "Soyabean leaf": {
+          "p00": 24.66667,
+          "p05": 46.25,
+          "p25": 85.94444,
+          "p50": 122.56205,
+          "p75": 163.1289,
+          "p95": 237.4323,
+          "p100": 452.31929
+        },
+        "Squash Powdery mildew leaf": {
+          "p00": 52.28706,
+          "p05": 90.23173,
+          "p25": 139.71591,
+          "p50": 214.69591,
+          "p75": 372.66731,
+          "p95": 476.275,
+          "p100": 603.75221
+        },
+        "Strawberry leaf": {
+          "p00": 37.92593,
+          "p05": 56.91593,
+          "p25": 95.64015,
+          "p50": 129.71429,
+          "p75": 202.2226,
+          "p95": 271.56835,
+          "p100": 408.17778
+        },
+        "Tomato Early blight leaf": {
+          "p00": 27.30159,
+          "p05": 45.53284,
+          "p25": 79.2,
+          "p50": 123.29412,
+          "p75": 247.14286,
+          "p95": 397.48889,
+          "p100": 577.36571
+        },
+        "Tomato Septoria leaf spot": {
+          "p00": 34.13333,
+          "p05": 62.54667,
+          "p25": 99.2,
+          "p50": 139.12443,
+          "p75": 213.61693,
+          "p95": 378.20937,
+          "p100": 627.2
+        },
+        "Tomato leaf": {
+          "p00": 22.08,
+          "p05": 37.20133,
+          "p25": 55.2,
+          "p50": 82.07367,
+          "p75": 121.6,
+          "p95": 212.23989,
+          "p100": 385.84362
+        },
+        "Tomato leaf bacterial spot": {
+          "p00": 17.23077,
+          "p05": 37.4332,
+          "p25": 83.25,
+          "p50": 156.30417,
+          "p75": 238.04051,
+          "p95": 406.396,
+          "p100": 614.4
+        },
+        "Tomato leaf late blight": {
+          "p00": 49.6,
+          "p05": 76.9175,
+          "p25": 135.46667,
+          "p50": 191.05045,
+          "p75": 302.87843,
+          "p95": 454.1626,
+          "p100": 599.04
+        },
+        "Tomato leaf mosaic virus": {
+          "p00": 29.42529,
+          "p05": 43.33372,
+          "p25": 71.31429,
+          "p50": 108.81844,
+          "p75": 153.08357,
+          "p95": 247.90523,
+          "p100": 618.66667
+        },
+        "Tomato leaf yellow virus": {
+          "p00": 6.4,
+          "p05": 19.08657,
+          "p25": 35.625,
+          "p50": 55.41899,
+          "p75": 81.06667,
+          "p95": 133.3478,
+          "p100": 196.0
+        },
+        "Tomato mold leaf": {
+          "p00": 17.33333,
+          "p05": 40.52463,
+          "p25": 72.53333,
+          "p50": 124.83951,
+          "p75": 204.8,
+          "p95": 411.26662,
+          "p100": 631.46667
+        },
+        "Tomato two spotted spider mites leaf": {
+          "p00": 195.33333,
+          "p05": 195.53333,
+          "p25": 196.33333,
+          "p50": 197.33333,
+          "p75": 198.33333,
+          "p95": 199.13333,
+          "p100": 199.33333
+        },
+        "__all__": {
+          "p00": 3.33333,
+          "p05": 37.97407,
+          "p25": 74.05571,
+          "p50": 114.88882,
+          "p75": 180.62431,
+          "p95": 381.26045,
+          "p100": 2877.44
+        },
+        "grape leaf": {
+          "p00": 34.0176,
+          "p05": 56.02346,
+          "p25": 95.6,
+          "p50": 144.0,
+          "p75": 188.56313,
+          "p95": 403.49345,
+          "p100": 610.62802
+        },
+        "grape leaf black rot": {
+          "p00": 49.38272,
+          "p05": 68.14815,
+          "p25": 112.8,
+          "p50": 198.4,
+          "p75": 302.22222,
+          "p95": 477.61887,
+          "p100": 597.33333
+        }
+      },
+      "box_min_side_at_640_buckets": {
+        "Apple Scab Leaf": {
+          ">=32": 157,
+          "<8": 1
+        },
+        "Apple leaf": {
+          ">=32": 237
+        },
+        "Apple rust leaf": {
+          ">=32": 168
+        },
+        "Bell_pepper leaf": {
+          ">=32": 311,
+          "16-32": 1
+        },
+        "Bell_pepper leaf spot": {
+          ">=32": 248,
+          "16-32": 1
+        },
+        "Blueberry leaf": {
+          ">=32": 822,
+          "16-32": 5
+        },
+        "Cherry leaf": {
+          ">=32": 221
+        },
+        "Corn Gray leaf spot": {
+          ">=32": 75
+        },
+        "Corn leaf blight": {
+          ">=32": 357,
+          "<8": 1
+        },
+        "Corn rust leaf": {
+          ">=32": 117
+        },
+        "Peach leaf": {
+          ">=32": 545,
+          "16-32": 65
+        },
+        "Potato leaf": {
+          ">=32": 11
+        },
+        "Potato leaf early blight": {
+          ">=32": 304,
+          "16-32": 4
+        },
+        "Potato leaf late blight": {
+          ">=32": 240
+        },
+        "Raspberry leaf": {
+          ">=32": 537,
+          "16-32": 2
+        },
+        "Soyabean leaf": {
+          ">=32": 240,
+          "16-32": 6
+        },
+        "Squash Powdery mildew leaf": {
+          ">=32": 248
+        },
+        "Strawberry leaf": {
+          ">=32": 462
+        },
+        "Tomato Early blight leaf": {
+          ">=32": 191,
+          "16-32": 2
+        },
+        "Tomato Septoria leaf spot": {
+          ">=32": 412
+        },
+        "Tomato leaf": {
+          ">=32": 359,
+          "16-32": 10
+        },
+        "Tomato leaf bacterial spot": {
+          ">=32": 260,
+          "16-32": 6
+        },
+        "Tomato leaf late blight": {
+          ">=32": 207
+        },
+        "Tomato leaf mosaic virus": {
+          ">=32": 222,
+          "16-32": 3
+        },
+        "Tomato leaf yellow virus": {
+          ">=32": 634,
+          "16-32": 137,
+          "8-16": 15,
+          "<8": 1
+        },
+        "Tomato mold leaf": {
+          ">=32": 270,
+          "16-32": 7
+        },
+        "Tomato two spotted spider mites leaf": {
+          ">=32": 2
+        },
+        "__all__": {
+          ">=32": 8187,
+          "16-32": 249,
+          "<8": 3,
+          "8-16": 15
+        },
+        "grape leaf": {
+          ">=32": 205
+        },
+        "grape leaf black rot": {
+          ">=32": 125
+        }
+      },
+      "box_rel_area_buckets": {
+        "Apple Scab Leaf": {
+          "10-50%": 77,
+          "1-10%": 53,
+          ">=50%": 27,
+          "<1%": 1
+        },
+        "Apple leaf": {
+          "10-50%": 100,
+          "1-10%": 123,
+          "<1%": 1,
+          ">=50%": 13
+        },
+        "Apple rust leaf": {
+          "1-10%": 60,
+          "<1%": 2,
+          "10-50%": 73,
+          ">=50%": 33
+        },
+        "Bell_pepper leaf": {
+          "10-50%": 60,
+          "1-10%": 241,
+          ">=50%": 2,
+          "<1%": 9
+        },
+        "Bell_pepper leaf spot": {
+          "10-50%": 66,
+          "1-10%": 165,
+          ">=50%": 14,
+          "<1%": 4
+        },
+        "Blueberry leaf": {
+          "10-50%": 106,
+          "1-10%": 664,
+          ">=50%": 6,
+          "<1%": 51
+        },
+        "Cherry leaf": {
+          "10-50%": 81,
+          "1-10%": 139,
+          ">=50%": 1
+        },
+        "Corn Gray leaf spot": {
+          ">=50%": 48,
+          "10-50%": 23,
+          "1-10%": 4
+        },
+        "Corn leaf blight": {
+          ">=50%": 99,
+          "10-50%": 175,
+          "1-10%": 83,
+          "<1%": 1
+        },
+        "Corn rust leaf": {
+          ">=50%": 88,
+          "10-50%": 29
+        },
+        "Peach leaf": {
+          "1-10%": 368,
+          "<1%": 118,
+          "10-50%": 124
+        },
+        "Potato leaf": {
+          "1-10%": 8,
+          "10-50%": 3
+        },
+        "Potato leaf early blight": {
+          "10-50%": 98,
+          "1-10%": 148,
+          ">=50%": 48,
+          "<1%": 14
+        },
+        "Potato leaf late blight": {
+          ">=50%": 28,
+          "1-10%": 117,
+          "10-50%": 95
+        },
+        "Raspberry leaf": {
+          "10-50%": 136,
+          "1-10%": 386,
+          "<1%": 12,
+          ">=50%": 5
+        },
+        "Soyabean leaf": {
+          "1-10%": 149,
+          ">=50%": 3,
+          "10-50%": 80,
+          "<1%": 14
+        },
+        "Squash Powdery mildew leaf": {
+          ">=50%": 75,
+          "1-10%": 62,
+          "10-50%": 111
+        },
+        "Strawberry leaf": {
+          "1-10%": 288,
+          "10-50%": 165,
+          "<1%": 5,
+          ">=50%": 4
+        },
+        "Tomato Early blight leaf": {
+          "10-50%": 51,
+          "1-10%": 102,
+          ">=50%": 32,
+          "<1%": 8
+        },
+        "Tomato Septoria leaf spot": {
+          "10-50%": 148,
+          "1-10%": 214,
+          ">=50%": 48,
+          "<1%": 2
+        },
+        "Tomato leaf": {
+          "10-50%": 51,
+          "1-10%": 271,
+          "<1%": 44,
+          ">=50%": 3
+        },
+        "Tomato leaf bacterial spot": {
+          ">=50%": 38,
+          "10-50%": 105,
+          "1-10%": 103,
+          "<1%": 20
+        },
+        "Tomato leaf late blight": {
+          "10-50%": 100,
+          ">=50%": 48,
+          "1-10%": 59
+        },
+        "Tomato leaf mosaic virus": {
+          "1-10%": 149,
+          "<1%": 19,
+          "10-50%": 53,
+          ">=50%": 4
+        },
+        "Tomato leaf yellow virus": {
+          "1-10%": 470,
+          "<1%": 296,
+          "10-50%": 21
+        },
+        "Tomato mold leaf": {
+          ">=50%": 36,
+          "10-50%": 73,
+          "1-10%": 143,
+          "<1%": 25
+        },
+        "Tomato two spotted spider mites leaf": {
+          "10-50%": 2
+        },
+        "__all__": {
+          "10-50%": 2329,
+          "1-10%": 4737,
+          ">=50%": 739,
+          "<1%": 649
+        },
+        "grape leaf": {
+          "10-50%": 66,
+          "1-10%": 120,
+          ">=50%": 17,
+          "<1%": 2
+        },
+        "grape leaf black rot": {
+          ">=50%": 19,
+          "1-10%": 48,
+          "10-50%": 57,
+          "<1%": 1
+        }
+      },
+      "image_width_quantiles": {
+        "p00": 115.0,
+        "p05": 300.0,
+        "p25": 500.0,
+        "p50": 800.0,
+        "p75": 1300.0,
+        "p95": 3056.0,
+        "p100": 6000.0
+      },
+      "image_height_quantiles": {
+        "p00": 85.0,
+        "p05": 240.0,
+        "p25": 407.75,
+        "p50": 666.0,
+        "p75": 1165.0,
+        "p95": 2592.0,
+        "p100": 6000.0
+      },
+      "images_max_side_below_640": 769
+    },
+    "TEST": {
+      "classes": {
+        "Apple Scab Leaf": {
+          "images": 10,
+          "boxes": 13,
+          "images_single_class": 10
+        },
+        "Apple leaf": {
+          "images": 9,
+          "boxes": 10,
+          "images_single_class": 9
+        },
+        "Apple rust leaf": {
+          "images": 10,
+          "boxes": 11,
+          "images_single_class": 10
+        },
+        "Bell_pepper leaf": {
+          "images": 8,
+          "boxes": 11,
+          "images_single_class": 8
+        },
+        "Bell_pepper leaf spot": {
+          "images": 9,
+          "boxes": 15,
+          "images_single_class": 9
+        },
+        "Blueberry leaf": {
+          "images": 11,
+          "boxes": 22,
+          "images_single_class": 11
+        },
+        "Cherry leaf": {
+          "images": 10,
+          "boxes": 19,
+          "images_single_class": 10
+        },
+        "Corn Gray leaf spot": {
+          "images": 4,
+          "boxes": 4,
+          "images_single_class": 4
+        },
+        "Corn leaf blight": {
+          "images": 12,
+          "boxes": 12,
+          "images_single_class": 12
+        },
+        "Corn rust leaf": {
+          "images": 10,
+          "boxes": 10,
+          "images_single_class": 10
+        },
+        "Peach leaf": {
+          "images": 9,
+          "boxes": 10,
+          "images_single_class": 9
+        },
+        "Potato leaf early blight": {
+          "images": 8,
+          "boxes": 17,
+          "images_single_class": 8
+        },
+        "Potato leaf late blight": {
+          "images": 8,
+          "boxes": 10,
+          "images_single_class": 8
+        },
+        "Raspberry leaf": {
+          "images": 7,
+          "boxes": 17,
+          "images_single_class": 7
+        },
+        "Soyabean leaf": {
+          "images": 8,
+          "boxes": 20,
+          "images_single_class": 8
+        },
+        "Squash Powdery mildew leaf": {
+          "images": 6,
+          "boxes": 6,
+          "images_single_class": 6
+        },
+        "Strawberry leaf": {
+          "images": 8,
+          "boxes": 30,
+          "images_single_class": 8
+        },
+        "Tomato Early blight leaf": {
+          "images": 9,
+          "boxes": 19,
+          "images_single_class": 9
+        },
+        "Tomato Septoria leaf spot": {
+          "images": 11,
+          "boxes": 24,
+          "images_single_class": 11
+        },
+        "Tomato leaf": {
+          "images": 8,
+          "boxes": 27,
+          "images_single_class": 8
+        },
+        "Tomato leaf bacterial spot": {
+          "images": 9,
+          "boxes": 14,
+          "images_single_class": 9
+        },
+        "Tomato leaf late blight": {
+          "images": 10,
+          "boxes": 14,
+          "images_single_class": 10
+        },
+        "Tomato leaf mosaic virus": {
+          "images": 10,
+          "boxes": 36,
+          "images_single_class": 10
+        },
+        "Tomato leaf yellow virus": {
+          "images": 6,
+          "boxes": 42,
+          "images_single_class": 6
+        },
+        "Tomato mold leaf": {
+          "images": 6,
+          "boxes": 16,
+          "images_single_class": 6
+        },
+        "grape leaf": {
+          "images": 12,
+          "boxes": 15,
+          "images_single_class": 12
+        },
+        "grape leaf black rot": {
+          "images": 8,
+          "boxes": 8,
+          "images_single_class": 8
+        }
+      },
+      "boxes_in_non_consistent_images_by_label": {},
+      "consistent_images": 236,
+      "consistent_boxes": 452,
+      "boxes_per_image": {
+        "p00": 1.0,
+        "p05": 1.0,
+        "p25": 1.0,
+        "p50": 1.0,
+        "p75": 2.25,
+        "p95": 6.0,
+        "p100": 12.0
+      },
+      "mixed_class_images": 0,
+      "mixed_tomato_and_non_tomato_images": 0,
+      "top_label_combinations": {},
+      "box_rel_area_quantiles": {
+        "Apple Scab Leaf": {
+          "p00": 0.11125,
+          "p05": 0.14817,
+          "p25": 0.23572,
+          "p50": 0.38829,
+          "p75": 0.59796,
+          "p95": 0.8913,
+          "p100": 0.99081
+        },
+        "Apple leaf": {
+          "p00": 0.06548,
+          "p05": 0.18842,
+          "p25": 0.38723,
+          "p50": 0.48364,
+          "p75": 0.57878,
+          "p95": 0.68141,
+          "p100": 0.69305
+        },
+        "Apple rust leaf": {
+          "p00": 0.20646,
+          "p05": 0.25284,
+          "p25": 0.4241,
+          "p50": 0.67779,
+          "p75": 0.82852,
+          "p95": 0.95182,
+          "p100": 0.98631
+        },
+        "Bell_pepper leaf": {
+          "p00": 0.04888,
+          "p05": 0.07892,
+          "p25": 0.33119,
+          "p50": 0.50606,
+          "p75": 0.59606,
+          "p95": 0.71314,
+          "p100": 0.76683
+        },
+        "Bell_pepper leaf spot": {
+          "p00": 0.0651,
+          "p05": 0.07167,
+          "p25": 0.12151,
+          "p50": 0.36325,
+          "p75": 0.66253,
+          "p95": 0.81283,
+          "p100": 0.82059
+        },
+        "Blueberry leaf": {
+          "p00": 0.01825,
+          "p05": 0.02737,
+          "p25": 0.08115,
+          "p50": 0.25808,
+          "p75": 0.44757,
+          "p95": 0.71321,
+          "p100": 0.78999
+        },
+        "Cherry leaf": {
+          "p00": 0.0734,
+          "p05": 0.08372,
+          "p25": 0.1566,
+          "p50": 0.21777,
+          "p75": 0.37562,
+          "p95": 0.64531,
+          "p100": 0.86756
+        },
+        "Corn Gray leaf spot": {
+          "p00": 0.61597,
+          "p05": 0.64126,
+          "p25": 0.74238,
+          "p50": 0.81844,
+          "p75": 0.85375,
+          "p95": 0.8571,
+          "p100": 0.85794
+        },
+        "Corn leaf blight": {
+          "p00": 0.52952,
+          "p05": 0.58882,
+          "p25": 0.73081,
+          "p50": 0.82356,
+          "p75": 0.91536,
+          "p95": 0.94647,
+          "p100": 0.9524
+        },
+        "Corn rust leaf": {
+          "p00": 0.78308,
+          "p05": 0.79739,
+          "p25": 0.85232,
+          "p50": 0.90833,
+          "p75": 0.91923,
+          "p95": 0.98179,
+          "p100": 0.98717
+        },
+        "Peach leaf": {
+          "p00": 0.24306,
+          "p05": 0.25056,
+          "p25": 0.26589,
+          "p50": 0.31148,
+          "p75": 0.43014,
+          "p95": 0.66397,
+          "p100": 0.68901
+        },
+        "Potato leaf early blight": {
+          "p00": 0.00808,
+          "p05": 0.01828,
+          "p25": 0.05875,
+          "p50": 0.09949,
+          "p75": 0.56183,
+          "p95": 0.61824,
+          "p100": 0.72464
+        },
+        "Potato leaf late blight": {
+          "p00": 0.05573,
+          "p05": 0.05583,
+          "p25": 0.13426,
+          "p50": 0.25837,
+          "p75": 0.5428,
+          "p95": 0.85374,
+          "p100": 0.87692
+        },
+        "Raspberry leaf": {
+          "p00": 0.09857,
+          "p05": 0.10372,
+          "p25": 0.12964,
+          "p50": 0.151,
+          "p75": 0.26058,
+          "p95": 0.69789,
+          "p100": 0.70694
+        },
+        "Soyabean leaf": {
+          "p00": 0.05794,
+          "p05": 0.06575,
+          "p25": 0.0921,
+          "p50": 0.12659,
+          "p75": 0.16607,
+          "p95": 0.35216,
+          "p100": 0.49716
+        },
+        "Squash Powdery mildew leaf": {
+          "p00": 0.16149,
+          "p05": 0.2534,
+          "p25": 0.60421,
+          "p50": 0.82967,
+          "p75": 0.87398,
+          "p95": 0.90181,
+          "p100": 0.90619
+        },
+        "Strawberry leaf": {
+          "p00": 0.04215,
+          "p05": 0.07061,
+          "p25": 0.10147,
+          "p50": 0.14551,
+          "p75": 0.18666,
+          "p95": 0.2019,
+          "p100": 0.20933
+        },
+        "Tomato Early blight leaf": {
+          "p00": 0.01768,
+          "p05": 0.01932,
+          "p25": 0.04344,
+          "p50": 0.1508,
+          "p75": 0.26042,
+          "p95": 0.74754,
+          "p100": 0.90724
+        },
+        "Tomato Septoria leaf spot": {
+          "p00": 0.03104,
+          "p05": 0.03994,
+          "p25": 0.0854,
+          "p50": 0.1585,
+          "p75": 0.31216,
+          "p95": 0.7799,
+          "p100": 0.81293
+        },
+        "Tomato leaf": {
+          "p00": 0.01002,
+          "p05": 0.01272,
+          "p25": 0.03659,
+          "p50": 0.10121,
+          "p75": 0.14851,
+          "p95": 0.6206,
+          "p100": 0.95115
+        },
+        "Tomato leaf bacterial spot": {
+          "p00": 0.03181,
+          "p05": 0.07012,
+          "p25": 0.13148,
+          "p50": 0.28039,
+          "p75": 0.63299,
+          "p95": 0.74522,
+          "p100": 0.75678
+        },
+        "Tomato leaf late blight": {
+          "p00": 0.15563,
+          "p05": 0.15697,
+          "p25": 0.28806,
+          "p50": 0.37302,
+          "p75": 0.60763,
+          "p95": 0.83455,
+          "p100": 0.90877
+        },
+        "Tomato leaf mosaic virus": {
+          "p00": 0.00976,
+          "p05": 0.01178,
+          "p25": 0.02063,
+          "p50": 0.05518,
+          "p75": 0.14011,
+          "p95": 0.72899,
+          "p100": 0.93445
+        },
+        "Tomato leaf yellow virus": {
+          "p00": 0.01089,
+          "p05": 0.01319,
+          "p25": 0.02198,
+          "p50": 0.03271,
+          "p75": 0.04328,
+          "p95": 0.05681,
+          "p100": 0.13078
+        },
+        "Tomato mold leaf": {
+          "p00": 0.00664,
+          "p05": 0.00949,
+          "p25": 0.01253,
+          "p50": 0.08914,
+          "p75": 0.20601,
+          "p95": 0.72249,
+          "p100": 0.7391
+        },
+        "__all__": {
+          "p00": 0.00664,
+          "p05": 0.01799,
+          "p25": 0.07196,
+          "p50": 0.1753,
+          "p75": 0.51367,
+          "p95": 0.87363,
+          "p100": 0.99081
+        },
+        "grape leaf": {
+          "p00": 0.07024,
+          "p05": 0.08389,
+          "p25": 0.43303,
+          "p50": 0.53462,
+          "p75": 0.69854,
+          "p95": 0.84312,
+          "p100": 0.85546
+        },
+        "grape leaf black rot": {
+          "p00": 0.38796,
+          "p05": 0.44281,
+          "p25": 0.61697,
+          "p50": 0.68304,
+          "p75": 0.83176,
+          "p95": 0.91901,
+          "p100": 0.92458
+        }
+      },
+      "box_min_side_at_640_quantiles": {
+        "Apple Scab Leaf": {
+          "p00": 130.13333,
+          "p05": 159.57333,
+          "p25": 217.21212,
+          "p50": 288.33333,
+          "p75": 366.08,
+          "p95": 449.3913,
+          "p100": 467.47826
+        },
+        "Apple leaf": {
+          "p00": 92.40964,
+          "p05": 170.42771,
+          "p25": 272.74096,
+          "p50": 296.55,
+          "p75": 389.18462,
+          "p95": 429.46154,
+          "p100": 429.6
+        },
+        "Apple rust leaf": {
+          "p00": 210.82353,
+          "p05": 222.11765,
+          "p25": 280.07952,
+          "p50": 322.81525,
+          "p75": 448.70742,
+          "p95": 534.89778,
+          "p100": 598.75556
+        },
+        "Bell_pepper leaf": {
+          "p00": 90.32138,
+          "p05": 122.81323,
+          "p25": 209.92,
+          "p50": 336.0,
+          "p75": 356.06949,
+          "p95": 405.6,
+          "p100": 428.0
+        },
+        "Bell_pepper leaf spot": {
+          "p00": 120.0,
+          "p05": 128.4,
+          "p25": 158.0,
+          "p50": 254.57778,
+          "p75": 343.06097,
+          "p95": 433.28676,
+          "p100": 438.03922
+        },
+        "Blueberry leaf": {
+          "p00": 62.52308,
+          "p05": 82.90462,
+          "p25": 128.61538,
+          "p50": 219.11111,
+          "p75": 281.76296,
+          "p95": 383.72713,
+          "p100": 407.14894
+        },
+        "Cherry leaf": {
+          "p00": 81.06383,
+          "p05": 96.19149,
+          "p25": 156.30769,
+          "p50": 185.6,
+          "p75": 275.52039,
+          "p95": 383.35115,
+          "p100": 440.32
+        },
+        "Corn Gray leaf spot": {
+          "p00": 296.66667,
+          "p05": 302.08667,
+          "p25": 323.76667,
+          "p50": 377.73333,
+          "p75": 442.33333,
+          "p95": 489.53333,
+          "p100": 501.33333
+        },
+        "Corn leaf blight": {
+          "p00": 198.50847,
+          "p05": 214.9461,
+          "p25": 268.6453,
+          "p50": 341.41275,
+          "p75": 420.25849,
+          "p95": 450.28769,
+          "p100": 454.4
+        },
+        "Corn rust leaf": {
+          "p00": 220.16,
+          "p05": 263.75467,
+          "p25": 379.62963,
+          "p50": 417.45426,
+          "p75": 442.30508,
+          "p95": 517.20202,
+          "p100": 554.05714
+        },
+        "Peach leaf": {
+          "p00": 151.87302,
+          "p05": 158.18862,
+          "p25": 171.46875,
+          "p50": 189.29231,
+          "p75": 264.19692,
+          "p95": 364.064,
+          "p100": 421.76
+        },
+        "Potato leaf early blight": {
+          "p00": 45.625,
+          "p05": 54.125,
+          "p25": 106.875,
+          "p50": 169.50764,
+          "p75": 315.56923,
+          "p95": 364.97748,
+          "p100": 382.47878
+        },
+        "Potato leaf late blight": {
+          "p00": 71.31429,
+          "p05": 76.25143,
+          "p25": 173.51837,
+          "p50": 224.24,
+          "p75": 344.14376,
+          "p95": 433.15,
+          "p100": 448.0
+        },
+        "Raspberry leaf": {
+          "p00": 142.06897,
+          "p05": 158.91379,
+          "p25": 180.625,
+          "p50": 191.875,
+          "p75": 243.75,
+          "p95": 358.415,
+          "p100": 396.875
+        },
+        "Soyabean leaf": {
+          "p00": 87.14894,
+          "p05": 132.50514,
+          "p25": 154.31385,
+          "p50": 170.93998,
+          "p75": 210.49548,
+          "p95": 280.03941,
+          "p100": 307.16049
+        },
+        "Squash Powdery mildew leaf": {
+          "p00": 178.96296,
+          "p05": 230.29365,
+          "p25": 388.41429,
+          "p50": 434.84444,
+          "p75": 469.44444,
+          "p95": 473.08741,
+          "p100": 474.24
+        },
+        "Strawberry leaf": {
+          "p00": 82.21538,
+          "p05": 127.08,
+          "p25": 159.78462,
+          "p50": 199.38462,
+          "p75": 228.97266,
+          "p95": 237.09538,
+          "p100": 244.67692
+        },
+        "Tomato Early blight leaf": {
+          "p00": 52.91925,
+          "p05": 54.62526,
+          "p25": 89.75539,
+          "p50": 140.5291,
+          "p75": 202.66634,
+          "p95": 520.02476,
+          "p100": 584.53333
+        },
+        "Tomato Septoria leaf spot": {
+          "p00": 70.08,
+          "p05": 73.24444,
+          "p25": 127.05534,
+          "p50": 166.15767,
+          "p75": 270.51,
+          "p95": 377.78753,
+          "p100": 408.28166
+        },
+        "Tomato leaf": {
+          "p00": 40.8,
+          "p05": 47.32,
+          "p25": 95.8,
+          "p50": 133.95349,
+          "p75": 178.94802,
+          "p95": 332.06977,
+          "p100": 622.08955
+        },
+        "Tomato leaf bacterial spot": {
+          "p00": 88.0,
+          "p05": 97.36,
+          "p25": 170.4,
+          "p50": 205.50604,
+          "p75": 284.02286,
+          "p95": 432.04,
+          "p100": 454.4
+        },
+        "Tomato leaf late blight": {
+          "p00": 120.0,
+          "p05": 160.56,
+          "p25": 241.2,
+          "p50": 264.23704,
+          "p75": 352.56,
+          "p95": 482.60822,
+          "p100": 578.41416
+        },
+        "Tomato leaf mosaic virus": {
+          "p00": 42.66667,
+          "p05": 46.51852,
+          "p25": 65.18519,
+          "p50": 101.72632,
+          "p75": 184.57778,
+          "p95": 333.29231,
+          "p100": 405.61404
+        },
+        "Tomato leaf yellow virus": {
+          "p00": 42.2335,
+          "p05": 44.0335,
+          "p25": 56.01015,
+          "p50": 77.05819,
+          "p75": 89.96875,
+          "p95": 112.78125,
+          "p100": 162.0
+        },
+        "Tomato mold leaf": {
+          "p00": 38.4,
+          "p05": 38.4,
+          "p25": 41.95556,
+          "p50": 117.6,
+          "p75": 215.6,
+          "p95": 367.69345,
+          "p100": 381.25
+        },
+        "__all__": {
+          "p00": 38.4,
+          "p05": 54.1075,
+          "p25": 115.11355,
+          "p50": 190.54174,
+          "p75": 315.2,
+          "p95": 448.0,
+          "p100": 622.08955
+        },
+        "grape leaf": {
+          "p00": 101.25,
+          "p05": 107.375,
+          "p25": 338.125,
+          "p50": 389.12,
+          "p75": 464.06275,
+          "p95": 551.144,
+          "p100": 583.68
+        },
+        "grape leaf black rot": {
+          "p00": 340.11429,
+          "p05": 346.40205,
+          "p25": 394.72738,
+          "p50": 418.00784,
+          "p75": 432.23145,
+          "p95": 466.55736,
+          "p100": 477.2
+        }
+      },
+      "box_min_side_at_640_buckets": {
+        "Apple Scab Leaf": {
+          ">=32": 13
+        },
+        "Apple leaf": {
+          ">=32": 10
+        },
+        "Apple rust leaf": {
+          ">=32": 11
+        },
+        "Bell_pepper leaf": {
+          ">=32": 11
+        },
+        "Bell_pepper leaf spot": {
+          ">=32": 15
+        },
+        "Blueberry leaf": {
+          ">=32": 22
+        },
+        "Cherry leaf": {
+          ">=32": 19
+        },
+        "Corn Gray leaf spot": {
+          ">=32": 4
+        },
+        "Corn leaf blight": {
+          ">=32": 12
+        },
+        "Corn rust leaf": {
+          ">=32": 10
+        },
+        "Peach leaf": {
+          ">=32": 10
+        },
+        "Potato leaf early blight": {
+          ">=32": 17
+        },
+        "Potato leaf late blight": {
+          ">=32": 10
+        },
+        "Raspberry leaf": {
+          ">=32": 17
+        },
+        "Soyabean leaf": {
+          ">=32": 20
+        },
+        "Squash Powdery mildew leaf": {
+          ">=32": 6
+        },
+        "Strawberry leaf": {
+          ">=32": 30
+        },
+        "Tomato Early blight leaf": {
+          ">=32": 19
+        },
+        "Tomato Septoria leaf spot": {
+          ">=32": 24
+        },
+        "Tomato leaf": {
+          ">=32": 27
+        },
+        "Tomato leaf bacterial spot": {
+          ">=32": 14
+        },
+        "Tomato leaf late blight": {
+          ">=32": 14
+        },
+        "Tomato leaf mosaic virus": {
+          ">=32": 36
+        },
+        "Tomato leaf yellow virus": {
+          ">=32": 42
+        },
+        "Tomato mold leaf": {
+          ">=32": 16
+        },
+        "__all__": {
+          ">=32": 452
+        },
+        "grape leaf": {
+          ">=32": 15
+        },
+        "grape leaf black rot": {
+          ">=32": 8
+        }
+      },
+      "box_rel_area_buckets": {
+        "Apple Scab Leaf": {
+          ">=50%": 4,
+          "10-50%": 9
+        },
+        "Apple leaf": {
+          "10-50%": 4,
+          "1-10%": 1,
+          ">=50%": 5
+        },
+        "Apple rust leaf": {
+          "10-50%": 4,
+          ">=50%": 7
+        },
+        "Bell_pepper leaf": {
+          ">=50%": 6,
+          "10-50%": 4,
+          "1-10%": 1
+        },
+        "Bell_pepper leaf spot": {
+          "10-50%": 8,
+          "1-10%": 2,
+          ">=50%": 5
+        },
+        "Blueberry leaf": {
+          "10-50%": 13,
+          ">=50%": 3,
+          "1-10%": 6
+        },
+        "Cherry leaf": {
+          "10-50%": 14,
+          ">=50%": 3,
+          "1-10%": 2
+        },
+        "Corn Gray leaf spot": {
+          ">=50%": 4
+        },
+        "Corn leaf blight": {
+          ">=50%": 12
+        },
+        "Corn rust leaf": {
+          ">=50%": 10
+        },
+        "Peach leaf": {
+          ">=50%": 2,
+          "10-50%": 8
+        },
+        "Potato leaf early blight": {
+          "1-10%": 8,
+          "<1%": 1,
+          "10-50%": 2,
+          ">=50%": 6
+        },
+        "Potato leaf late blight": {
+          ">=50%": 3,
+          "10-50%": 5,
+          "1-10%": 2
+        },
+        "Raspberry leaf": {
+          ">=50%": 2,
+          "10-50%": 14,
+          "1-10%": 1
+        },
+        "Soyabean leaf": {
+          "10-50%": 14,
+          "1-10%": 6
+        },
+        "Squash Powdery mildew leaf": {
+          ">=50%": 5,
+          "10-50%": 1
+        },
+        "Strawberry leaf": {
+          "10-50%": 22,
+          "1-10%": 8
+        },
+        "Tomato Early blight leaf": {
+          "10-50%": 8,
+          ">=50%": 3,
+          "1-10%": 8
+        },
+        "Tomato Septoria leaf spot": {
+          "10-50%": 13,
+          ">=50%": 4,
+          "1-10%": 7
+        },
+        "Tomato leaf": {
+          "10-50%": 12,
+          "1-10%": 13,
+          ">=50%": 2
+        },
+        "Tomato leaf bacterial spot": {
+          "10-50%": 8,
+          ">=50%": 4,
+          "1-10%": 2
+        },
+        "Tomato leaf late blight": {
+          ">=50%": 5,
+          "10-50%": 9
+        },
+        "Tomato leaf mosaic virus": {
+          "1-10%": 22,
+          "<1%": 1,
+          "10-50%": 10,
+          ">=50%": 3
+        },
+        "Tomato leaf yellow virus": {
+          "1-10%": 41,
+          "10-50%": 1
+        },
+        "Tomato mold leaf": {
+          ">=50%": 3,
+          "1-10%": 7,
+          "<1%": 1,
+          "10-50%": 5
+        },
+        "__all__": {
+          "10-50%": 193,
+          "1-10%": 139,
+          ">=50%": 117,
+          "<1%": 3
+        },
+        "grape leaf": {
+          ">=50%": 9,
+          "10-50%": 4,
+          "1-10%": 2
+        },
+        "grape leaf black rot": {
+          ">=50%": 7,
+          "10-50%": 1
+        }
+      },
+      "image_width_quantiles": {
+        "p00": 115.0,
+        "p05": 256.5,
+        "p25": 455.0,
+        "p50": 800.0,
+        "p75": 1300.0,
+        "p95": 3264.0,
+        "p100": 6000.0
+      },
+      "image_height_quantiles": {
+        "p00": 69.0,
+        "p05": 208.7,
+        "p25": 391.0,
+        "p50": 675.0,
+        "p75": 1200.0,
+        "p95": 2761.2,
+        "p100": 5312.0
+      },
+      "images_max_side_below_640": 92
+    }
+  },
+  "issues_by_code": {
+    "annotation_size_mismatch": {
+      "severity": "blocker",
+      "total": 10,
+      "by_split": {
+        "TRAIN": 10
+      }
+    },
+    "csv_inconsistent_dims": {
+      "severity": "blocker",
+      "total": 1,
+      "by_split": {
+        "TRAIN": 1
+      }
+    },
+    "csv_xml_conflict": {
+      "severity": "blocker",
+      "total": 1,
+      "by_split": {
+        "TRAIN": 1
+      }
+    },
+    "exact_duplicate_image_cross_split": {
+      "severity": "blocker",
+      "total": 22,
+      "by_split": {
+        "TRAIN": 11,
+        "TEST": 11
+      }
+    },
+    "outside_image": {
+      "severity": "blocker",
+      "total": 1,
+      "by_split": {
+        "TRAIN": 1
+      }
+    },
+    "annotation_in_exif_rotated_frame": {
+      "severity": "warning",
+      "total": 5,
+      "by_split": {
+        "TRAIN": 5
+      }
+    },
+    "annotation_size_missing": {
+      "severity": "warning",
+      "total": 8,
+      "by_split": {
+        "TRAIN": 8
+      }
+    },
+    "csv_orphan_filename": {
+      "severity": "warning",
+      "total": 3,
+      "by_split": {
+        "TRAIN": 3
+      }
+    },
+    "exact_duplicate_image_within_split": {
+      "severity": "warning",
+      "total": 2,
+      "by_split": {
+        "TRAIN": 2
+      }
+    },
+    "exif_orientation_present": {
+      "severity": "warning",
+      "total": 36,
+      "by_split": {
+        "TRAIN": 33,
+        "TEST": 3
+      }
+    },
+    "filename_in_both_splits": {
+      "severity": "warning",
+      "total": 32,
+      "by_split": {
+        "TRAIN": 16,
+        "TEST": 16
+      }
+    },
+    "near_duplicate_candidate_cross_split": {
+      "severity": "warning",
+      "total": 32,
+      "by_split": {
+        "TRAIN": 16,
+        "TEST": 16
+      }
+    },
+    "out_of_bounds": {
+      "severity": "warning",
+      "total": 8,
+      "by_split": {
+        "TRAIN": 8
+      }
+    },
+    "xml_filename_field_mismatch": {
+      "severity": "warning",
+      "total": 3,
+      "by_split": {
+        "TRAIN": 3
+      }
+    },
+    "xml_only": {
+      "severity": "warning",
+      "total": 3,
+      "by_split": {
+        "TRAIN": 3
+      }
+    },
+    "xml_orphan": {
+      "severity": "warning",
+      "total": 1,
+      "by_split": {
+        "TRAIN": 1
+      }
+    },
+    "extension_format_mismatch": {
+      "severity": "info",
+      "total": 6,
+      "by_split": {
+        "TRAIN": 6
+      }
+    },
+    "multi_frame_image": {
+      "severity": "info",
+      "total": 2,
+      "by_split": {
+        "TRAIN": 2
+      }
+    },
+    "near_duplicate_box_same_label": {
+      "severity": "info",
+      "total": 1,
+      "by_split": {
+        "TRAIN": 1
+      }
+    },
+    "near_duplicate_candidate_within_split": {
+      "severity": "info",
+      "total": 124,
+      "by_split": {
+        "TRAIN": 124
+      }
+    },
+    "non_rgb_mode": {
+      "severity": "info",
+      "total": 11,
+      "by_split": {
+        "TRAIN": 11
+      }
+    },
+    "unannotated": {
+      "severity": "info",
+      "total": 11,
+      "by_split": {
+        "TRAIN": 9,
+        "TEST": 2
+      }
+    },
+    "xml_empty": {
+      "severity": "info",
+      "total": 11,
+      "by_split": {
+        "TRAIN": 10,
+        "TEST": 1
+      }
+    }
+  },
+  "issue_severity_totals": {
+    "warning": 133,
+    "info": 166,
+    "blocker": 35
+  },
+  "duplicates": {
+    "exact_duplicate_groups_within_split": 1,
+    "exact_duplicate_groups_cross_split": 11,
+    "filenames_in_both_splits": [
+      "0.jpg",
+      "0000.jpg",
+      "1421_0.jpeg?itok=FMtmgePj.jpg",
+      "2013Corn_GrayLeafSpot_0815_0003.JPG.jpg",
+      "2015070295153021.jpg",
+      "5816740026_d42ef24413_Phytophthora-Infestans.jpg",
+      "IMG_42231.jpg",
+      "backus-056-potato-blight.jpg",
+      "blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg",
+      "corn-gray-leaf-spot-f4.jpg",
+      "early-blight-septoria-ls-fig-3.jpg",
+      "earlyblightpotato.jpg",
+      "image.jpg",
+      "irish-blight-symptoms-on-potato-leaves-atmf8b.jpg",
+      "tomato_V8.jpg",
+      "tylcv-seminar-1-638.jpg"
+    ],
+    "phash_threshold": 6,
+    "phash_pair_distance_histogram_0_to_12": [
+      59,
+      0,
+      7,
+      0,
+      5,
+      0,
+      7,
+      0,
+      5,
+      0,
+      11,
+      0,
+      27
+    ],
+    "near_duplicate_candidate_pairs": 78,
+    "near_duplicate_candidate_pairs_cross_split": 16,
+    "near_duplicate_candidate_pairs_within_split": 62,
+    "candidate_pairs_with_different_labels_cross_split": 10,
+    "candidate_pairs_with_different_labels_within_split": 26,
+    "candidate_pairs_d0_with_different_labels": [
+      "TRAIN/126689-004-D622CD2F.jpg [Tomato Early blight leaf] <-> TRAIN/Symptom_potato_late_blight.jpg [Potato leaf late blight]",
+      "TRAIN/1421_0.jpeg?itok=FMtmgePj.jpg [Potato leaf early blight] <-> TEST/1421_0.jpeg?itok=FMtmgePj.jpg [Potato leaf late blight]",
+      "TRAIN/14321627273_58d893c3e2_b.jpg [Potato leaf late blight] <-> TRAIN/14321627273_58d893c3e2_potato-plant.jpg [Potato leaf early blight]",
+      "TRAIN/18028_1.jpg [Potato leaf early blight] <-> TRAIN/24064_1.jpg [Potato leaf late blight]",
+      "TRAIN/2015070295153021.jpg [Corn Gray leaf spot] <-> TEST/2015070295153021.jpg [Corn leaf blight]",
+      "TRAIN/36-early-blight-concentric-rings.jpg [Potato leaf early blight] <-> TRAIN/EBTomato.jpg [Tomato Early blight leaf]",
+      "TRAIN/36-early-blight-concentric-rings.jpg [Potato leaf early blight] <-> TRAIN/tomatoblight.jpg [Tomato Early blight leaf]",
+      "TRAIN/45035_1.jpg [Potato leaf early blight] <-> TRAIN/Late+blight+on+potato.jpg [Potato leaf late blight]",
+      "TRAIN/5816740026_d42ef24413_Phytophthora-Infestans.jpg [Potato leaf early blight] <-> TRAIN/tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg [Tomato leaf late blight]",
+      "TRAIN/5816740026_d42ef24413_Phytophthora-Infestans.jpg [Potato leaf early blight] <-> TEST/5816740026_d42ef24413_Phytophthora-Infestans.jpg [Potato leaf late blight]",
+      "TRAIN/Blght.jpg [Potato leaf early blight] <-> TRAIN/LBleaf2INIA_0.jpg [Tomato leaf late blight]",
+      "TRAIN/Early-Blight-Leaves-56a348bf3df78cf7727cb35e.jpg [Potato leaf early blight] <-> TRAIN/Pest2369.jpg [Tomato leaf late blight]",
+      "TRAIN/Early-bligh_t.jpg [Tomato Early blight leaf|Tomato leaf] <-> TRAIN/Early-blight.jpg []",
+      "TRAIN/FS547-4-big.jpg [Tomato leaf bacterial spot] <-> TRAIN/Sept9-300x225.jpg [Tomato Septoria leaf spot]",
+      "TRAIN/IMG_42231.jpg [Corn leaf blight] <-> TEST/IMG_42231.jpg [Corn Gray leaf spot]",
+      "TRAIN/IMG_5813-1024x768.jpg [Potato leaf late blight] <-> TRAIN/IMG_5813.jpg [Tomato leaf late blight]",
+      "TRAIN/IMG_9055.JPG.jpg [Potato leaf early blight] <-> TRAIN/caf212ccf4696675469a0beaa9e57213.jpg [Tomato Septoria leaf spot]",
+      "TRAIN/Jessore-potato-late-blight-8-2h2fdkl.jpg [Potato leaf late blight] <-> TRAIN/symptoms_of_late_blight_0.jpg [Tomato leaf late blight]",
+      "TRAIN/MPC105550.jpg.rendition.largest.550.jpg [Tomato Septoria leaf spot] <-> TRAIN/MPC105550.jpg.rendition.largest.ss.jpg [Tomato Early blight leaf]",
+      "TRAIN/RyBx7MH.jpg [Tomato leaf bacterial spot] <-> TRAIN/Tomato%20bacterial%20spot%20closeup-050S.JPG.jpg [Tomato Septoria leaf spot]",
+      "TRAIN/b54d0e40027ff5e90e8ba7e1e9abf9bd--garden-guide-garden-ideas.jpg [Tomato Early blight leaf] <-> TRAIN/b54d0e40027ff5e90e8ba7e1e9abf9bd.jpg [Tomato Septoria leaf spot]",
+      "TRAIN/backus-056-potato-blight.jpg [Potato leaf late blight] <-> TEST/backus-056-potato-blight.jpg [Potato leaf early blight]",
+      "TRAIN/corn-gray-leaf-spot-f4.jpg [Corn Gray leaf spot] <-> TEST/corn-gray-leaf-spot-f4.jpg [Corn leaf blight]",
+      "TRAIN/early-blight-closeup-NCSU.jpg [Potato leaf early blight] <-> TRAIN/early-blight-closeup-sm.jpg [Tomato Early blight leaf]",
+      "TRAIN/earlyblightpotato.jpg [Tomato Early blight leaf] <-> TEST/earlyblightpotato.jpg [Potato leaf early blight]",
+      "TRAIN/gls99-anamosa-400x334.jpg [Corn leaf blight] <-> TRAIN/gls99-anamosa.jpg [Corn Gray leaf spot]",
+      "TRAIN/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg [Potato leaf early blight] <-> TEST/irish-blight-symptoms-on-potato-leaves-atmf8b.jpg [Potato leaf late blight]",
+      "TRAIN/p1020084s.jpg [Tomato Early blight leaf] <-> TRAIN/tomato_late-blight_04_zoom.jpg [Tomato leaf late blight]",
+      "TRAIN/tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg [Tomato leaf late blight] <-> TEST/5816740026_d42ef24413_Phytophthora-Infestans.jpg [Potato leaf late blight]",
+      "TRAIN/tomato-yellow-leaf-curl-disease.jpg [Tomato leaf yellow virus] <-> TRAIN/tylc.jpg [Tomato mold leaf]",
+      "TRAIN/tomato_V8.jpg [Tomato Septoria leaf spot] <-> TEST/tomato_V8.jpg [Tomato leaf bacterial spot]"
+    ],
+    "near_duplicate_candidate_groups": 74,
+    "images_in_candidate_groups": 150,
+    "largest_candidate_group": 3
+  },
+  "previews": {
+    "seed": 42,
+    "per_class_per_split": 2,
+    "sample_images": 112,
+    "issue_images": 81,
+    "smallbox_images": 12,
+    "neardup_pairs_rendered": 48,
+    "sheets": {
+      "sample": [
+        "sample_01.jpg",
+        "sample_02.jpg",
+        "sample_03.jpg",
+        "sample_04.jpg",
+        "sample_05.jpg",
+        "sample_06.jpg",
+        "sample_07.jpg",
+        "sample_08.jpg",
+        "sample_09.jpg",
+        "sample_10.jpg"
+      ],
+      "issues": [
+        "issues_01.jpg",
+        "issues_02.jpg",
+        "issues_03.jpg",
+        "issues_04.jpg",
+        "issues_05.jpg",
+        "issues_06.jpg",
+        "issues_07.jpg"
+      ],
+      "smallbox": [
+        "smallbox_01.jpg"
+      ],
+      "neardup": [
+        "neardup_01.jpg",
+        "neardup_02.jpg",
+        "neardup_03.jpg",
+        "neardup_04.jpg",
+        "neardup_05.jpg",
+        "neardup_06.jpg",
+        "neardup_07.jpg",
+        "neardup_08.jpg"
+      ]
+    },
+    "frame": "stored pixels (EXIF not applied) unless annotation is in EXIF-rotated frame"
+  }
+}

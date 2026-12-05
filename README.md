@@ -2,7 +2,7 @@
 
 Hệ thống giám sát và chăm sóc cây cà chua thông minh bằng Computer Vision và IoT. Camera ghi nhận hình ảnh; AI phát hiện dấu hiệu bệnh trên lá; cảm biến theo dõi môi trường; website hiển thị lịch sử và điều khiển tưới an toàn.
 
-**Trạng thái:** P1 đang thực hiện – P1.1 (môi trường) và P1.2 (raw PlantDoc + provenance) đã xong; chưa audit dataset, chưa có class map, chưa có kết quả training. Xem [CHANGELOG](CHANGELOG.md).
+**Trạng thái:** P1 đang thực hiện – P1.1 (môi trường), P1.2 (raw PlantDoc + provenance), P1.3 (data audit, xem [report](experiments/data-audit/report.md)) đã xong; chưa có class map được duyệt, chưa có kết quả training. Xem [CHANGELOG](CHANGELOG.md).
 
 ## Start here
 

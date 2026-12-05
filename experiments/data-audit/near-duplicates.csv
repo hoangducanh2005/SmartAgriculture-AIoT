@@ -1,0 +1,79 @@
+split_a,image_a,split_b,image_b,phash_distance,dhash_distance,cross_split,same_sha256,labels_a,labels_b,labels_equal
+TRAIN,126689-004-D622CD2F.jpg,TRAIN,Symptom_potato_late_blight.jpg,0,0,False,False,Tomato Early blight leaf,Potato leaf late blight,False
+TRAIN,1421_0.jpeg?itok=FMtmgePj.jpg,TEST,1421_0.jpeg?itok=FMtmgePj.jpg,0,0,True,True,Potato leaf early blight,Potato leaf late blight,False
+TRAIN,14321627273_58d893c3e2_b.jpg,TRAIN,14321627273_58d893c3e2_potato-plant.jpg,0,0,False,False,Potato leaf late blight,Potato leaf early blight,False
+TRAIN,18028_1.jpg,TRAIN,24064_1.jpg,0,0,False,True,Potato leaf early blight,Potato leaf late blight,False
+TRAIN,20150619d.jpg,TRAIN,IMG_5360.jpg,0,0,False,False,Tomato leaf late blight,Tomato leaf late blight,True
+TRAIN,2015070295153021.jpg,TEST,2015070295153021.jpg,0,0,True,True,Corn Gray leaf spot,Corn leaf blight,False
+TRAIN,36-early-blight-concentric-rings.jpg,TRAIN,EBTomato.jpg,0,0,False,False,Potato leaf early blight,Tomato Early blight leaf,False
+TRAIN,36-early-blight-concentric-rings.jpg,TRAIN,tomatoblight.jpg,0,0,False,False,Potato leaf early blight,Tomato Early blight leaf,False
+TRAIN,45035_1.jpg,TRAIN,Late+blight+on+potato.jpg,0,2,False,False,Potato leaf early blight,Potato leaf late blight,False
+TRAIN,579a1aa0c6b3fd0354d1a6b57a40ac42--red-raspberry-medicinal-plants.jpg,TRAIN,Raspberry-Suckers1.jpg,0,0,False,False,Raspberry leaf,Raspberry leaf,True
+TRAIN,5816740026_d42ef24413_Phytophthora-Infestans.jpg,TRAIN,tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg,0,1,False,False,Potato leaf early blight,Tomato leaf late blight,False
+TRAIN,5816740026_d42ef24413_Phytophthora-Infestans.jpg,TEST,5816740026_d42ef24413_Phytophthora-Infestans.jpg,0,0,True,True,Potato leaf early blight,Potato leaf late blight,False
+TRAIN,5c77186a4ea326e5495c9d03cd89ce16.jpg,TRAIN,eb56b488e349c2de423ab6afbcc4bd5b.jpg,0,0,False,False,Tomato Septoria leaf spot,Tomato Septoria leaf spot,True
+TRAIN,6c460a55e7e8607e922d98e1416448d4.jpg,TRAIN,Aug+16+2010+051.jpg,0,0,False,False,Squash Powdery mildew leaf,Squash Powdery mildew leaf,True
+TRAIN,924977LateBlightLeaf.jpg,TRAIN,LateBlightLeaf.jpg,0,0,False,False,Tomato leaf late blight,Tomato leaf late blight,True
+TRAIN,Apple-Scab1.jpg,TRAIN,applescab.jpg,0,1,False,False,Apple Scab Leaf,Apple Scab Leaf,True
+TRAIN,BCH%20medium%20thumbnail%20for%20upload%20%2814%29.jpg,TRAIN,BCH%20small%20thumbnail%20for%20upload%20%2814%29.jpg,0,0,False,False,Tomato leaf bacterial spot,Tomato leaf bacterial spot,True
+TRAIN,Blght.jpg,TRAIN,LBleaf2INIA_0.jpg,0,0,False,False,Potato leaf early blight,Tomato leaf late blight,False
+TRAIN,Cherry-Fruit-and-Leaves-tp1263.jpg,TRAIN,i-have-a-cherry-tree-5252.jpg,0,0,False,False,Cherry leaf,Cherry leaf,True
+TRAIN,Corn-Common-Rust-300x225.jpg,TRAIN,Corn-Common-Rust.jpg,0,0,False,False,Corn rust leaf,Corn rust leaf,True
+TRAIN,EBTomato.jpg,TRAIN,tomatoblight.jpg,0,0,False,False,Tomato Early blight leaf,Tomato Early blight leaf,True
+TRAIN,Early-Blight-Leaves-56a348bf3df78cf7727cb35e.jpg,TRAIN,Pest2369.jpg,0,0,False,False,Potato leaf early blight,Tomato leaf late blight,False
+TRAIN,Early-bligh_t.jpg,TRAIN,Early-blight.jpg,0,0,False,False,Tomato Early blight leaf|Tomato leaf,,False
+TRAIN,FS547-4-big.jpg,TRAIN,Sept9-300x225.jpg,0,2,False,False,Tomato leaf bacterial spot,Tomato Septoria leaf spot,False
+TRAIN,Figure-2-.jpg,TRAIN,Northern-corn-leaf-blight-NM-F2.jpg,0,0,False,False,Corn leaf blight,Corn leaf blight,True
+TRAIN,IMG_42231.jpg,TEST,IMG_42231.jpg,0,0,True,True,Corn leaf blight,Corn Gray leaf spot,False
+TRAIN,IMG_5813-1024x768.jpg,TRAIN,IMG_5813.jpg,0,0,False,False,Potato leaf late blight,Tomato leaf late blight,False
+TRAIN,IMG_9055.JPG.jpg,TRAIN,caf212ccf4696675469a0beaa9e57213.jpg,0,0,False,False,Potato leaf early blight,Tomato Septoria leaf spot,False
+TRAIN,Jessore-potato-late-blight-8-2h2fdkl.jpg,TRAIN,symptoms_of_late_blight_0.jpg,0,0,False,False,Potato leaf late blight,Tomato leaf late blight,False
+TRAIN,LB_potato_leaf_topside.jpg,TRAIN,PotatoLateBlight2.jpg,0,0,False,False,Potato leaf late blight,Potato leaf late blight,True
+TRAIN,MPC105550.jpg.rendition.largest.550.jpg,TRAIN,MPC105550.jpg.rendition.largest.ss.jpg,0,0,False,False,Tomato Septoria leaf spot,Tomato Early blight leaf,False
+TRAIN,RyBx7MH.jpg,TRAIN,Tomato%20bacterial%20spot%20closeup-050S.JPG.jpg,0,0,False,False,Tomato leaf bacterial spot,Tomato Septoria leaf spot,False
+TRAIN,TomatoLateBlight-3-Underside-2ebj05b-300x225.jpg,TRAIN,symptoms_of_late_blight.jpg2__0.jpg,0,0,False,False,Tomato leaf late blight,Tomato leaf late blight,True
+TRAIN,b3a52d4eda0deedc34260c4dee847a5b.jpg,TRAIN,early_blight.jpg,0,0,False,False,Potato leaf late blight,Potato leaf late blight,True
+TRAIN,b54d0e40027ff5e90e8ba7e1e9abf9bd--garden-guide-garden-ideas.jpg,TRAIN,b54d0e40027ff5e90e8ba7e1e9abf9bd.jpg,0,0,False,False,Tomato Early blight leaf,Tomato Septoria leaf spot,False
+TRAIN,backus-056-potato-blight.jpg,TEST,backus-056-potato-blight.jpg,0,0,True,True,Potato leaf late blight,Potato leaf early blight,False
+TRAIN,bacterial-canker3x2400-2ia1kgd.jpg,TEST,07.17.18-Common_Tomato_Diseases_Canker-258x300.jpg,0,0,True,False,Tomato leaf bacterial spot,Tomato leaf bacterial spot,True
+TRAIN,bacterial-corn-1.jpg,TRAIN,bacterial-corn-300x300.jpg,0,0,False,False,Corn leaf blight,Corn leaf blight,True
+TRAIN,blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg,TEST,blueberry-leaves-normal-above-and-iron-deficient-below-bgahf8.jpg,0,0,True,True,Blueberry leaf,Blueberry leaf,True
+TRAIN,corn-gray-leaf-spot-f4.jpg,TEST,corn-gray-leaf-spot-f4.jpg,0,0,True,True,Corn Gray leaf spot,Corn leaf blight,False
+TRAIN,early-blight-closeup-NCSU.jpg,TRAIN,early-blight-closeup-sm.jpg,0,0,False,False,Potato leaf early blight,Tomato Early blight leaf,False
+TRAIN,early-blight-septoria-ls-fig-3.jpg,TEST,early-blight-septoria-ls-fig-3.jpg,0,0,True,True,Tomato Septoria leaf spot,Tomato Septoria leaf spot,True
+TRAIN,earlyblightpotato.jpg,TEST,earlyblightpotato.jpg,0,0,True,False,Tomato Early blight leaf,Potato leaf early blight,False
+TRAIN,gls99-anamosa-400x334.jpg,TRAIN,gls99-anamosa.jpg,0,1,False,False,Corn leaf blight,Corn Gray leaf spot,False
+TRAIN,gray-leaf-spot.jpg,TRAIN,xgray-leaf-spot.jpg.pagespeed.ic.ltF8KfKtQ1.jpg,0,0,False,False,Tomato Septoria leaf spot,Tomato Septoria leaf spot,True
+TRAIN,green-pepper-plant-diseases-bacterial-spot-on-pepper-plant-green-pepper-plant-diseases-photos.jpg,TRAIN,peppers_bacterial_spot_zoom.jpg,0,0,False,False,Bell_pepper leaf spot,Bell_pepper leaf spot,True
+TRAIN,image66.jpg,TRAIN,muscals2.jpg,0,1,False,False,grape leaf black rot,grape leaf black rot,True
+TRAIN,image_1500x1500%253E.jpeg?1467983528.jpg,TRAIN,image_original.jpeg?1472603886.jpg,0,0,False,False,Bell_pepper leaf spot,Bell_pepper leaf spot,True
+TRAIN,image_1500x1500%253E.jpeg?1472603885.jpg,TRAIN,image_original.jpeg?1472603885.jpg,0,0,False,False,Bell_pepper leaf spot,Bell_pepper leaf spot,True
+TRAIN,irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,TEST,irish-blight-symptoms-on-potato-leaves-atmf8b.jpg,0,0,True,True,Potato leaf early blight,Potato leaf late blight,False
+TRAIN,late_blight1.jpg,TEST,18c.jpg,0,0,True,False,Tomato leaf late blight,Tomato leaf late blight,True
+TRAIN,p1020084s.jpg,TRAIN,tomato_late-blight_04_zoom.jpg,0,1,False,False,Tomato Early blight leaf,Tomato leaf late blight,False
+TRAIN,squash-plant-identification-squash-powdery-mildew-garden-squash-varieties-pictures.jpg,TRAIN,squash-powdery-mildew.jpg,0,2,False,False,Squash Powdery mildew leaf,Squash Powdery mildew leaf,True
+TRAIN,tomato-late-blight-foliar-lesions_Scot-Nelson_CC-BY-SA-2.0.jpg,TEST,5816740026_d42ef24413_Phytophthora-Infestans.jpg,0,1,True,False,Tomato leaf late blight,Potato leaf late blight,False
+TRAIN,tomato-septoria-3-500x384.jpg,TRAIN,tomato-septoria-3.jpg,0,0,False,False,Tomato Septoria leaf spot,Tomato Septoria leaf spot,True
+TRAIN,tomato-septoria-5-500x384.jpg,TRAIN,tomato-septoria-5.jpg,0,0,False,False,Tomato Septoria leaf spot,Tomato Septoria leaf spot,True
+TRAIN,tomato-yellow-leaf-curl-disease.jpg,TRAIN,tylc.jpg,0,0,False,False,Tomato leaf yellow virus,Tomato mold leaf,False
+TRAIN,tomato_V8.jpg,TEST,tomato_V8.jpg,0,0,True,True,Tomato Septoria leaf spot,Tomato leaf bacterial spot,False
+TRAIN,tylcv-seminar-1-638.jpg,TEST,tylcv-seminar-1-638.jpg,0,0,True,True,Tomato leaf yellow virus,Tomato leaf yellow virus,True
+TRAIN,28430_rel.jpg,TRAIN,28430_web.jpg,2,0,False,False,Corn leaf blight,Corn leaf blight,True
+TRAIN,2OBH_29_Gardening_early_blight.jpg,TRAIN,Early_Blight_of_Tomato1687.jpg,2,0,False,False,Potato leaf early blight,Tomato Early blight leaf,False
+TRAIN,Septoria-Tomato.jpg,TRAIN,tomatofactsheet.png.png,2,0,False,False,Tomato Septoria leaf spot,Tomato Septoria leaf spot,True
+TRAIN,Septoria-leaf-spot.jpg,TRAIN,tomato-blight-treatment-blight.jpg,2,0,False,False,Bell_pepper leaf spot,Tomato Septoria leaf spot,False
+TRAIN,TYLCVDFerrinlr.jpg,TRAIN,tomato-plant-virus-tomato-yellow-leaf-curl-virus-tomato-plant-disease-mosaic-virus.jpg,2,0,False,False,Tomato leaf yellow virus,Tomato leaf yellow virus,True
+TRAIN,a7710b5901ba1f8e9759ef7576cd9f09.jpg,TRAIN,backus-045-potato-blight.jpg,2,0,False,False,Tomato leaf late blight,Potato leaf early blight,False
+TRAIN,fresh-soy-leaves-white-46020567.jpg,TRAIN,stock-photo-fresh-soy-leaves-isolated-on-white-224197243.jpg,2,5,False,False,Soyabean leaf,Soyabean leaf,True
+TRAIN,3606630.jpg,TRAIN,early-blight-pp-labeled_orig.jpg,4,1,False,False,Tomato Early blight leaf,Tomato Early blight leaf,True
+TRAIN,Corn-gray-leaf-spot-8-14-15-F1.jpg,TRAIN,corn_gray_leaf_spot.jpg,4,2,False,False,Corn leaf blight,Corn leaf blight,True
+TRAIN,Tomato2.jpg,TRAIN,ab40cce958c60d8b6e0ec2e4fdb8f526.jpg,4,0,False,False,Tomato leaf yellow virus,Tomato leaf mosaic virus,False
+TRAIN,confused-bacterial-canker-early-blight-zoom.JPG.jpg,TRAIN,tomato_D2b-Early-blight---RPitblado_zoom.jpg,4,3,False,False,Tomato Early blight leaf,Tomato Early blight leaf,True
+TRAIN,stock-photo-two-peach-leaves-isolated-on-white-311533217.jpg,TRAIN,two-peach-leaves-isolated-on-white-picture-id519433636.jpg,4,9,False,False,Peach leaf,Peach leaf,True
+TRAIN,4633813-sweet-apple-with-leaf.jpg,TRAIN,stock-photo-sweet-apple-with-leaf-111143150.jpg,6,6,False,False,Apple leaf,Apple leaf,True
+TRAIN,TomatoBacterialSpot2.jpg,TRAIN,bact-spot-leaf-big.jpg,6,11,False,False,Tomato leaf bacterial spot,Tomato leaf bacterial spot,True
+TRAIN,corn-short-backlit-Xanth-lesions-halos-f2-.jpg,TRAIN,corn-short-backlit-Xanth-lesions-halos-f2.jpg,6,3,False,False,Corn leaf blight,Corn leaf blight,True
+TRAIN,depositphotos_55202179-stock-photo-green-apple-with-leaf-and.jpg,TRAIN,green-apple-leaf-slice-isolated-white-ripe-background-clipping-path-45471482.jpg,6,5,False,False,Apple leaf,Apple leaf,True
+TRAIN,fresh-peach-fruits-green-leaves-15654533.jpg,TRAIN,stock-photo-fresh-peach-fruits-with-green-leaves-isolated-on-white-background-59305621.jpg,6,5,False,False,Peach leaf,Peach leaf,True
+TRAIN,grape-leave-clipping-path-3817989.jpg,TEST,depositphotos_6898486-stock-photo-grape-leaves.jpg,6,9,True,False,grape leaf,grape leaf,True
+TRAIN,potato-blight-phytophora-infestans-close-up-of-infected-leaf-top-surface-A60HXG.jpg,TRAIN,potato-blight-phytophora-infestans-close-up-of-infected-leaf-top-surface-a60hxg.jpg,6,8,False,False,Potato leaf late blight,Potato leaf early blight,False
