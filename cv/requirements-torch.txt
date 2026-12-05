@@ -1,0 +1,7 @@
+# PyTorch for the CV module, installed from the official PyTorch index
+# (https://pytorch.org/get-started/locally/). cu130 matches the driver's
+# reported CUDA 13.0 capability (NVIDIA driver 580.x) on the dev laptop.
+# Change the index URL if the target machine's driver differs.
+--index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1
+torchvision==0.29.1

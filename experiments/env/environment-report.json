@@ -1,0 +1,122 @@
+{
+  "generated_at_utc": "2026-12-05T04:56:03Z",
+  "status": "PASS",
+  "python": {
+    "version": "3.11.17",
+    "implementation": "CPython",
+    "executable": ".venv/bin/python",
+    "venv_prefix": ".venv",
+    "in_venv": true
+  },
+  "system": {
+    "os": "Linux",
+    "kernel": "7.0.0-44-generic",
+    "machine": "x86_64",
+    "distro": "Ubuntu 24.04.5 LTS",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ram_gib": 15.2,
+    "logical_cpus": 16
+  },
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "ultralytics": "8.4.227",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "pillow": "13.0.0",
+    "opencv-python": "5.1.0",
+    "pyyaml": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "torch_cuda": {
+    "torch_version": "2.14.1+cu130",
+    "torch_built_cuda": "13.0",
+    "cudnn_version": 92400,
+    "cuda_available": true,
+    "device_count": 1,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "capability": "8.9",
+        "total_memory_gib": 5.64,
+        "multiprocessors": 20
+      }
+    ]
+  },
+  "nvidia_smi": {
+    "available": true,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver_version": "580.178.04",
+        "memory_total": "6141 MiB",
+        "compute_cap": "8.9"
+      }
+    ],
+    "driver_cuda_version": "13.0"
+  },
+  "git": {
+    "head": null,
+    "head_note": "no commits yet (unborn branch)",
+    "branch": "master",
+    "dirty": true
+  },
+  "checks": [
+    {
+      "name": "import torch",
+      "ok": true,
+      "detail": "2.14.1+cu130"
+    },
+    {
+      "name": "import torchvision",
+      "ok": true,
+      "detail": "0.29.1+cu130"
+    },
+    {
+      "name": "import ultralytics",
+      "ok": true,
+      "detail": "8.4.227"
+    },
+    {
+      "name": "import numpy",
+      "ok": true,
+      "detail": "2.4.6"
+    },
+    {
+      "name": "import pandas",
+      "ok": true,
+      "detail": "3.1.2"
+    },
+    {
+      "name": "import PIL",
+      "ok": true,
+      "detail": "13.0.0"
+    },
+    {
+      "name": "import cv2",
+      "ok": true,
+      "detail": "5.1.0"
+    },
+    {
+      "name": "import yaml",
+      "ok": true,
+      "detail": "6.0.4"
+    },
+    {
+      "name": "import pytest",
+      "ok": true,
+      "detail": "9.2.0"
+    },
+    {
+      "name": "torch.cuda.is_available",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "cuda smoke (matmul + conv2d fwd/bwd vs CPU)",
+      "ok": true,
+      "detail": "matmul max_abs_err=5.531e-05; conv2d max_abs_err=7.153e-07; grad_finite=True"
+    }
+  ]
+}

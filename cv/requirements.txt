@@ -1,0 +1,9 @@
+# Direct dependencies of the CV module (P1/P2), from PyPI.
+# Install torch FIRST from requirements-torch.txt, then this file.
+# Exact resolved versions are pinned in requirements-lock.txt.
+ultralytics
+pandas
+pillow
+opencv-python
+pyyaml
+pytest

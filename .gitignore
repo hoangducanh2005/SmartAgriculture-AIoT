@@ -1,0 +1,37 @@
+# --- Python / tooling ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- Secrets (provide via env / provisioning only) ---
+.env
+.env.*
+!.env.example
+
+# --- Datasets: raw and processed data are never committed (AGENTS.md §2) ---
+# Provenance manifests live in datasets/manifests/ and ARE committed.
+datasets/raw/
+datasets/processed/
+
+# --- Model weights and exported models ---
+*.pt
+*.pth
+*.onnx
+*.engine
+models/*
+# Ultralytics default weights_dir resolves to <repo>/weights
+weights/
+
+# --- Training / evaluation runs (large); small reports under experiments/ are committed ---
+runs/
+experiments/smoke/
+experiments/E[0-9]*/
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/

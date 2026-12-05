@@ -1,0 +1,105 @@
+{
+  "manifest_schema_version": 1,
+  "name": "plantdoc",
+  "generated_at_utc": "2026-12-05T04:55:06Z",
+  "generated_by": "cv/scripts/make_raw_manifest.py",
+  "raw_dir": "datasets/raw/plantdoc",
+  "source": {
+    "url": "https://github.com/pratikkayal/PlantDoc-Object-Detection-Dataset.git",
+    "paper": "https://arxiv.org/abs/1911.10317 ; https://doi.org/10.1145/3371158.3371196",
+    "acquisition": "git clone (full history) of the default branch"
+  },
+  "git": {
+    "remote_url": "https://github.com/pratikkayal/PlantDoc-Object-Detection-Dataset.git",
+    "commit": "4730a233a555b30ee98e0879c63ad25d82407455",
+    "branch": "master",
+    "commit_date": "2022-02-21T21:33:39+05:30",
+    "commit_subject": "Update README.md",
+    "is_shallow": false,
+    "worktree_clean": true,
+    "tracked_file_count": 5200,
+    "lfs_pointer_hint": 0
+  },
+  "license": {
+    "spdx_declared": "CC-BY-4.0",
+    "files": [
+      {
+        "path": "LICENSE.txt",
+        "sha256": "95df2e9564862e51d69683a899b6dcc8218d577057bdf67322880769ff85f29e",
+        "size_bytes": 18649
+      }
+    ]
+  },
+  "tree_sha256": "5f32e04d61193832283e9630ef5e701ba106a9998d0f267c86c788e796fbe3e0",
+  "excluded_from_hashing": [
+    ".git/"
+  ],
+  "summary": {
+    "file_count": 5200,
+    "symlink_count": 0,
+    "total_size_bytes": 1009813410,
+    "by_top_level": {
+      "<root>": 4,
+      "TEST": 476,
+      "TRAIN": 4720
+    },
+    "by_extension": {
+      ".csv": 2,
+      ".jpeg": 1,
+      ".jpg": 2594,
+      ".jpg?1438794239": 1,
+      ".jpg?1472584664": 1,
+      ".jpg?1472881613": 1,
+      ".jpg?itok=PnSi4Nfy": 1,
+      ".jpg?itok=lKNpiywu": 1,
+      ".jpg?w=300&h=200": 1,
+      ".jpg?w=500&h=889": 1,
+      ".md": 1,
+      ".png": 1,
+      ".txt": 1,
+      ".xml": 2593
+    },
+    "by_extension_lowercase": {
+      ".csv": 2,
+      ".jpeg": 1,
+      ".jpg": 2594,
+      ".jpg?1438794239": 1,
+      ".jpg?1472584664": 1,
+      ".jpg?1472881613": 1,
+      ".jpg?itok=lknpiywu": 1,
+      ".jpg?itok=pnsi4nfy": 1,
+      ".jpg?w=300&h=200": 1,
+      ".jpg?w=500&h=889": 1,
+      ".md": 1,
+      ".png": 1,
+      ".txt": 1,
+      ".xml": 2593
+    },
+    "by_top_level_and_extension": {
+      "<root>": {
+        ".csv": 2,
+        ".md": 1,
+        ".txt": 1
+      },
+      "TEST": {
+        ".jpg": 239,
+        ".xml": 237
+      },
+      "TRAIN": {
+        ".jpeg": 1,
+        ".jpg": 2355,
+        ".jpg?1438794239": 1,
+        ".jpg?1472584664": 1,
+        ".jpg?1472881613": 1,
+        ".jpg?itok=lknpiywu": 1,
+        ".jpg?itok=pnsi4nfy": 1,
+        ".jpg?w=300&h=200": 1,
+        ".jpg?w=500&h=889": 1,
+        ".png": 1,
+        ".xml": 2356
+      }
+    }
+  },
+  "files_csv": "plantdoc.raw-files.csv",
+  "consistency_problems": []
+}
