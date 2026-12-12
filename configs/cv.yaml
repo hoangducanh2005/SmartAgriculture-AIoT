@@ -32,3 +32,33 @@ split:
   source_group_regex: '^MLZ1_\d+_\d+_MLZ1_(?P<key>C\d+_L\d+_T\d+_Tr\d+)_\d+_\d+\.jpg$'
 
 reports_dir: reports/cv
+
+model:
+  arch: mobilenet_v3_small
+  pretrained: IMAGENET1K_V1   # torchvision ImageNet weights; file hash checked on download
+  version: agm-hs-mobilenetv3-small-v1
+  artifacts_dir: artifacts/agm-hs-mobilenetv3-small-v1   # best.pt, meta.json, train_log.csv (gitignored)
+
+# Shared by train / evaluate / predict / API: RGB, letterbox to input_size (keep aspect ratio,
+# pad with the mean colour), ImageNet normalisation.
+preprocess:
+  input_size: 224
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+# Train split only (PRD §2): flips, slight rotation, slight brightness; no hue/saturation change.
+augment:
+  hflip: 0.5
+  vflip: 0.5
+  rotate_deg: 10
+  brightness: 0.1
+
+# PRD §3 defaults; no sweep. Reduce batch_size only on OOM.
+train:
+  device: cuda
+  epochs: 15
+  batch_size: 32
+  lr: 3.0e-4
+  weight_decay: 0.01          # AdamW default
+  early_stopping_patience: 4  # epochs without val macro-F1 improvement
+  num_workers: 4

@@ -20,11 +20,12 @@ Hệ thống chăm sóc cây trồng thông minh: ESP32 đo độ ẩm đất, n
 |---|---|
 | P0 dọn repo, môi trường | Xong. Env report hiện **FAIL** chỉ vì CUDA (driver kernel/userspace lệch, cần reboot) — xem `reports/env/` |
 | P1 dataset AGM-HS | Xong: 5.892 ảnh sau dedup, split 4.125 / 889 / 878 — [audit](reports/cv/data-audit.md) |
-| P2–P4 | Chưa triển khai (`train`, `evaluate`, `predict`, API) |
+| P2 train | Code + tests xong, smoke 1 batch dữ liệu thật PASS (CPU). **Chưa train**: chờ CUDA (reboot) |
+| P3–P4 | Chưa triển khai (`evaluate`, `predict`, API) |
 
 ## Cấu trúc
 ```text
-src/cv/              # config, check_env, download, prepare (+ train, evaluate, predict ở P2–P4)
+src/cv/              # config, check_env, download, prepare, preprocess, model, metrics, data, train
 configs/cv.yaml      # seed, class map, dataset (revision/sha256), split
 data/raw/            # bản tải AGM-HS, bất biến (gitignored)
 data/processed/      # ảnh xuất từ raw, giữ nguyên bytes (gitignored)
@@ -48,12 +49,17 @@ VIRTUAL_ENV=.venv uv pip sync requirements-lock.txt --index-strategy unsafe-best
 .venv/bin/python -m src.cv.download --config configs/cv.yaml   # 2 file: parquet 22 MB + dataset card
 .venv/bin/python -m src.cv.prepare --config configs/cv.yaml --clean
 
+# P2: smoke 1 batch train + 1 batch val (không lưu checkpoint), rồi train
+.venv/bin/python -m src.cv.train --config configs/cv.yaml --smoke --device cpu   # đã chạy: OK
+.venv/bin/python -m src.cv.train --config configs/cv.yaml                        # chưa chạy: cần CUDA
+
 # Tests
 .venv/bin/python -m pytest -q
 ```
 - `download` chỉ tải parquet + README của dataset ở revision đã pin, kiểm sha256; file raw đã tồn tại mà khác checksum thì dừng, không ghi đè.
 - `prepare` đọc `image`, `crop_type`, `label` (không đọc `mask`), loại ảnh trùng pixel (có lý do trong `reports/cv/excluded.csv`), group theo vị trí khay parse từ tên file gốc + ảnh gần trùng (pHash), split 70/15/15 seed 42 theo (label, crop_type). Kết quả: `data/manifests/agm_hs.csv`, `reports/cv/data-audit.md`, `data-stats.json`. Chạy lại cho manifest giống hệt từng byte.
-- Lệnh P2–P4 (`src.cv.train`, `evaluate`, `predict`, API) sẽ được thêm khi đã chạy thật.
+- `train` chỉ đọc split train/val (không đọc test). MobileNetV3-Small ImageNet (torchvision, kiểm hash khi tải), weighted CE, AdamW lr 3e-4, batch 32, ≤ 15 epoch, early stopping 4 theo val macro F1. Kết quả: `artifacts/agm-hs-mobilenetv3-small-v1/{best.pt,meta.json,config.yaml,train_log.csv}` (gitignored) + `reports/cv/training/`. `--device cuda` mà không có CUDA sẽ báo lỗi, không tự chuyển sang CPU.
+- Lệnh P3–P4 (`evaluate`, `predict`, API) sẽ được thêm khi đã chạy thật.
 
 ## Dataset & license
 AGM-HS ([dataset card](https://huggingface.co/datasets/deep-plants/AGM_HS), [paper](https://openaccess.thecvf.com/content/ICCV2023W/CVPPA/html/Sama_A_new_Large_Dataset_and_a_Transfer_Learning_Methodology_for_ICCVW_2023_paper.html), Sama et al., ICCV Workshops 2023). Dataset card chỉ ghi license `cc`, mục Licensing Information để trống, nên điều khoản phân phối lại chưa rõ. Vì vậy repo không commit ảnh, ảnh preview hay weights huấn luyện từ dữ liệu này nếu chưa xác minh.

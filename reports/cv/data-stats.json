@@ -1,0 +1,317 @@
+{
+  "generated_at_utc": "2026-12-12T05:27:38Z",
+  "git": {
+    "head": "53e8e30f44a9200b275da2625ad821bc2d3f25b6",
+    "dirty": true
+  },
+  "config": {
+    "seed": 42,
+    "classes": [
+      "healthy",
+      "stressed"
+    ],
+    "ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "phash_max_distance": 4,
+    "source_group_regex": "^MLZ1_\\d+_\\d+_MLZ1_(?P<key>C\\d+_L\\d+_T\\d+_Tr\\d+)_\\d+_\\d+\\.jpg$",
+    "hf_repo": "deep-plants/AGM_HS",
+    "revision": "94e3b17fbb208692c365373774135f9ee210b1ea",
+    "parquet_sha256": "7a16d39209c5ff68460774f785ceff00629b168d02c818d38e0205accd6826ce"
+  },
+  "raw": {
+    "rows": 6127,
+    "columns_in_file": [
+      "image",
+      "mask",
+      "crop_type",
+      "label"
+    ],
+    "columns_read": [
+      "image",
+      "crop_type",
+      "label"
+    ],
+    "expected": {
+      "total": 6127,
+      "healthy": 3798,
+      "stressed": 2329,
+      "crop_types": 14
+    }
+  },
+  "decode": {
+    "ok": 6127,
+    "failed": 0,
+    "formats": {
+      "JPEG": 6127
+    },
+    "modes": {
+      "RGB": 6127
+    },
+    "sizes": {
+      "120x120": 6127
+    },
+    "with_decoder_warnings": 0,
+    "with_exif_orientation": 0,
+    "source_path_null": 0,
+    "source_path_unique": 6127,
+    "source_path_examples": [
+      "MLZ1_130065_130072_MLZ1_C1_L12_T1_Tr6_1652682665_0.jpg",
+      "MLZ1_130238_130361_MLZ1_C2_L4_T7_Tr8_1652943282_3.jpg",
+      "MLZ1_142626_142761_MLZ1_C1_L13_T7_Tr1_1655872243_5.jpg",
+      "MLZ1_178902_178962_MLZ1_C1_L10_T6_Tr2_1666847558_5.jpg",
+      "MLZ1_191489_191548_MLZ1_C1_L6_T4_Tr1_1668063317_1.jpg"
+    ]
+  },
+  "labels_raw": {
+    "healthy": 3798,
+    "stressed": 2329
+  },
+  "crop_types_raw": 14,
+  "crop_by_label": {
+    "bx": {
+      "healthy": 227,
+      "stressed": 140
+    },
+    "by": {
+      "healthy": 577,
+      "stressed": 379
+    },
+    "ida": {
+      "healthy": 575,
+      "stressed": 339
+    },
+    "idb": {
+      "healthy": 346,
+      "stressed": 244
+    },
+    "m1a": {
+      "healthy": 217,
+      "stressed": 135
+    },
+    "m1b": {
+      "healthy": 83,
+      "stressed": 36
+    },
+    "rx3": {
+      "healthy": 198,
+      "stressed": 123
+    },
+    "tu1": {
+      "healthy": 103,
+      "stressed": 69
+    },
+    "tu2": {
+      "healthy": 54,
+      "stressed": 26
+    },
+    "tu3": {
+      "healthy": 472,
+      "stressed": 302
+    },
+    "wh7": {
+      "healthy": 156,
+      "stressed": 60
+    },
+    "y1": {
+      "healthy": 77,
+      "stressed": 35
+    },
+    "y2": {
+      "healthy": 126,
+      "stressed": 70
+    },
+    "zx1": {
+      "healthy": 587,
+      "stressed": 371
+    }
+  },
+  "duplicates": {
+    "exact_groups": 205,
+    "exact_extra_copies": 235,
+    "label_conflict_groups": 0,
+    "label_conflict_images": 0,
+    "crop_mismatch_groups": 0
+  },
+  "near_duplicates": {
+    "max_distance": 4,
+    "pairs": 1,
+    "pairs_label_conflict": 0,
+    "pairs_crop_mismatch": 1,
+    "phash_distance_histogram_kept": {
+      "0": 1,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 1,
+      "11": 0,
+      "12": 21
+    },
+    "source_keys_kept": 1239,
+    "groups_total": 1238,
+    "groups_mixed_label": 294,
+    "groups_with_2plus": 926,
+    "largest_group": 28
+  },
+  "excluded": {
+    "exact_duplicate_of": 235
+  },
+  "kept": 5892,
+  "split": {
+    "train": {
+      "total": 4125,
+      "healthy": 2583,
+      "stressed": 1542,
+      "groups": 672
+    },
+    "val": {
+      "total": 889,
+      "healthy": 577,
+      "stressed": 312,
+      "groups": 282
+    },
+    "test": {
+      "total": 878,
+      "healthy": 574,
+      "stressed": 304,
+      "groups": 284
+    }
+  },
+  "split_by_crop": {
+    "bx": {
+      "train": 230,
+      "val": 60,
+      "test": 58
+    },
+    "by": {
+      "train": 636,
+      "val": 138,
+      "test": 134
+    },
+    "ida": {
+      "train": 640,
+      "val": 127,
+      "test": 121
+    },
+    "idb": {
+      "train": 391,
+      "val": 82,
+      "test": 88
+    },
+    "m1a": {
+      "train": 232,
+      "val": 58,
+      "test": 54
+    },
+    "m1b": {
+      "train": 79,
+      "val": 24,
+      "test": 16
+    },
+    "rx3": {
+      "train": 224,
+      "val": 45,
+      "test": 43
+    },
+    "tu1": {
+      "train": 119,
+      "val": 26,
+      "test": 26
+    },
+    "tu2": {
+      "train": 64,
+      "val": 10,
+      "test": 6
+    },
+    "tu3": {
+      "train": 487,
+      "val": 104,
+      "test": 119
+    },
+    "wh7": {
+      "train": 152,
+      "val": 30,
+      "test": 31
+    },
+    "y1": {
+      "train": 77,
+      "val": 10,
+      "test": 23
+    },
+    "y2": {
+      "train": 131,
+      "val": 33,
+      "test": 28
+    },
+    "zx1": {
+      "train": 663,
+      "val": 142,
+      "test": 131
+    }
+  },
+  "checks": [
+    {
+      "name": "image_id unique",
+      "ok": true,
+      "detail": "5892 rows"
+    },
+    {
+      "name": "label <-> class_id matches classes",
+      "ok": true,
+      "detail": "0 mismatches"
+    },
+    {
+      "name": "every class present in every split",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "each group_id in exactly one split",
+      "ok": true,
+      "detail": "0 crossing groups"
+    },
+    {
+      "name": "no pixel-identical image in two splits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "each source key in exactly one split",
+      "ok": true,
+      "detail": "1239 keys"
+    },
+    {
+      "name": "no near-duplicate pair across splits",
+      "ok": true,
+      "detail": "0 pairs"
+    },
+    {
+      "name": "kept + excluded == raw rows",
+      "ok": true,
+      "detail": "5892 + 235 vs 6127"
+    },
+    {
+      "name": "manifest files exist with matching sha256",
+      "ok": true,
+      "detail": "0 bad"
+    },
+    {
+      "name": "no stale files in images dir",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "manifest": {
+    "path": "data/manifests/agm_hs.csv",
+    "rows": 5892,
+    "sha256": "1eaca05018cee0da501074f0a75f020761bd60eabcdccc6c1f882ae104b51581"
+  }
+}

@@ -1,0 +1,2 @@
+image_id_a,image_id_b,phash_distance,dhash_distance,label_a,label_b,crop_a,crop_b,split
+agm_hs_01146,agm_hs_03406,0,1,stressed,stressed,y2,m1b,train

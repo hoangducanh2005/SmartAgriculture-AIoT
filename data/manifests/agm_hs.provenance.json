@@ -1,0 +1,23 @@
+{
+  "dataset": "agm_hs",
+  "source": "https://huggingface.co/datasets/deep-plants/AGM_HS",
+  "revision": "94e3b17fbb208692c365373774135f9ee210b1ea",
+  "license_on_card": "cc",
+  "files": [
+    {
+      "path": "data/train-00000-of-00001-0a6125f0e8a371b5.parquet",
+      "size": 22010079,
+      "sha256": "7a16d39209c5ff68460774f785ceff00629b168d02c818d38e0205accd6826ce",
+      "verified_against": "config parquet_sha256"
+    },
+    {
+      "path": "README.md",
+      "size": 5785,
+      "sha256": "51c46a6d7a216c7a92f87c6873862ab193035b843c0c4154a8de6f2e63b0bfc9"
+    }
+  ],
+  "local_dir": "data/raw/agm_hs",
+  "verified_at_utc": "2026-12-12T05:24:59Z",
+  "huggingface_hub_version": "2.7.0",
+  "paper": "https://openaccess.thecvf.com/content/ICCV2023W/CVPPA/html/Sama_A_new_Large_Dataset_and_a_Transfer_Learning_Methodology_for_ICCVW_2023_paper.html"
+}
