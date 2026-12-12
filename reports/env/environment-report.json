@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-12T05:36:47Z",
-  "status": "FAIL",
+  "generated_at_utc": "2026-12-12T06:47:20Z",
+  "status": "PASS",
   "python": {
     "version": "3.11.17",
     "implementation": "CPython",
@@ -36,22 +36,36 @@
     "torch_version": "2.14.1+cu130",
     "torch_built_cuda": "13.0",
     "cudnn_version": 92400,
-    "cuda_available": false,
-    "cuda_init_warnings": [
-      "CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW"
-    ],
-    "device_count": 0,
-    "devices": []
+    "cuda_available": true,
+    "cuda_init_warnings": [],
+    "device_count": 1,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "capability": "8.9",
+        "total_memory_gib": 5.64,
+        "multiprocessors": 20
+      }
+    ]
   },
   "nvidia_smi": {
-    "available": false,
-    "error": "Failed to initialize NVML: Driver/library version mismatch\nNVML library version: 580.196"
+    "available": true,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "driver_version": "580.196.07",
+        "memory_total": "6141 MiB",
+        "compute_cap": "8.9"
+      }
+    ],
+    "driver_cuda_version": "13.0"
   },
   "git": {
-    "head": "b7f13d47906174ab515a364913d9907a9f8de987",
+    "head": "98c03af1437866b7c28b008aa6d16aec46012076",
     "head_note": null,
     "branch": "master",
-    "dirty": true
+    "dirty": false
   },
   "checks": [
     {
@@ -121,8 +135,13 @@
     },
     {
       "name": "torch.cuda.is_available",
-      "ok": false,
-      "detail": "False (required); CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW"
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "cuda smoke (matmul + conv2d fwd/bwd vs CPU)",
+      "ok": true,
+      "detail": "matmul max_abs_err=5.531e-05; conv2d max_abs_err=5.960e-07; grad_finite=True"
     }
   ]
 }

@@ -1,0 +1,286 @@
+{
+  "generated_at_utc": "2026-12-12T06:59:51Z",
+  "git": {
+    "head": "98c03af1437866b7c28b008aa6d16aec46012076",
+    "dirty": true
+  },
+  "model_version": "agm-hs-mobilenetv3-small-v1",
+  "checkpoint_epoch": 4,
+  "checkpoint": {
+    "path": "artifacts/agm-hs-mobilenetv3-small-v1/best.pt",
+    "sha256": "ee7e2d8ce6efadc037ae22aaff18a96929abb6c32b8923984edfddc239aeafbf"
+  },
+  "manifest": {
+    "path": "data/manifests/agm_hs.csv",
+    "sha256": "1eaca05018cee0da501074f0a75f020761bd60eabcdccc6c1f882ae104b51581"
+  },
+  "dataset_revision": "94e3b17fbb208692c365373774135f9ee210b1ea",
+  "classes": [
+    "healthy",
+    "stressed"
+  ],
+  "confidence_threshold": 0.6,
+  "val": {
+    "n": 889,
+    "accuracy": 0.889763779527559,
+    "macro_precision": 0.8757723025919228,
+    "macro_recall": 0.8878455094876239,
+    "macro_f1": 0.8810198841909755,
+    "per_class": {
+      "healthy": {
+        "precision": 0.9330922242314648,
+        "recall": 0.8942807625649913,
+        "f1": 0.9132743362831858,
+        "support": 577
+      },
+      "stressed": {
+        "precision": 0.8184523809523809,
+        "recall": 0.8814102564102564,
+        "f1": 0.8487654320987654,
+        "support": 312
+      }
+    },
+    "confusion_matrix": [
+      [
+        516,
+        61
+      ],
+      [
+        37,
+        275
+      ]
+    ]
+  },
+  "val_threshold_table": [
+    {
+      "threshold": 0.5,
+      "coverage": 1.0,
+      "n_kept": 889,
+      "n_unknown": 0,
+      "accuracy_kept": 0.889763779527559,
+      "macro_f1_kept": 0.8810198841909755
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.9775028121484814,
+      "n_kept": 869,
+      "n_unknown": 20,
+      "accuracy_kept": 0.8929804372842347,
+      "macro_f1_kept": 0.8844588363963888
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.9550056242969629,
+      "n_kept": 849,
+      "n_unknown": 40,
+      "accuracy_kept": 0.8987043580683156,
+      "macro_f1_kept": 0.8906058971592952
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 0.9268841394825647,
+      "n_kept": 824,
+      "n_unknown": 65,
+      "accuracy_kept": 0.9053398058252428,
+      "macro_f1_kept": 0.8974915150432542
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.9032620922384702,
+      "n_kept": 803,
+      "n_unknown": 86,
+      "accuracy_kept": 0.9140722291407223,
+      "macro_f1_kept": 0.906821518482829
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 0.889763779527559,
+      "n_kept": 791,
+      "n_unknown": 98,
+      "accuracy_kept": 0.9165613147914032,
+      "macro_f1_kept": 0.909215798113575
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.8683914510686164,
+      "n_kept": 772,
+      "n_unknown": 117,
+      "accuracy_kept": 0.9235751295336787,
+      "macro_f1_kept": 0.9168867000107659
+    },
+    {
+      "threshold": 0.85,
+      "coverage": 0.8278965129358831,
+      "n_kept": 736,
+      "n_unknown": 153,
+      "accuracy_kept": 0.9334239130434783,
+      "macro_f1_kept": 0.9279421843124795
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.7705286839145107,
+      "n_kept": 685,
+      "n_unknown": 204,
+      "accuracy_kept": 0.9416058394160584,
+      "macro_f1_kept": 0.9369035776132052
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.6805399325084365,
+      "n_kept": 605,
+      "n_unknown": 284,
+      "accuracy_kept": 0.9537190082644628,
+      "macro_f1_kept": 0.9511398772439891
+    }
+  ],
+  "test": {
+    "n": 878,
+    "accuracy": 0.8599088838268792,
+    "macro_precision": 0.8426718618021307,
+    "macro_recall": 0.8603635613423803,
+    "macro_f1": 0.8494905389792382,
+    "per_class": {
+      "healthy": {
+        "precision": 0.9214953271028037,
+        "recall": 0.8588850174216028,
+        "f1": 0.8890892696122633,
+        "support": 574
+      },
+      "stressed": {
+        "precision": 0.7638483965014577,
+        "recall": 0.8618421052631579,
+        "f1": 0.8098918083462132,
+        "support": 304
+      }
+    },
+    "confusion_matrix": [
+      [
+        493,
+        81
+      ],
+      [
+        42,
+        262
+      ]
+    ]
+  },
+  "test_at_threshold": {
+    "threshold": 0.6,
+    "coverage": 0.9521640091116174,
+    "n_kept": 836,
+    "n_unknown": 42,
+    "accuracy_kept": 0.8744019138755981,
+    "macro_f1_kept": 0.8653282336642595
+  },
+  "test_by_crop": [
+    {
+      "crop_type": "m1b",
+      "n": 16,
+      "errors": 6,
+      "accuracy": 0.625
+    },
+    {
+      "crop_type": "zx1",
+      "n": 131,
+      "errors": 39,
+      "accuracy": 0.7022900763358778
+    },
+    {
+      "crop_type": "y1",
+      "n": 23,
+      "errors": 4,
+      "accuracy": 0.8260869565217391
+    },
+    {
+      "crop_type": "wh7",
+      "n": 31,
+      "errors": 5,
+      "accuracy": 0.8387096774193549
+    },
+    {
+      "crop_type": "bx",
+      "n": 58,
+      "errors": 7,
+      "accuracy": 0.8793103448275862
+    },
+    {
+      "crop_type": "rx3",
+      "n": 43,
+      "errors": 5,
+      "accuracy": 0.8837209302325582
+    },
+    {
+      "crop_type": "tu1",
+      "n": 26,
+      "errors": 3,
+      "accuracy": 0.8846153846153846
+    },
+    {
+      "crop_type": "ida",
+      "n": 121,
+      "errors": 13,
+      "accuracy": 0.8925619834710744
+    },
+    {
+      "crop_type": "by",
+      "n": 134,
+      "errors": 14,
+      "accuracy": 0.8955223880597015
+    },
+    {
+      "crop_type": "idb",
+      "n": 88,
+      "errors": 9,
+      "accuracy": 0.8977272727272727
+    },
+    {
+      "crop_type": "tu3",
+      "n": 119,
+      "errors": 12,
+      "accuracy": 0.8991596638655462
+    },
+    {
+      "crop_type": "m1a",
+      "n": 54,
+      "errors": 4,
+      "accuracy": 0.9259259259259259
+    },
+    {
+      "crop_type": "y2",
+      "n": 28,
+      "errors": 2,
+      "accuracy": 0.9285714285714286
+    },
+    {
+      "crop_type": "tu2",
+      "n": 6,
+      "errors": 0,
+      "accuracy": 1.0
+    }
+  ],
+  "test_errors": 123,
+  "latency": [
+    {
+      "device": "cuda",
+      "device_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "n": 200,
+      "warmup": 20,
+      "median_ms": 6.72,
+      "p95_ms": 7.493,
+      "mean_ms": 6.814,
+      "torch_threads": 10,
+      "includes": "jpeg decode + letterbox/normalise + forward + softmax"
+    },
+    {
+      "device": "cpu",
+      "device_name": "13th Gen Intel(R) Core(TM) i7-13620H",
+      "n": 200,
+      "warmup": 20,
+      "median_ms": 9.541,
+      "p95_ms": 10.291,
+      "mean_ms": 9.642,
+      "torch_threads": 10,
+      "includes": "jpeg decode + letterbox/normalise + forward + softmax"
+    }
+  ]
+}

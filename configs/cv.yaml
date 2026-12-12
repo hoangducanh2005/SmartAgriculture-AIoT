@@ -62,3 +62,8 @@ train:
   weight_decay: 0.01          # AdamW default
   early_stopping_patience: 4  # epochs without val macro-F1 improvement
   num_workers: 4
+
+# PRD §3: max softmax < threshold -> "unknown". Default 0.6; reviewed on VAL (reports/cv/evaluation),
+# never on test. Softmax is not a calibrated probability.
+inference:
+  confidence_threshold: 0.6

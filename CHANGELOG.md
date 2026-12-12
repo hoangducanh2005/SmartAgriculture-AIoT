@@ -2,11 +2,26 @@
 
 ## [Unreleased]
 
-### Added — P2 training code (2026-12-12, training not run yet)
+### Added — P3 evaluation & figures (2026-12-12)
+- `src/cv/evaluate.py`: refuses a checkpoint whose classes/preprocessing differ from the config or whose manifest sha256 differs; scores val and test once; confidence-threshold table on VAL; test at the fixed threshold; test accuracy per crop_type; batch-1 latency (JPEG decode + preprocessing + forward + softmax) on GPU and CPU. `configs/cv.yaml`: `inference.confidence_threshold: 0.6` (PRD default, unchanged).
+- `src/cv/figures.py`: 6 PNGs + `reports/cv/figures/README.md` (tables behind every figure), re-renderable from saved results. Palette checked with the dataviz validator (light, all pairs: PASS).
+- **Test** (878 images, never used before): accuracy 0.8599, macro F1 0.8495, macro P/R 0.8427/0.8604; healthy P/R/F1 0.922/0.859/0.889, stressed P/R/F1 0.764/0.862/0.810; confusion matrix [[493, 81], [42, 262]]. Val (selection set) was 0.8898 / 0.8810.
+- Errors: 123 (81 healthy→stressed, 42 stressed→healthy); 42 errors have confidence ≥ 0.9. Lowest crop accuracy: m1b 0.625 (n=16), zx1 0.702 (n=131; 32 of 77 healthy predicted stressed).
+- Threshold 0.6: val keeps 95.5% (accuracy 0.899 on kept); test keeps 95.2% (42 `unknown`, accuracy 0.874 on kept).
+- Latency (n=200, warmup 20, 10 threads): RTX 4050 Laptop median 6.72 ms / p95 7.49 ms; i7-13620H CPU median 9.54 ms / p95 10.29 ms. A first run measured GPU median 8.20 / p95 16.81 ms, so p95 varies between runs.
+- Not done: ESP32-CAM images (none available) — deployment domain not validated.
+
+### Tests
+- `.venv/bin/python -m pytest -q` → 49 passed (adds threshold table, per-crop accuracy, end-to-end evaluate + figures on synthetic data, refusal on a changed manifest).
+
+### Added — P2 training (2026-12-12)
 - `configs/cv.yaml`: `model`, `preprocess`, `augment`, `train` sections (PRD §3 defaults: AdamW lr 3e-4, weight decay 0.01, batch 32, ≤ 15 epochs, early stopping patience 4 on val macro F1; no sweep).
 - `src/cv/preprocess.py` (one preprocessing for train/eval/API: RGB → letterbox 224 with mean-colour padding → ImageNet normalisation; train-only flips, ±10° rotation, brightness 0.1), `src/cv/model.py` (MobileNetV3-Small, 2 logits; checkpoint = state_dict + JSON-safe meta, loaded with `weights_only=True`), `src/cv/metrics.py` (confusion matrix, accuracy, per-class P/R/F1, macro F1), `src/cv/data.py` (manifest dataset), `src/cv/train.py` (reads train/val only; weighted CE from train counts; `--smoke`; refuses CUDA→CPU fallback).
 - Verified: smoke on the real manifest with ImageNet weights (`mobilenet_v3_small-047dcff4.pth`, hash checked) on CPU → batch [32,3,224,224], loss 0.707, grads finite, val logits [32,2]; class weights 0.7985 / 1.3375 (train 2,583 H / 1,542 S).
-- Not done: GPU smoke and training. `reports/env` is still FAIL (machine not rebooted: loaded NVIDIA module 580.178.04 ≠ userspace 580.196.07).
+- After reboot: `reports/env` **PASS** (NVIDIA 580.196.07, CUDA smoke matmul/conv2d vs CPU OK). GPU smoke OK: loss 0.709, peak 530 MiB.
+- Training run (RTX 4050 Laptop, 68 s, peak 542 MiB): early stop after 8/15 epochs, best epoch 4 by val macro F1. **Val** (889 images, used for checkpoint selection, so optimistic): accuracy 0.8898, macro F1 0.8810, healthy P/R/F1 0.933/0.894/0.913, stressed P/R/F1 0.818/0.881/0.849, confusion matrix [[516, 61], [37, 275]]. From epoch 3 on, val macro F1 moves between 0.831 and 0.881 while train accuracy rises to 0.959.
+- Checkpoint `artifacts/agm-hs-mobilenetv3-small-v1/best.pt` (gitignored, sha256 `ee7e2d8c…`) + `meta.json`, `config.yaml`, `train_log.csv`; committed copies `reports/cv/training/{train_log.csv,training-summary.json}`.
+- Verified: reloading `best.pt` and re-scoring val gives the same confusion matrix on GPU and CPU; a second run with the same config gives bit-identical weights (all 244 tensors) and identical per-epoch metrics.
 
 ### Tests
 - `.venv/bin/python -m pytest -q` → 45 passed (adds metrics vs hand computation, preprocessing/letterbox, checkpoint round-trip, CPU end-to-end training on synthetic data with an unreadable test row, CUDA-fallback refusal).

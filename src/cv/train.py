@@ -31,6 +31,7 @@ import torchvision
 from torch import nn
 from torch.utils.data import DataLoader
 
+from src.cv.check_env import collect_system
 from src.cv.config import DEFAULT_CONFIG, load_config, repo_path
 from src.cv.data import ManifestDataset, read_manifest, split_rows
 from src.cv.download import sha256_file
@@ -131,7 +132,9 @@ def smoke_test(model: nn.Module, train_loader: DataLoader, val_loader: DataLoade
 
 
 def device_name(device: torch.device) -> str:
-    return torch.cuda.get_device_name(device) if device.type == "cuda" else (platform.processor() or "cpu")
+    if device.type == "cuda":
+        return torch.cuda.get_device_name(device)
+    return collect_system().get("cpu") or platform.processor() or "cpu"
 
 
 def compact(m: dict[str, Any]) -> dict[str, Any]:

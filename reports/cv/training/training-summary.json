@@ -1,0 +1,76 @@
+{
+  "model_version": "agm-hs-mobilenetv3-small-v1",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "epochs_run": 8,
+  "stopped_early": true,
+  "best_epoch": 4,
+  "best_val_loss": 0.33354,
+  "best_val_metrics": {
+    "n": 889,
+    "accuracy": 0.889763779527559,
+    "macro_precision": 0.8757723025919228,
+    "macro_recall": 0.8878455094876239,
+    "macro_f1": 0.8810198841909755,
+    "per_class": {
+      "healthy": {
+        "precision": 0.9330922242314648,
+        "recall": 0.8942807625649913,
+        "f1": 0.9132743362831858,
+        "support": 577
+      },
+      "stressed": {
+        "precision": 0.8184523809523809,
+        "recall": 0.8814102564102564,
+        "f1": 0.8487654320987654,
+        "support": 312
+      }
+    },
+    "confusion_matrix": [
+      [
+        516,
+        61
+      ],
+      [
+        37,
+        275
+      ]
+    ]
+  },
+  "train_class_counts": {
+    "healthy": 2583,
+    "stressed": 1542
+  },
+  "val_size": 889,
+  "class_weights": [
+    0.7984901277584204,
+    1.3375486381322956
+  ],
+  "manifest": {
+    "path": "data/manifests/agm_hs.csv",
+    "sha256": "1eaca05018cee0da501074f0a75f020761bd60eabcdccc6c1f882ae104b51581"
+  },
+  "dataset_revision": "94e3b17fbb208692c365373774135f9ee210b1ea",
+  "seed": 42,
+  "train_config": {
+    "device": "cuda",
+    "epochs": 15,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "early_stopping_patience": 4,
+    "num_workers": 4
+  },
+  "git": {
+    "head": "98c03af1437866b7c28b008aa6d16aec46012076",
+    "dirty": true
+  },
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "total_seconds": 68.0,
+  "peak_gpu_mem_mib": 542.0,
+  "checkpoint": {
+    "path": "artifacts/agm-hs-mobilenetv3-small-v1/best.pt",
+    "sha256": "ee7e2d8ce6efadc037ae22aaff18a96929abb6c32b8923984edfddc239aeafbf",
+    "size_bytes": 6191977
+  }
+}
