@@ -1,0 +1,18 @@
+# CV module (AGM-HS + MobileNetV3-Small) — direct dependencies, pinned.
+# Python 3.11. torch/torchvision come from the PyTorch cu130 index (NVIDIA driver 580.x,
+# CUDA 13.0); change the index for another driver: https://pytorch.org/get-started/locally/
+# Exact resolved set (incl. transitive): requirements-lock.txt
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.14.1
+torchvision==0.29.1
+numpy==2.4.6
+pillow==13.0.0
+pyyaml==6.0.4
+pyarrow==26.0.1
+huggingface_hub==2.7.0
+matplotlib==3.11.2
+fastapi==0.168.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+httpx==0.29.0
+pytest==9.2.0

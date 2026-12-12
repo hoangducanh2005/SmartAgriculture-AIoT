@@ -1,4 +1,4 @@
-"""Unit tests for cv/scripts/image_checks.py (SYNTHETIC images generated in tmp dirs)."""
+"""Unit tests for src/cv/image_checks.py (SYNTHETIC images generated in tmp dirs)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-import image_checks as ic
+from src.cv import image_checks as ic
 
 
 def synthetic_image(w: int = 128, h: int = 96, seed: int = 0) -> Image.Image:

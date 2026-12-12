@@ -1,0 +1,128 @@
+{
+  "generated_at_utc": "2026-12-12T05:11:03Z",
+  "status": "FAIL",
+  "python": {
+    "version": "3.11.17",
+    "implementation": "CPython",
+    "executable": ".venv/bin/python",
+    "venv_prefix": ".venv",
+    "in_venv": true
+  },
+  "system": {
+    "os": "Linux",
+    "kernel": "7.0.0-44-generic",
+    "machine": "x86_64",
+    "distro": "Ubuntu 24.04.5 LTS",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "ram_gib": 15.2,
+    "logical_cpus": 16
+  },
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "pyyaml": "6.0.4",
+    "pyarrow": "26.0.1",
+    "huggingface_hub": "2.7.0",
+    "matplotlib": "3.11.2",
+    "fastapi": "0.168.0",
+    "uvicorn": "0.56.0",
+    "python-multipart": "0.0.34",
+    "httpx": "0.29.0",
+    "pytest": "9.2.0"
+  },
+  "torch_cuda": {
+    "torch_version": "2.14.1+cu130",
+    "torch_built_cuda": "13.0",
+    "cudnn_version": 92400,
+    "cuda_available": false,
+    "cuda_init_warnings": [
+      "CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW"
+    ],
+    "device_count": 0,
+    "devices": []
+  },
+  "nvidia_smi": {
+    "available": false,
+    "error": "Failed to initialize NVML: Driver/library version mismatch\nNVML library version: 580.196"
+  },
+  "git": {
+    "head": "53e8e30f44a9200b275da2625ad821bc2d3f25b6",
+    "head_note": null,
+    "branch": "master",
+    "dirty": true
+  },
+  "checks": [
+    {
+      "name": "import torch",
+      "ok": true,
+      "detail": "2.14.1+cu130"
+    },
+    {
+      "name": "import torchvision",
+      "ok": true,
+      "detail": "0.29.1+cu130"
+    },
+    {
+      "name": "import numpy",
+      "ok": true,
+      "detail": "2.4.6"
+    },
+    {
+      "name": "import PIL",
+      "ok": true,
+      "detail": "13.0.0"
+    },
+    {
+      "name": "import yaml",
+      "ok": true,
+      "detail": "6.0.4"
+    },
+    {
+      "name": "import pyarrow",
+      "ok": true,
+      "detail": "26.0.1"
+    },
+    {
+      "name": "import huggingface_hub",
+      "ok": true,
+      "detail": "2.7.0"
+    },
+    {
+      "name": "import matplotlib",
+      "ok": true,
+      "detail": "3.11.2"
+    },
+    {
+      "name": "import fastapi",
+      "ok": true,
+      "detail": "0.168.0"
+    },
+    {
+      "name": "import uvicorn",
+      "ok": true,
+      "detail": "0.56.0"
+    },
+    {
+      "name": "import python_multipart",
+      "ok": true,
+      "detail": "0.0.34"
+    },
+    {
+      "name": "import httpx",
+      "ok": true,
+      "detail": "0.29.0"
+    },
+    {
+      "name": "import pytest",
+      "ok": true,
+      "detail": "9.2.0"
+    },
+    {
+      "name": "torch.cuda.is_available",
+      "ok": false,
+      "detail": "False (required); CUDA initialization: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 804: forward compatibility was attempted on non supported HW"
+    }
+  ]
+}

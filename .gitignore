@@ -12,27 +12,24 @@ __pycache__/
 .env.*
 !.env.example
 
-# --- Datasets: raw and processed data are never committed (AGENTS.md §2) ---
-# Provenance manifests live in datasets/manifests/ and ARE committed.
-datasets/raw/
-datasets/processed/
+# --- Data: raw downloads and processed images are never committed ---
+# data/manifests/ (split manifest + provenance, no pixels) IS committed.
+data/*
+!data/manifests/
 
-# --- Model weights and exported models ---
+# Legacy PlantDoc raw snapshot from the abandoned YOLO direction; kept on disk only
+# until the owner deletes it (RULES.md: raw data outside Git is not deleted without approval).
+datasets/
+
+# --- Model checkpoints, exports, training runs ---
+artifacts/
 *.pt
 *.pth
 *.onnx
-*.engine
-models/*
-# Ultralytics default weights_dir resolves to <repo>/weights
-weights/
+*.tflite
 
-# --- Audit previews are derived from dataset images: not committed (redistribution needs approval) ---
-experiments/data-audit/previews/
-
-# --- Training / evaluation runs (large); small reports under experiments/ are committed ---
-runs/
-experiments/smoke/
-experiments/E[0-9]*/
+# --- Derived from dataset pixels (redistribution not approved) ---
+reports/cv/previews/
 
 # --- OS / editor ---
 .DS_Store

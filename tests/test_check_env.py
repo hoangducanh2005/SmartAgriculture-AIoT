@@ -1,15 +1,15 @@
-"""Unit tests for cv/scripts/check_env.py (no GPU required)."""
+"""Unit tests for src/cv/check_env.py (no GPU required)."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
-import check_env as ce
+from src.cv import check_env as ce
 
 
 def test_rel_to_repo_hides_paths_outside_repo(tmp_path: Path) -> None:
     assert ce._rel_to_repo(tmp_path / "x") == "<outside-repo>"
-    assert ce._rel_to_repo(ce.REPO_ROOT / "cv" / "scripts") == "cv/scripts"
+    assert ce._rel_to_repo(ce.REPO_ROOT / "src" / "cv") == "src/cv"
 
 
 def test_rel_to_repo_does_not_follow_symlinks(tmp_path: Path, monkeypatch) -> None:
