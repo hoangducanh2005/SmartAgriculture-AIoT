@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "ESP32-CAM • Lưu ảnh cây trên Cloudinary",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Mở Variables, điền cloud_name và upload_preset của cùng một môi trường Cloudinary. Chọn preset Unsigned, không áp dụng biến đổi đầu vào. Không cần API Key hay API Secret.\n\n1. Mở POST, vào Body → form-data rồi chọn tệp JPG ở dòng file và nhấn Send. Mỗi lượt POST thành công có thể tạo thêm một ảnh.\n2. Mở GET và nhấn Send để kiểm tra máy khác có thể tải ảnh theo URL gốc. Xem kết quả ở Test Results.\n\nCollection lưu secure_url thành imageUrl để khớp trường của firmware. Bản tin thực tế còn cần plantId, deviceId và capturedAt theo giờ chụp (UTC), trên garden/{plantId}/image. Hai yêu cầu này chỉ kiểm thử HTTPS. Không có thao tác gửi MQTT hoặc điều khiển thiết bị. Ảnh mặc định có URL công khai, hãy dùng ảnh cây không chứa dữ liệu riêng tư."
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "cloud_name",
+      "value": "",
+      "type": "string",
+      "description": "Cloud name trên Dashboard Cloudinary, chỉ nhập phần tên."
+    },
+    {
+      "key": "upload_preset",
+      "value": "",
+      "type": "string",
+      "description": "Tên chính xác của preset Unsigned dùng thử, không phải API Key."
+    },
+    {
+      "key": "imageUrl",
+      "value": "",
+      "type": "string",
+      "description": "Điền tự động từ secure_url sau khi tải lên thành công."
+    },
+    {
+      "key": "imageBytes",
+      "value": "",
+      "type": "string",
+      "description": "Dung lượng ảnh đã lưu trên Cloudinary, tự điền."
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Tải ảnh JPG lên Cloudinary",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": [],
+              "description": "Chọn một tệp JPG từ máy tính."
+            },
+            {
+              "key": "upload_preset",
+              "type": "text",
+              "value": "{{upload_preset}}",
+              "description": "Preset Unsigned đã lưu trong Variables."
+            }
+          ]
+        },
+        "url": "https://api.cloudinary.com/v1_1/{{cloud_name}}/image/upload",
+        "description": "Chọn ảnh tại Body → form-data → file. Giữ No Auth và để Postman tự đặt Content-Type. POST tạo ảnh thật trên Cloudinary. Chỉ nhấn Send một lần cho mỗi ảnh."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set(\"imageUrl\", \"\");",
+              "pm.collectionVariables.set(\"imageBytes\", \"\");",
+              "if (!pm.variables.get(\"cloud_name\") || !pm.variables.get(\"upload_preset\")) {",
+              "    console.error(\"Hãy điền cloud_name và upload_preset trong Variables của collection.\");",
+              "    pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "let asset = {};",
+              "try { asset = pm.response.json(); } catch (e) { console.error(\"Phản hồi không phải JSON.\"); }",
+              "pm.test(\"Tải lên thành công (HTTP 200)\", function () {",
+              "    pm.expect(pm.response.code, (asset.error || {}).message).to.eql(200);",
+              "});",
+              "pm.test(\"Cloudinary đã lưu ảnh JPEG và trả về kích thước hợp lệ\", function () {",
+              "    pm.expect(asset.resource_type).to.eql(\"image\");",
+              "    pm.expect(asset.format).to.be.oneOf([\"jpg\", \"jpeg\"]);",
+              "    [\"width\", \"height\", \"bytes\"].forEach(function (key) {",
+              "        pm.expect(asset[key], key).to.be.a(\"number\").above(0);",
+              "    });",
+              "});",
+              "pm.test(\"Nhận được secure_url qua HTTPS\", function () {",
+              "    pm.expect(asset.secure_url).to.match(/^https:\\/\\/[^/]+\\/.+/);",
+              "});",
+              "if (pm.response.code === 200 && asset.resource_type === \"image\" &&",
+              "    [\"jpg\", \"jpeg\"].includes(asset.format) && asset.bytes > 0 &&",
+              "    asset.width > 0 && asset.height > 0 && /^https:\\/\\/[^/]+\\/.+/.test(asset.secure_url)) {",
+              "    pm.collectionVariables.set(\"imageUrl\", asset.secure_url);",
+              "    pm.collectionVariables.set(\"imageBytes\", String(asset.bytes));",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Tải lại ảnh gốc như server AI",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": "{{imageUrl}}",
+        "description": "Dùng nguyên secure_url của bước 1, không thêm tham số biến đổi. Kiểm tra hình ảnh trong Body và các kiểm tra ở Test Results. Kích thước byte được so với đối tượng Cloudinary đã lưu, không phải tệp đầu vào trên máy."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"imageUrl\") || !pm.collectionVariables.get(\"imageBytes\")) {",
+              "    console.error(\"Chạy thành công yêu cầu POST trước.\");",
+              "    pm.execution.skipRequest();",
+              "} else {",
+              "    pm.variables.set(\"imageUrl\", pm.collectionVariables.get(\"imageUrl\"));",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Đường dẫn tải được mà không cần đăng nhập (HTTP 200)\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "});",
+              "pm.test(\"Nội dung trả về là JPEG\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\") || \"\").to.match(/^image\\/jpeg\\b/i);",
+              "    const data = pm.response.stream;",
+              "    pm.expect(data[0]).to.equal(255);",
+              "    pm.expect(data[1]).to.equal(216);",
+              "});",
+              "pm.test(\"Đủ số byte mà Cloudinary đã thông báo\", function () {",
+              "    pm.expect(pm.response.stream.length).to.eql(Number(pm.collectionVariables.get(\"imageBytes\")));",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

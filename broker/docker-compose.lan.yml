@@ -1,0 +1,6 @@
+# Use together with docker-compose.yml. Certificates come from setup-lan.ps1.
+services:
+  mosquitto:
+    command: mosquitto -c /mosquitto/config/mosquitto.lan.conf
+    ports:
+      - "8883:8883"

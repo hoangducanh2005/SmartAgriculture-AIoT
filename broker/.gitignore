@@ -1,0 +1,6 @@
+.env
+mosquitto/data/
+mosquitto/log/
+mosquitto/config/passwords
+mosquitto/config/certs/
+*.key

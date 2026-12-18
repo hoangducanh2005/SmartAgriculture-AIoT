@@ -1,0 +1,50 @@
+# =========================
+
+# ADMIN
+
+# =========================
+
+user admin
+topic readwrite #
+
+# =========================
+
+# ESP32-CAM
+
+# =========================
+
+user esp32_cam
+topic write garden/+/image
+topic write garden/+/camera/status
+topic read garden/+/camera/config
+
+# =========================
+
+# ESP32
+
+# =========================
+
+user esp32
+topic write garden/+/sensor
+topic write garden/+/watering/log
+topic write garden/+/device/status
+topic read garden/+/ai/result
+topic read garden/+/watering/control
+topic read garden/+/config
+
+# =========================
+
+# BACKEND
+
+# =========================
+
+user backend
+topic read garden/+/image
+topic read garden/+/camera/status
+topic read garden/+/sensor
+topic read garden/+/watering/log
+topic read garden/+/device/status
+topic write garden/+/ai/result
+topic write garden/+/watering/control
+topic write garden/+/config
+topic write garden/+/camera/config
