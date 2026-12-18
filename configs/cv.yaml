@@ -67,3 +67,16 @@ train:
 # never on test. Softmax is not a calibrated probability.
 inference:
   confidence_threshold: 0.6
+  device: cpu                  # API/CLI inference (laptop); cuda also works
+  max_upload_bytes: 5000000    # larger uploads -> HTTP 413
+  max_pixels: 16000000         # decompression-bomb guard (ESP32-CAM UXGA = 1.9 MP)
+  # ROI in normalised coordinates of the (EXIF-corrected) image: x, y = top-left, w, h = size.
+  # Default = whole image; per-plant ROI under rois.<plant_id>. Adjust camera/ROI, not the model.
+  roi: {x: 0.0, y: 0.0, w: 1.0, h: 1.0}
+  rois: {}
+  # Rejects only clearly unusable crops (HTTP 400); heuristics, not a quality model.
+  quality:
+    min_side_px: 64            # AGM-HS patches are 120 px
+    min_gray_std: 4.0          # ~uniform image (lens cap, blank frame)
+    min_mean_gray: 10          # almost black
+    max_mean_gray: 245         # almost white / overexposed

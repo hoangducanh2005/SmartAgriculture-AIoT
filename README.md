@@ -13,6 +13,7 @@ Hệ thống chăm sóc cây trồng thông minh: ESP32 đo độ ẩm đất, n
 - [PRD](docs/PRD.md): phạm vi, dữ liệu, model, API, nghiệm thu.
 - [Development Plan](docs/DEVELOPMENT-PLAN.md): các phase và deliverables.
 - [Rules](RULES.md): quy tắc triển khai.
+- [API contract](docs/API.md): endpoint, payload, mã lỗi, bảng cảnh báo, gợi ý firmware.
 
 ## Trạng thái
 
@@ -22,11 +23,14 @@ Hệ thống chăm sóc cây trồng thông minh: ESP32 đo độ ẩm đất, n
 | P1 dataset AGM-HS | Xong: 5.892 ảnh sau dedup, split 4.125 / 889 / 878 — [audit](reports/cv/data-audit.md) |
 | P2 train | Xong: best epoch 4/8 (early stop), val macro F1 0,881, acc 0,890 — [training-summary](reports/cv/training/training-summary.json) |
 | P3 evaluate | AGM-HS test xong: **acc 0,860, macro F1 0,850** — [biểu đồ + bảng số](reports/cv/figures/README.md). Ảnh ESP32-CAM thật: **chưa có**, chưa kiểm chứng domain camera |
-| P4 | Chưa triển khai (`predict`, API) |
+| P4 API + IoT | Xong ở mức demo: FastAPI + dashboard + mock ESP32/ESP32-CAM ([API](docs/API.md)). Chưa có firmware, chưa thử với phần cứng thật |
 
 ## Cấu trúc
 ```text
-src/cv/              # config, check_env, download, prepare, preprocess, model, metrics, data, train, evaluate, figures
+src/cv/              # config, check_env, download, prepare, preprocess, model, metrics, data, train, evaluate, figures, predict
+backend/             # FastAPI app, iot_rules (bảng quyết định PRD §4), store (RAM), mock_device
+frontend/index.html  # dashboard
+configs/iot.yaml     # ngưỡng đất (tạm, cần hiệu chuẩn), độ tươi dữ liệu, giới hạn
 configs/cv.yaml      # seed, class map, dataset (revision/sha256), split
 data/raw/            # bản tải AGM-HS, bất biến (gitignored)
 data/processed/      # ảnh xuất từ raw, giữ nguyên bytes (gitignored)
@@ -36,7 +40,7 @@ reports/env/         # environment report
 reports/cv/          # audit dữ liệu, training/, evaluation/ (metrics, predictions), figures/ (PNG + README), previews/ (gitignored)
 tests/               # pytest, chỉ dữ liệu synthetic
 ```
-`backend/`, `firmware/`, `frontend/` hiện đang trống; chưa có code IoT để tích hợp.
+`firmware/` còn trống: chưa có code ESP32 (hợp đồng HTTP cho firmware ở [docs/API.md](docs/API.md)).
 
 ## Chạy dự án
 Các lệnh dưới đây đã chạy thật trên máy dev (Ubuntu 24.04, Python 3.11, uv). Chạy từ thư mục gốc repo.
@@ -57,6 +61,12 @@ VIRTUAL_ENV=.venv uv pip sync requirements-lock.txt --index-strategy unsafe-best
 # P3: chấm val + test, latency GPU/CPU, vẽ biểu đồ (vẽ lại riêng: python -m src.cv.figures)
 .venv/bin/python -m src.cv.evaluate --config configs/cv.yaml
 
+# P4: dự đoán 1 ảnh (CLI), chạy API + dashboard, giả lập thiết bị
+.venv/bin/python -m src.cv.predict --config configs/cv.yaml --image path/to/image.jpg
+.venv/bin/uvicorn backend.app:app --host 0.0.0.0 --port 8000      # dashboard: http://127.0.0.1:8000
+.venv/bin/python -m backend.mock_device --plant-id pot1 --count 20  # terminal khác: cảm biến + ảnh test
+.venv/bin/python -m backend.mock_device --plant-id pot3 --count 200 --concurrency 4 --no-sensors  # đo tải
+
 # Tests
 .venv/bin/python -m pytest -q
 ```
@@ -64,7 +74,7 @@ VIRTUAL_ENV=.venv uv pip sync requirements-lock.txt --index-strategy unsafe-best
 - `prepare` đọc `image`, `crop_type`, `label` (không đọc `mask`), loại ảnh trùng pixel (có lý do trong `reports/cv/excluded.csv`), group theo vị trí khay parse từ tên file gốc + ảnh gần trùng (pHash), split 70/15/15 seed 42 theo (label, crop_type). Kết quả: `data/manifests/agm_hs.csv`, `reports/cv/data-audit.md`, `data-stats.json`. Chạy lại cho manifest giống hệt từng byte.
 - `train` chỉ đọc split train/val (không đọc test). MobileNetV3-Small ImageNet (torchvision, kiểm hash khi tải), weighted CE, AdamW lr 3e-4, batch 32, ≤ 15 epoch, early stopping 4 theo val macro F1. Kết quả: `artifacts/agm-hs-mobilenetv3-small-v1/{best.pt,meta.json,config.yaml,train_log.csv}` (gitignored) + `reports/cv/training/`. `--device cuda` mà không có CUDA sẽ báo lỗi, không tự chuyển sang CPU.
 - `evaluate` kiểm tra checkpoint khớp config (classes, preprocessing) và manifest (sha256), chấm test một lần (không tune), ghi `reports/cv/evaluation/metrics.json`, `predictions_{val,test}.csv` và 6 biểu đồ trong [reports/cv/figures/](reports/cv/figures/README.md); ảnh các ca sai ở `reports/cv/previews/test_errors.jpg` (gitignored).
-- Lệnh P4 (`predict`, API) sẽ được thêm khi đã chạy thật.
+- API: `POST /api/cv/predict` (multipart `image` JPEG/PNG, `plant_id` tùy chọn) trả `status/class/confidence/probabilities/latency_ms/model_version`; confidence < 0,6 → `uncertain`/`unknown`; ảnh lỗi → 400/413/415. `POST /api/sensors` nhận số liệu ESP32; `GET /api/plants/{id}/status` trả cảm biến, quy tắc tưới (chỉ từ cảm biến) và cảnh báo theo bảng PRD §4. Không có endpoint bơm. Đặt `SMARTAGRI_API_KEY` để bắt buộc header `X-API-Key` cho POST.
 
 ## Dataset & license
 AGM-HS ([dataset card](https://huggingface.co/datasets/deep-plants/AGM_HS), [paper](https://openaccess.thecvf.com/content/ICCV2023W/CVPPA/html/Sama_A_new_Large_Dataset_and_a_Transfer_Learning_Methodology_for_ICCVW_2023_paper.html), Sama et al., ICCV Workshops 2023). Dataset card chỉ ghi license `cc`, mục Licensing Information để trống, nên điều khoản phân phối lại chưa rõ. Vì vậy repo không commit ảnh, ảnh preview hay weights huấn luyện từ dữ liệu này nếu chưa xác minh.

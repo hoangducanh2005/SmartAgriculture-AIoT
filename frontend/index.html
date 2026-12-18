@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Agriculture — Dashboard</title>
+<style>
+  :root { --surface:#fff; --page:#f6f7f6; --ink:#191919; --ink2:#666; --line:#e2e4e2;
+          --info:#257de0; --warning:#b77a00; --warning-bg:#fff6dc; --info-bg:#eaf3fd; --ok:#0a7d1c; --ok-bg:#e8f6ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--page); }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;
+           padding:14px 20px; background:var(--surface); border-bottom:1px solid var(--line); }
+  h1 { font-size:17px; margin:0; }
+  h2 { font-size:13px; margin:0 0 10px; color:var(--ink2); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+  main { max-width:1100px; margin:0 auto; padding:18px 20px 40px; display:grid; gap:16px;
+         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:16px; }
+  .wide { grid-column: 1 / -1; }
+  .muted { color:var(--ink2); font-size:12.5px; }
+  .big { font-size:26px; font-weight:600; }
+  .row { display:flex; justify-content:space-between; gap:10px; padding:4px 0; border-bottom:1px solid var(--line); }
+  .row:last-child { border-bottom:0; }
+  #plant-img { width:100%; max-height:300px; object-fit:contain; background:#eee; border-radius:6px; display:block; }
+  .alert { display:flex; gap:10px; align-items:flex-start; border-radius:8px; padding:12px 14px; }
+  .alert .icon { font-weight:700; width:22px; height:22px; border-radius:50%; display:grid; place-items:center;
+                 color:#fff; flex:none; font-size:13px; }
+  .lvl-warning { background:var(--warning-bg); } .lvl-warning .icon { background:var(--warning); }
+  .lvl-info { background:var(--info-bg); } .lvl-info .icon { background:var(--info); }
+  .lvl-none { background:var(--ok-bg); } .lvl-none .icon { background:var(--ok); }
+  table { width:100%; border-collapse:collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--ink2); font-weight:600; font-size:12.5px; }
+  form { display:grid; gap:8px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items:end; }
+  label { display:grid; gap:4px; font-size:12.5px; color:var(--ink2); }
+  input, select, button { font:inherit; padding:7px 9px; border:1px solid #c8cbc8; border-radius:6px; background:#fff; }
+  button { background:var(--ink); color:#fff; border-color:var(--ink); cursor:pointer; }
+  pre { background:#f3f4f3; padding:10px; border-radius:6px; overflow:auto; font-size:12px; margin:10px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Smart Agriculture — giám sát cây</h1>
+  <label>Cây / chậu <select id="plant"></select></label>
+  <span class="muted" id="model-info">Đang kết nối…</span>
+</header>
+<main>
+  <section class="card wide" aria-live="polite">
+    <h2>Cảnh báo</h2>
+    <div id="alert" class="alert lvl-info"><span class="icon">i</span><div><strong id="alert-label">Đang tải</strong>
+      <div id="alert-msg" class="muted"></div></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Ảnh mới nhất</h2>
+    <img id="plant-img" alt="Ảnh ESP32-CAM mới nhất của cây đang chọn">
+    <div class="muted" id="img-time">Chưa có ảnh</div>
+  </section>
+
+  <section class="card">
+    <h2>Kết quả CV</h2>
+    <div class="big" id="cv-class">—</div>
+    <div class="row"><span>Confidence</span><span id="cv-conf">—</span></div>
+    <div class="row"><span>healthy / stressed</span><span id="cv-probs">—</span></div>
+    <div class="row"><span>Trạng thái</span><span id="cv-status">—</span></div>
+    <div class="row"><span>Thời điểm</span><span id="cv-time">—</span></div>
+    <div class="row"><span>Latency model</span><span id="cv-latency">—</span></div>
+    <p class="muted">CV chỉ đưa ra cảnh báo, không điều khiển bơm. "stressed" là biểu hiện nhìn thấy, không đồng nghĩa thiếu nước.</p>
+  </section>
+
+  <section class="card">
+    <h2>Cảm biến &amp; tưới</h2>
+    <div class="row"><span>Độ ẩm đất</span><span id="s-soil">—</span></div>
+    <div class="row"><span>Nhiệt độ</span><span id="s-temp">—</span></div>
+    <div class="row"><span>Độ ẩm không khí</span><span id="s-hum">—</span></div>
+    <div class="row"><span>Cập nhật</span><span id="s-age">—</span></div>
+    <div class="row"><span>Quy tắc cảm biến</span><span id="s-water">—</span></div>
+    <p class="muted" id="s-msg"></p>
+  </section>
+
+  <section class="card wide">
+    <h2>Lịch sử dự đoán</h2>
+    <table><thead><tr><th>Thời điểm (UTC)</th><th>Kết quả</th><th>Confidence</th><th>Trạng thái</th></tr></thead>
+      <tbody id="history"><tr><td colspan="4" class="muted">Chưa có dữ liệu</td></tr></tbody></table>
+  </section>
+
+  <section class="card wide">
+    <h2>Gửi ảnh thử (demo)</h2>
+    <form id="upload">
+      <label>plant_id <input name="plant_id" id="up-plant" value="pot1" pattern="[A-Za-z0-9_-]{1,32}" required></label>
+      <label>Ảnh JPEG/PNG <input type="file" name="image" accept="image/jpeg,image/png" required></label>
+      <label>X-API-Key (nếu server yêu cầu) <input type="password" id="up-key" autocomplete="off"></label>
+      <button type="submit">Phân tích</button>
+    </form>
+    <pre id="up-result" hidden></pre>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const pct = (x) => (x * 100).toFixed(1) + "%";
+const fmtTime = (iso) => iso ? iso.replace("T", " ").replace("+00:00", "") : "—";
+const LEVELS = { warning: ["!", "Cần chú ý"], info: ["i", "Thông tin"], none: ["✓", "Bình thường"] };
+let current = null;
+
+async function getJSON(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status + " " + url);
+  return r.json();
+}
+
+async function loadPlants() {
+  const plants = await getJSON("/api/plants");
+  const sel = $("plant");
+  const known = [...sel.options].map((o) => o.value).join(",");
+  if (known !== plants.join(",")) {
+    sel.replaceChildren(...plants.map((p) => { const o = document.createElement("option"); o.value = p; o.textContent = p; return o; }));
+  }
+  if (!current || !plants.includes(current)) current = plants[0] || null;
+  if (current) sel.value = current;
+}
+
+function renderStatus(s) {
+  const [icon, label] = LEVELS[s.alert.level] || LEVELS.info;
+  $("alert").className = "alert lvl-" + s.alert.level;
+  $("alert").querySelector(".icon").textContent = icon;
+  $("alert-label").textContent = label + " — " + s.alert.code;
+  $("alert-msg").textContent = s.alert.message;
+
+  const cv = s.cv;
+  $("cv-class").textContent = cv ? cv.class : "—";
+  $("cv-conf").textContent = cv ? pct(cv.confidence) + " (ngưỡng " + cv.threshold + ")" : "—";
+  $("cv-probs").textContent = cv ? pct(cv.probabilities.healthy) + " / " + pct(cv.probabilities.stressed) : "—";
+  $("cv-status").textContent = cv ? cv.status + (s.cv_used_for_alert ? "" : " (cũ, không dùng cho cảnh báo)") : "—";
+  $("cv-time").textContent = cv ? fmtTime(cv.timestamp) : "—";
+  $("cv-latency").textContent = cv ? cv.latency_ms + " ms" : "—";
+  if (cv) { $("plant-img").src = "/api/cv/image/" + encodeURIComponent(s.plant_id) + "?t=" + encodeURIComponent(cv.timestamp);
+            $("img-time").textContent = "Ảnh lúc " + fmtTime(cv.timestamp) + " UTC"; }
+  else { $("plant-img").removeAttribute("src"); $("img-time").textContent = "Chưa có ảnh"; }
+
+  const se = s.sensor;
+  $("s-soil").textContent = se ? se.soil_moisture_pct.toFixed(1) + " %" : "—";
+  $("s-temp").textContent = se && se.temperature_c != null ? se.temperature_c.toFixed(1) + " °C" : "—";
+  $("s-hum").textContent = se && se.humidity_pct != null ? se.humidity_pct.toFixed(1) + " %" : "—";
+  $("s-age").textContent = se ? Math.round(se.age_s) + " s trước" : "—";
+  $("s-water").textContent = (s.irrigation.watering_by_sensor_rule ? "Cần tưới" : "Không tưới") + " (đất: " + s.irrigation.soil_state + ")";
+  $("s-msg").textContent = s.irrigation.message + " Ngưỡng khô < " + s.irrigation.dry_below_pct + " % (cần hiệu chuẩn).";
+}
+
+function renderHistory(items) {
+  const rows = items.map((p) => {
+    const tr = document.createElement("tr");
+    for (const v of [fmtTime(p.timestamp), p.class, pct(p.confidence), p.status]) {
+      const td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+    }
+    return tr;
+  });
+  $("history").replaceChildren(...rows);
+}
+
+async function refresh() {
+  try {
+    await loadPlants();
+    if (current) {
+      const [s, h] = await Promise.all([
+        getJSON("/api/plants/" + encodeURIComponent(current) + "/status"),
+        getJSON("/api/cv/history?limit=10&plant_id=" + encodeURIComponent(current)),
+      ]);
+      renderStatus(s); renderHistory(h);
+    }
+  } catch (e) { $("model-info").textContent = "Lỗi kết nối: " + e.message; }
+}
+
+$("plant").addEventListener("change", (e) => { current = e.target.value; refresh(); });
+$("upload").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const headers = $("up-key").value ? { "X-API-Key": $("up-key").value } : {};
+  const r = await fetch("/api/cv/predict", { method: "POST", body: new FormData(e.target), headers });
+  const out = $("up-result"); out.hidden = false;
+  out.textContent = "HTTP " + r.status + "\n" + JSON.stringify(await r.json(), null, 2);
+  if (r.ok) { current = $("up-plant").value; refresh(); }
+});
+
+getJSON("/api/health").then((h) => {
+  $("model-info").textContent = h.model_version + " · " + h.device + " · ngưỡng " + h.confidence_threshold;
+}).catch((e) => { $("model-info").textContent = "Lỗi kết nối: " + e.message; });
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
