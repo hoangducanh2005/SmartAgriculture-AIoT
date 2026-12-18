@@ -1,0 +1,12 @@
+# IoT alert rules for the backend (docs/PRD.md §4). The server only reports state and alerts:
+# it sends NO pump command. The device's own threshold logic, max pump time, cooldown and
+# fail-safe stay in charge of the pump; CV never starts or extends watering.
+soil:
+  dry_below_pct: 30        # PLACEHOLDER — calibrate for the real sensor and soil before relying on it
+  sensor_max_age_s: 600    # older reading is stale -> soil state "unknown"
+cv:
+  max_age_s: 3600          # older prediction is ignored for alerts
+limits:
+  max_plants: 50
+  predictions_kept: 200    # in-memory history (lost on restart; no database in the MVP)
+  readings_kept: 500

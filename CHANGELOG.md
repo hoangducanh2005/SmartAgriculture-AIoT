@@ -33,6 +33,16 @@
 
 - Added the `cloudinary` SPI build with an isolated SD queue, unsigned HTTPS multipart upload and mapping from `secure_url` to the existing MQTT `imageUrl`. The camera and Postman helper read the same upload settings from `firmware/esp32cam/.env`.
 - Verified a build with fixture settings, three configuration tests, native multipart and response validation, and six Postman assertions against a loopback HTTPS mock. Live Cloudinary and on-board upload verification require a configured cloud and unsigned preset.
+### Added — P4 inference API & IoT demo (2026-12-18)
+- `src/cv/predict.py`: `Predictor` (checkpoint loaded once; JPEG/PNG only, decompression guard, EXIF orientation, normalised ROI per plant, quality rejection of blank/dark/overexposed/too-small crops, the checkpoint's own preprocessing, threshold → `uncertain`/`unknown`) + CLI. `configs/cv.yaml` `inference`: device, upload/pixel limits, ROI, quality heuristics.
+- `backend/`: FastAPI app (`/api/cv/predict`, `/api/cv/history`, `/api/cv/image/{id}`, `/api/sensors`, `/api/plants`, `/api/plants/{id}/status`, `/api/health`, dashboard at `/`), `iot_rules.py` (PRD §4 table; `irrigation_advice` takes no CV input), in-memory `store.py`, `mock_device.py` (simulated ESP32 + ESP32-CAM; device-local watering rule). Optional `X-API-Key` via `SMARTAGRI_API_KEY`. No pump endpoint. `configs/iot.yaml` (soil threshold 30 % is a placeholder to calibrate).
+- `frontend/index.html`: dashboard (latest image, class, confidence, time, sensors, sensor-rule watering, alert with icon + label, history, demo upload); 5 s polling; data written via `textContent`.
+- `docs/API.md`: endpoint/payload/error contract, alert codes, firmware guidance (not hardware-tested).
+- Live run (uvicorn on 127.0.0.1, model on CPU i7-13620H, AGM-HS test images): mock device 20 cycles → 20/20 HTTP 200, predict HTTP median 26.0 ms / p95 33.9 ms; dry-soil run → `watering_by_sensor_rule=true` for both healthy and stressed predictions, alerts `dry_soil`/`stress_dry_soil`; load test 200 uploads at concurrency 4 → 200/200 OK, median 105.8 ms, p95 122.6 ms, 37.1 req/s; curl: GIF 415, mislabelled GIF 415, junk 415, black 400, 6 MB 413, missing image 400, soil 150 % 422; 0 HTTP 500 in the server log.
+- Not done: ESP32/ESP32-CAM firmware and any real-hardware test; persistent history (no database); TLS.
+
+### Tests
+- `.venv/bin/python -m pytest -q` → 78 passed (adds API success/uncertain paths, 8 bad-image cases, missing image / bad plant_id / 413, API key, sensor validation, irrigation invariant to CV, no actuator references in `src/cv`, PRD decision table, staleness, ROI, and the real checkpoint giving the same class as P3 on 20 confident test images).
 
 ### Added — P3 evaluation & figures (2026-12-12)
 - `src/cv/evaluate.py`: refuses a checkpoint whose classes/preprocessing differ from the config or whose manifest sha256 differs; scores val and test once; confidence-threshold table on VAL; test at the fixed threshold; test accuracy per crop_type; batch-1 latency (JPEG decode + preprocessing + forward + softmax) on GPU and CPU. `configs/cv.yaml`: `inference.confidence_threshold: 0.6` (PRD default, unchanged).
