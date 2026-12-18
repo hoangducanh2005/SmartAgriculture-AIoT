@@ -13,6 +13,8 @@ Hệ thống chăm sóc cây trồng thông minh: ESP32 đo độ ẩm đất, n
 - [PRD](docs/PRD.md): phạm vi, dữ liệu, model, API, nghiệm thu.
 - [Development Plan](docs/DEVELOPMENT-PLAN.md): các phase và deliverables.
 - [Rules](RULES.md): quy tắc triển khai.
+- [Cài đặt ESP32-CAM, Cloudinary và MQTT](firmware/README.md): cài đặt và chạy từng bước.
+- [Chi tiết firmware ESP32-CAM](firmware/esp32cam/README.md): cấu trúc mã nguồn, hàng đợi trên thẻ, thử bằng Postman và kiểm tra.
 
 ## Trạng thái
 
@@ -36,7 +38,7 @@ reports/env/         # environment report
 reports/cv/          # audit dữ liệu, training/, evaluation/ (metrics, predictions), figures/ (PNG + README), previews/ (gitignored)
 tests/               # pytest, chỉ dữ liệu synthetic
 ```
-`backend/`, `firmware/`, `frontend/` hiện đang trống; chưa có code IoT để tích hợp.
+`firmware/esp32cam/` có firmware camera. [Broker Mosquitto](broker/README.md) có ACL cho camera, cảm biến và backend. Cần nối backend và giao diện để chạy luồng AI đầy đủ.
 
 ## Chạy dự án
 Các lệnh dưới đây đã chạy thật trên máy dev (Ubuntu 24.04, Python 3.11, uv). Chạy từ thư mục gốc repo.

@@ -2,6 +2,38 @@
 
 ## [Unreleased]
 
+### Firmware — shared AIoTConfig module (2026-12-18)
+
+- Moved Wi-Fi setup into `firmware/lib/AIoTConfig` and added typed device settings with validation, a phone form and NVS storage.
+- The `cloudinary` build now reads MQTT, Cloudinary and device IDs from the setup page instead of `.env` and `secrets.h`. Existing boards must enter them once. The other three builds keep their headers.
+- Built all four camera variants and a sample ESP32 node. Four native C++ tests and six Python tests passed. The setup page, NVS settings, Cloudinary upload and MQTT over TLS were then verified on a board.
+
+### ESP32-CAM — capture fixes (2026-12-18)
+
+- Capture now runs before Wi-Fi. TLS left no contiguous 32 KB block for the camera driver, which failed with `0xffffffff`.
+- The camera reads frames for 3 seconds before keeping one, so exposure and white balance settle. Earlier photos were dark green.
+- Photos were not uploaded when NTP was blocked. The clock now falls back to an HTTPS `Date` header and no longer gates uploads. Not yet verified on a board.
+- The `cloudinary` build uploads before connecting to MQTT, so only one TLS session is open. A retained disable command now applies from the next wake.
+- Added `firmware/README.md` with step-by-step setup.
+
+### ESP32-CAM — cleanup (2026-12-19)
+
+- Removed the raw JPEG API builds (`esp32cam`, `lan-test`, `lan-spi`), their scripts and `secrets.h`. `cloudinary` is the only and default build.
+
+### Broker — personal computer setup (2026-12-19)
+
+- Added `broker/setup-lan.ps1`, which creates a reusable CA, an IP certificate and accounts, then publishes TLS on 8883. The default compose file still listens on localhost only. Tested in an isolated copy.
+
+### ESP32-CAM — Wi-Fi setup (2026-12-18)
+
+- Added a password-protected WiFiManager 2.0.17 portal on startup and storage for five networks in NVS. Timer wakes skip the portal. MQTT and upload settings remain separate.
+- Built `cloudinary` and compiled the two application sources for `esp32cam`, `lan-test` and `lan-spi`. Five Python tests and both native C++ tests passed. Switching between two networks was simulated. On-board provisioning and reconnects still require a hardware test.
+
+### ESP32-CAM — Cloudinary (2026-12-17)
+
+- Added the `cloudinary` SPI build with an isolated SD queue, unsigned HTTPS multipart upload and mapping from `secure_url` to the existing MQTT `imageUrl`. The camera and Postman helper read the same upload settings from `firmware/esp32cam/.env`.
+- Verified a build with fixture settings, three configuration tests, native multipart and response validation, and six Postman assertions against a loopback HTTPS mock. Live Cloudinary and on-board upload verification require a configured cloud and unsigned preset.
+
 ### Added — P3 evaluation & figures (2026-12-12)
 - `src/cv/evaluate.py`: refuses a checkpoint whose classes/preprocessing differ from the config or whose manifest sha256 differs; scores val and test once; confidence-threshold table on VAL; test at the fixed threshold; test accuracy per crop_type; batch-1 latency (JPEG decode + preprocessing + forward + softmax) on GPU and CPU. `configs/cv.yaml`: `inference.confidence_threshold: 0.6` (PRD default, unchanged).
 - `src/cv/figures.py`: 6 PNGs + `reports/cv/figures/README.md` (tables behind every figure), re-renderable from saved results. Palette checked with the dataviz validator (light, all pairs: PASS).

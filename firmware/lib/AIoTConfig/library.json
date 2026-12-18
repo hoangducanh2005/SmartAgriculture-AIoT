@@ -1,0 +1,7 @@
+{
+  "name": "AIoTConfig",
+  "version": "1.0.0",
+  "description": "Wi-Fi and device settings entered on a phone and stored in NVS",
+  "frameworks": "arduino",
+  "platforms": "espressif32"
+}
