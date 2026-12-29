@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added — P5 model published on GitHub Release (2026-12-29)
+- Owner decision: the trained ONNX model is public. Release `model-agm-hs-mobilenetv3-small-v1` holds `model.onnx` (6,362,600 bytes, sha256 `3c83d6c6…`, the file that passed the parity check) and `model.onnx.json`, with AGM-HS attribution, citation and the note that the dataset card's `cc` license names no variant. `best.pt` is not published.
+- `src/cv/fetch_model.py` (stdlib only): downloads the files listed in `configs/cv.yaml` `model.release`, writes to a temporary name, moves into place only when the sha256 matches the pinned value, keeps a matching file, refuses to overwrite a different one without `--force`. `tests/test_fetch_model.py` (file:// URLs, no network). `docs/PI4.md`: step 3 uses `fetch_model` (scp kept as fallback), environment setup moved to step 2.
+- pytest (laptop): 92 passed.
+
 ### Added — P5 Raspberry Pi 4 preparation (2026-12-29, not yet run on a Pi)
 - `src/cv/preprocess_np.py`: torch-free preprocessing (one `letterbox` for both paths; `preprocess.py` re-exports it). `src/cv/predict.py`: `TorchEngine` (best.pt) / `OnnxEngine` (model.onnx, ONNX Runtime CPU, sha256 check against `model.onnx.json`); torch imported only by `TorchEngine`; backend from `inference.backend`, env `SMARTAGRI_INFERENCE_BACKEND` or `--backend`. `configs/cv.yaml`: `backend: torch`, `onnx_threads: 0`.
 - `src/cv/export_onnx.py`: static [1,3,224,224] → logits, opset 18 (torch dynamo exporter), `onnx.checker`; parity PyTorch vs ONNX Runtime on CPU over val+test (1,767 images): **PASS**, 0 class disagreements, max prob diff 1.12e-5, input arrays identical (diff 0). Writes `reports/cv/pi/onnx-parity.json` and `onnx_reference_test.csv` (ONNX CPU probabilities, the Pi reference). Fixed in the same change: interleaving torch and ONNX Runtime per image oversubscribed the CPU (6 min 15 s, 92 CPU-min) → sequential passes (22 s).

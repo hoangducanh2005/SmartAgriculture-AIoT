@@ -13,29 +13,33 @@ Mốc so sánh trên laptop i7-13620H, ONNX Runtime CPU ([benchmark-x86_64.json]
 ## 0. Chuẩn bị Pi
 - **Raspberry Pi OS 64-bit.** Kiểm tra: `uname -m` phải ra `aarch64`; nếu ra `armv7l` thì là bản 32-bit, ONNX Runtime trên PyPI không có bản cài.
 - `python3 --version`: 3.11 (Bookworm) hoặc 3.13 (Trixie) đều được.
-- Có `git`, mạng LAN chung với laptop và ESP32-CAM, đã bật SSH (để nhận file model từ laptop).
+- Có `git` và Internet (để tải code, dataset và model). Cần chung mạng LAN với laptop/ESP32-CAM để mở dashboard; SSH chỉ cần nếu dùng phương án copy model dự phòng.
 - Nên dùng nguồn 5V 3A và có tản nhiệt. Thiếu điện hoặc quá nóng làm Pi tự giảm xung (throttle) và latency tăng; benchmark có ghi lại `throttled`.
 
 ## 1. Lấy code (trên Pi)
 ```bash
 git clone https://github.com/hoangducanh2005/SmartAgriculture-AIoT.git
 cd SmartAgriculture-AIoT
-mkdir -p artifacts/agm-hs-mobilenetv3-small-v1
 ```
 
-## 2. Copy model từ laptop (chạy trên **laptop**)
-Model không nằm trong git (weights bị gitignore), nên phải copy riêng 2 file:
-```bash
-scp artifacts/agm-hs-mobilenetv3-small-v1/model.onnx artifacts/agm-hs-mobilenetv3-small-v1/model.onnx.json \
-    <user>@<ip-cua-pi>:~/SmartAgriculture-AIoT/artifacts/agm-hs-mobilenetv3-small-v1/
-```
-Pi kiểm tra sha256 của `model.onnx` với giá trị ghi trong `model.onnx.json`. Nếu file copy thiếu hoặc lệch phiên bản, Pi sẽ báo lỗi và không chạy model.
-
-## 3. Cài môi trường (trên Pi)
+## 2. Cài môi trường (trên Pi)
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install --upgrade pip
 .venv/bin/pip install -r requirements-pi.txt
+```
+
+## 3. Tải model (trên Pi)
+Model ONNX được công khai trên GitHub Release [`model-agm-hs-mobilenetv3-small-v1`](https://github.com/hoangducanh2005/SmartAgriculture-AIoT/releases/tag/model-agm-hs-mobilenetv3-small-v1). Chạy:
+```bash
+.venv/bin/python -m src.cv.fetch_model --config configs/cv.yaml     # phải in FETCH: OK
+```
+Lệnh tải `model.onnx` và `model.onnx.json` vào `artifacts/agm-hs-mobilenetv3-small-v1/`, rồi kiểm sha256 với giá trị ghim trong `configs/cv.yaml` (`model.release.files`). Sai checksum thì không ghi file. Khi chạy, `OnnxEngine` còn kiểm tra thêm một lần nữa với `model.onnx.json`.
+
+Nếu Pi không vào được GitHub, dùng phương án dự phòng là copy từ laptop (chạy trên **laptop**):
+```bash
+scp artifacts/agm-hs-mobilenetv3-small-v1/model.onnx artifacts/agm-hs-mobilenetv3-small-v1/model.onnx.json \
+    <user>@<ip-cua-pi>:~/SmartAgriculture-AIoT/artifacts/agm-hs-mobilenetv3-small-v1/
 ```
 
 ## 4. Tải và chuẩn bị dữ liệu test (trên Pi)

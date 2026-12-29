@@ -38,6 +38,13 @@ model:
   pretrained: IMAGENET1K_V1   # torchvision ImageNet weights; file hash checked on download
   version: agm-hs-mobilenetv3-small-v1
   artifacts_dir: artifacts/agm-hs-mobilenetv3-small-v1   # best.pt, meta.json, train_log.csv (gitignored)
+  # Published ONNX model (P5): python -m src.cv.fetch_model downloads these files from the GitHub
+  # Release into artifacts_dir and refuses any file whose sha256 differs from the value pinned here.
+  release:
+    url: https://github.com/hoangducanh2005/SmartAgriculture-AIoT/releases/download/model-agm-hs-mobilenetv3-small-v1
+    files:
+      model.onnx: 3c83d6c6b7c7c3ea22787fd7ea6466cbc0c1fd17893775cdc1f47ff8b51203b7
+      model.onnx.json: d3846179f06ff6a77ad170e9165cd3150ae4d2dea3178322c47e436396293b80
 
 # Shared by train / evaluate / predict / API: RGB, letterbox to input_size (keep aspect ratio,
 # pad with the mean colour), ImageNet normalisation.

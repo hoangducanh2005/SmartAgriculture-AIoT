@@ -72,6 +72,7 @@ VIRTUAL_ENV=.venv uv pip sync requirements-lock.txt --index-strategy unsafe-best
 .venv/bin/python -m backend.mock_device --plant-id pot3 --count 200 --concurrency 4 --no-sensors  # đo tải
 
 # P5: export ONNX + parity (laptop), benchmark (laptop hoặc Pi), API dùng ONNX Runtime
+.venv/bin/python -m src.cv.fetch_model --config configs/cv.yaml   # Pi: tải model.onnx đã công khai + kiểm sha256
 .venv/bin/python -m src.cv.export_onnx --config configs/cv.yaml
 .venv/bin/python -m src.cv.benchmark --config configs/cv.yaml --backend onnx
 SMARTAGRI_INFERENCE_BACKEND=onnx .venv/bin/uvicorn backend.app:app --host 0.0.0.0 --port 8000
@@ -86,7 +87,7 @@ SMARTAGRI_INFERENCE_BACKEND=onnx .venv/bin/uvicorn backend.app:app --host 0.0.0.
 - API: `POST /api/cv/predict` (multipart `image` JPEG/PNG, `plant_id` tùy chọn) trả `status/class/confidence/probabilities/latency_ms/model_version`; confidence < 0,6 → `uncertain`/`unknown`; ảnh lỗi → 400/413/415. `POST /api/sensors` nhận số liệu ESP32; `GET /api/plants/{id}/status` trả cảm biến, quy tắc tưới (chỉ từ cảm biến) và cảnh báo theo bảng PRD §4. Không có endpoint bơm. Đặt `SMARTAGRI_API_KEY` để bắt buộc header `X-API-Key` cho POST.
 
 ## Dataset & license
-AGM-HS ([dataset card](https://huggingface.co/datasets/deep-plants/AGM_HS), [paper](https://openaccess.thecvf.com/content/ICCV2023W/CVPPA/html/Sama_A_new_Large_Dataset_and_a_Transfer_Learning_Methodology_for_ICCVW_2023_paper.html), Sama et al., ICCV Workshops 2023). Dataset card chỉ ghi license `cc`, mục Licensing Information để trống, nên điều khoản phân phối lại chưa rõ. Vì vậy repo không commit ảnh, ảnh preview hay weights huấn luyện từ dữ liệu này nếu chưa xác minh.
+AGM-HS ([dataset card](https://huggingface.co/datasets/deep-plants/AGM_HS), [paper](https://openaccess.thecvf.com/content/ICCV2023W/CVPPA/html/Sama_A_new_Large_Dataset_and_a_Transfer_Learning_Methodology_for_ICCVW_2023_paper.html), Sama et al., ICCV Workshops 2023). Dataset card chỉ ghi license `cc`, mục Licensing Information để trống, nên điều khoản phân phối lại chưa rõ. Repo không commit ảnh hay ảnh preview. Model ONNX đã huấn luyện được công khai (quyết định của chủ dự án, 2026-12-29) trên [GitHub Release `model-agm-hs-mobilenetv3-small-v1`](https://github.com/hoangducanh2005/SmartAgriculture-AIoT/releases/tag/model-agm-hs-mobilenetv3-small-v1), kèm attribution AGM-HS và lưu ý license; checkpoint PyTorch `best.pt` không được công khai.
 
 ## Future Work
 Tatsoi Image-Environment: nghiên cứu phân loại triệu chứng vàng lá, héo lá, xoăn lá từ ảnh top-down. Chưa tải dữ liệu, chưa triển khai code/training; không thuộc MVP.
