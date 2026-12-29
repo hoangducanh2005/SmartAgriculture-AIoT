@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from src.cv import check_env as ce
 
 
@@ -32,6 +34,7 @@ def test_render_markdown_contains_status_and_checks() -> None:
 
 
 def test_require_cuda_false_does_not_fail_cuda_check() -> None:
+    pytest.importorskip("torch")
     report = ce.EnvReport(generated_at_utc="2000-01-01T00:00:00Z")
     ce.collect_torch_cuda(report, require_cuda=False)
     cuda_checks = [c for c in report.checks if c.name == "torch.cuda.is_available"]

@@ -11,6 +11,8 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+
+pytest.importorskip("torch")  # training-machine tests; skipped on the Raspberry Pi
 import torch
 import yaml
 from PIL import Image

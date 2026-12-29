@@ -14,22 +14,7 @@ import torchvision.transforms as T
 import torchvision.transforms.functional as TF
 from PIL import Image
 
-
-def mean_fill(mean: list[float]) -> tuple[int, int, int]:
-    return tuple(int(round(m * 255)) for m in mean)  # type: ignore[return-value]
-
-
-def letterbox(img: Image.Image, size: int, fill: tuple[int, int, int]) -> Image.Image:
-    """Scale so the longer side equals ``size`` (bilinear), then centre-pad to ``size`` x ``size``."""
-    w, h = img.size
-    scale = size / max(w, h)
-    nw, nh = max(1, round(w * scale)), max(1, round(h * scale))
-    resized = img.resize((nw, nh), Image.Resampling.BILINEAR)
-    if (nw, nh) == (size, size):
-        return resized
-    canvas = Image.new("RGB", (size, size), fill)
-    canvas.paste(resized, ((size - nw) // 2, (size - nh) // 2))
-    return canvas
+from src.cv.preprocess_np import letterbox, mean_fill  # noqa: F401  (re-exported; one implementation)
 
 
 class Preprocess:

@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "splits": [
+    "val",
+    "test"
+  ],
+  "n": 1767,
+  "max_abs_input_diff": 0.0,
+  "max_abs_prob_diff": 1.115125300943376e-05,
+  "class_disagreements": 0,
+  "disagreeing_ids": [],
+  "tolerance": {
+    "max_abs_prob_diff": 0.0001,
+    "max_abs_input_diff": 1e-05
+  },
+  "onnx": {
+    "path": "artifacts/agm-hs-mobilenetv3-small-v1/model.onnx",
+    "sha256": "3c83d6c6b7c7c3ea22787fd7ea6466cbc0c1fd17893775cdc1f47ff8b51203b7",
+    "size_bytes": 6362600,
+    "opset": 18
+  },
+  "checkpoint": {
+    "path": "artifacts/agm-hs-mobilenetv3-small-v1/best.pt",
+    "sha256": "ee7e2d8ce6efadc037ae22aaff18a96929abb6c32b8923984edfddc239aeafbf"
+  },
+  "model_version": "agm-hs-mobilenetv3-small-v1",
+  "torch": "2.14.1+cu130",
+  "onnxruntime": "cpu (onnxruntime 1.32.0, threads=auto)",
+  "git": {
+    "head": "237f77a8b950ce518f4a6c98d60aa3ede71b2b54",
+    "dirty": true
+  },
+  "generated_at_utc": "2026-12-29T04:23:44Z"
+}

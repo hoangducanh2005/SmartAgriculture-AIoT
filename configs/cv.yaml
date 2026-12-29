@@ -67,7 +67,11 @@ train:
 # never on test. Softmax is not a calibrated probability.
 inference:
   confidence_threshold: 0.6
-  device: cpu                  # API/CLI inference (laptop); cuda also works
+  # torch = best.pt (laptop); onnx = model.onnx via ONNX Runtime (Raspberry Pi 4, no torch).
+  # The env var SMARTAGRI_INFERENCE_BACKEND overrides this value.
+  backend: torch
+  onnx_threads: 0              # 0 = ONNX Runtime default (all cores)
+  device: cpu                  # torch backend only; cuda also works
   max_upload_bytes: 5000000    # larger uploads -> HTTP 413
   max_pixels: 16000000         # decompression-bomb guard (ESP32-CAM UXGA = 1.9 MP)
   # ROI in normalised coordinates of the (EXIF-corrected) image: x, y = top-left, w, h = size.

@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+### Added — P5 Raspberry Pi 4 preparation (2026-12-29, not yet run on a Pi)
+- `src/cv/preprocess_np.py`: torch-free preprocessing (one `letterbox` for both paths; `preprocess.py` re-exports it). `src/cv/predict.py`: `TorchEngine` (best.pt) / `OnnxEngine` (model.onnx, ONNX Runtime CPU, sha256 check against `model.onnx.json`); torch imported only by `TorchEngine`; backend from `inference.backend`, env `SMARTAGRI_INFERENCE_BACKEND` or `--backend`. `configs/cv.yaml`: `backend: torch`, `onnx_threads: 0`.
+- `src/cv/export_onnx.py`: static [1,3,224,224] → logits, opset 18 (torch dynamo exporter), `onnx.checker`; parity PyTorch vs ONNX Runtime on CPU over val+test (1,767 images): **PASS**, 0 class disagreements, max prob diff 1.12e-5, input arrays identical (diff 0). Writes `reports/cv/pi/onnx-parity.json` and `onnx_reference_test.csv` (ONNX CPU probabilities, the Pi reference). Fixed in the same change: interleaving torch and ONNX Runtime per image oversubscribed the CPU (6 min 15 s, 92 CPU-min) → sequential passes (22 s).
+- Found while building the reference: P3 predictions (GPU) differ from CPU float32 by up to 7.4e-3 in probability (TF32 convolutions on the RTX 4050), with 0 class flips on 878 test images; the Pi is therefore compared with the CPU ONNX reference.
+- `src/cv/benchmark.py` (torch-free): full test split through `Predictor.predict_bytes`, agreement vs the ONNX reference (tolerance 1e-3) and class flips vs P3, batch-1 latency on 120×120 test JPEGs and on 800×600 upscaled JPEGs (camera-size decode), Pi model / CPU temperature / `vcgencmd get_throttled`. Laptop i7-13620H, ONNX Runtime 1.32.0: PASS, max diff 5.0e-5, 0 flips; median 2.26 ms (120×120), 6.30 ms (800×600) — `reports/cv/pi/benchmark-x86_64.json`. PyTorch CPU on the same path: median 4.77 ms (120×120).
+- `requirements-pi.txt` (no torch; every binary package has an aarch64 wheel for cp311 and cp313 on PyPI, checked). `requirements.txt` / lock: + onnx 1.24.0, onnxscript 0.7.2, onnxruntime 1.32.0 (lock otherwise unchanged).
+- Pi-environment simulation on the laptop (fresh Python 3.11 venv from `requirements-pi.txt`, torch not importable): pytest 45 passed / 8 skipped (torch-only), benchmark PASS, API with `SMARTAGRI_INFERENCE_BACKEND=onnx` + mock device 8/8 HTTP 200 (same classes/confidences as the PyTorch run in P4), 0 HTTP 500; `docs/PI4.md` steps 4 (download + prepare → manifest byte-identical) verified.
+- Tests: torch-dependent modules use `pytest.importorskip("torch")`; IoT rule tests moved to `tests/test_iot_rules.py`; new `tests/test_onnx.py`. Laptop: 87 passed.
+- `docs/PI4.md`: Pi setup, model copy (scp), tests, benchmark, API, optional systemd unit (untested).
+- Not done: anything on a real Raspberry Pi (install, tests, latency, thermal behaviour).
+
 ### Firmware — shared AIoTConfig module (2026-12-18)
 
 - Moved Wi-Fi setup into `firmware/lib/AIoTConfig` and added typed device settings with validation, a phone form and NVS storage.
@@ -33,6 +44,7 @@
 
 - Added the `cloudinary` SPI build with an isolated SD queue, unsigned HTTPS multipart upload and mapping from `secure_url` to the existing MQTT `imageUrl`. The camera and Postman helper read the same upload settings from `firmware/esp32cam/.env`.
 - Verified a build with fixture settings, three configuration tests, native multipart and response validation, and six Postman assertions against a loopback HTTPS mock. Live Cloudinary and on-board upload verification require a configured cloud and unsigned preset.
+
 ### Added — P4 inference API & IoT demo (2026-12-18)
 - `src/cv/predict.py`: `Predictor` (checkpoint loaded once; JPEG/PNG only, decompression guard, EXIF orientation, normalised ROI per plant, quality rejection of blank/dark/overexposed/too-small crops, the checkpoint's own preprocessing, threshold → `uncertain`/`unknown`) + CLI. `configs/cv.yaml` `inference`: device, upload/pixel limits, ROI, quality heuristics.
 - `backend/`: FastAPI app (`/api/cv/predict`, `/api/cv/history`, `/api/cv/image/{id}`, `/api/sensors`, `/api/plants`, `/api/plants/{id}/status`, `/api/health`, dashboard at `/`), `iot_rules.py` (PRD §4 table; `irrigation_advice` takes no CV input), in-memory `store.py`, `mock_device.py` (simulated ESP32 + ESP32-CAM; device-local watering rule). Optional `X-API-Key` via `SMARTAGRI_API_KEY`. No pump endpoint. `configs/iot.yaml` (soil threshold 30 % is a placeholder to calibrate).

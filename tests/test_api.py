@@ -15,14 +15,16 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from fastapi.testclient import TestClient
-from PIL import Image
 
-from backend import iot_rules
-from backend.app import create_app
-from src.cv.config import REPO_ROOT, load_config, repo_path
-from src.cv.model import build_model, save_checkpoint
-from src.cv.predict import ImageRejected, Predictor, validate_roi
+pytest.importorskip("torch")  # random-init checkpoint fixture; Pi tests: test_onnx.py
+
+from fastapi.testclient import TestClient  # noqa: E402
+from PIL import Image  # noqa: E402
+
+from backend.app import create_app  # noqa: E402
+from src.cv.config import REPO_ROOT, load_config, repo_path  # noqa: E402
+from src.cv.model import build_model, save_checkpoint  # noqa: E402
+from src.cv.predict import ImageRejected, Predictor, validate_roi  # noqa: E402
 
 CFG = load_config()
 API_KEYS = {"status", "class", "confidence", "probabilities", "latency_ms", "model_version", "threshold", "roi",
@@ -80,6 +82,26 @@ def test_predict_ok_is_stored_and_served(ckpt: Path) -> None:
         img = c.get("/api/cv/image/pot1")
         assert img.content == data and img.headers["content-type"] == "image/jpeg"
         assert upload(c, encode(noise(seed=1), "PNG"), ctype="image/png").status_code == 200
+
+
+def multipart_body(jpg: bytes, plant_id: str, boundary: str) -> bytes:
+    """A hand-built multipart body as a microcontroller HTTP client sends it (no library framing)."""
+    head = (f"--{boundary}\r\n"
+            "Content-Disposition: form-data; name=\"plant_id\"\r\n\r\n"
+            f"{plant_id}\r\n--{boundary}\r\n"
+            "Content-Disposition: form-data; name=\"image\"; filename=\"capture.jpg\"\r\n"
+            "Content-Type: image/jpeg\r\n\r\n").encode()
+    return head + jpg + f"\r\n--{boundary}--\r\n".encode()
+
+
+def test_hand_built_multipart_request_is_accepted(ckpt: Path) -> None:
+    jpg = encode(noise(800, 600))  # SVGA camera frame
+    boundary = "----smartagri3fa9c01"
+    with client(predictor(ckpt), api_key="k") as c:
+        r = c.post("/api/cv/predict", content=multipart_body(jpg, "pot1", boundary),
+                   headers={"Content-Type": f"multipart/form-data; boundary={boundary}", "X-API-Key": "k"})
+        assert r.status_code == 200, r.text
+        assert r.json()["plant_id"] == "pot1" and c.get("/api/cv/image/pot1").content == jpg
 
 
 def test_low_confidence_returns_unknown_with_probabilities(ckpt: Path) -> None:
@@ -165,42 +187,6 @@ def test_cv_code_has_no_actuator_path() -> None:
     assert hits == []
     app = create_app(predictor=object(), api_key="")  # routes only; predictor unused
     assert not [r.path for r in app.routes if "pump" in getattr(r, "path", "")]
-
-
-# ----------------------------------------------------------------------------- pure rules
-
-
-NOW = dt.datetime(2026, 1, 1, 12, tzinfo=dt.timezone.utc)
-SOIL = {"dry_below_pct": 30, "sensor_max_age_s": 600}
-
-
-def reading(pct: float, age: float = 0) -> iot_rules.SensorReading:
-    return iot_rules.SensorReading("p", pct, 25.0, 60.0, NOW - dt.timedelta(seconds=age))
-
-
-@pytest.mark.parametrize("cv,soil,code,level", [
-    ({"status": "ok", "class": "healthy"}, "dry", "dry_soil", "info"),
-    ({"status": "ok", "class": "stressed"}, "dry", "stress_dry_soil", "warning"),
-    ({"status": "ok", "class": "stressed"}, "ok", "stress_check_cause", "warning"),
-    ({"status": "ok", "class": "healthy"}, "ok", "ok", "none"),
-    ({"status": "uncertain", "class": "unknown"}, "dry", "cv_uncertain", "info"),
-    ({"status": "ok", "class": "stressed"}, "unknown", "stress_sensor_unknown", "warning"),
-    (None, "ok", "no_recent_cv", "info"),
-])
-def test_prd_decision_table(cv: dict | None, soil: str, code: str, level: str) -> None:
-    a = iot_rules.cv_alert(cv, soil)
-    assert (a["code"], a["level"]) == (code, level)
-    assert "thiếu nước" not in a["message"] or "không đồng nghĩa" in a["message"]
-
-
-def test_soil_rules_and_staleness() -> None:
-    assert iot_rules.irrigation_advice(reading(20), NOW, SOIL)["watering_by_sensor_rule"] is True
-    assert iot_rules.irrigation_advice(reading(45), NOW, SOIL)["watering_by_sensor_rule"] is False
-    stale = iot_rules.irrigation_advice(reading(5, age=601), NOW, SOIL)
-    assert stale["soil_state"] == "unknown" and stale["watering_by_sensor_rule"] is False
-    assert iot_rules.irrigation_advice(None, NOW, SOIL)["soil_state"] == "unknown"
-    old_cv = {"status": "ok", "class": "stressed", "timestamp": (NOW - dt.timedelta(hours=2)).isoformat()}
-    assert iot_rules.fresh_cv(old_cv, NOW, {"max_age_s": 3600}) is None
 
 
 # ----------------------------------------------------------------------------- predictor details

@@ -16,6 +16,7 @@ Hệ thống chăm sóc cây trồng thông minh: ESP32 đo độ ẩm đất, n
 - [Cài đặt ESP32-CAM, Cloudinary và MQTT](firmware/README.md): cài đặt và chạy từng bước.
 - [Chi tiết firmware ESP32-CAM](firmware/esp32cam/README.md): cấu trúc mã nguồn, hàng đợi trên thẻ, thử bằng Postman và kiểm tra.
 - [API contract](docs/API.md): endpoint, payload, mã lỗi, bảng cảnh báo, gợi ý firmware.
+- [Raspberry Pi 4](docs/PI4.md): cài đặt, test, benchmark, chạy API trên Pi (ONNX Runtime).
 
 ## Trạng thái
 
@@ -25,11 +26,12 @@ Hệ thống chăm sóc cây trồng thông minh: ESP32 đo độ ẩm đất, n
 | P1 dataset AGM-HS | Xong: 5.892 ảnh sau dedup, split 4.125 / 889 / 878 — [audit](reports/cv/data-audit.md) |
 | P2 train | Xong: best epoch 4/8 (early stop), val macro F1 0,881, acc 0,890 — [training-summary](reports/cv/training/training-summary.json) |
 | P3 evaluate | AGM-HS test xong: **acc 0,860, macro F1 0,850** — [biểu đồ + bảng số](reports/cv/figures/README.md). Ảnh ESP32-CAM thật: **chưa có**, chưa kiểm chứng domain camera |
-| P4 API + IoT | Xong ở mức demo: FastAPI + dashboard + mock ESP32/ESP32-CAM ([API](docs/API.md)). Chưa có firmware, chưa thử với phần cứng thật |
+| P4 API + IoT | Xong ở mức demo: FastAPI + dashboard + mock ESP32/ESP32-CAM ([API](docs/API.md)). Firmware ESP32-CAM của nhóm gửi ảnh qua Cloudinary + MQTT ([firmware/README.md](firmware/README.md)); backend chưa nhận link ảnh từ MQTT nên camera thật chưa nối được vào CV API |
+| P5 Raspberry Pi 4 | Phần laptop xong: ONNX export, parity PASS, backend ONNX không cần torch, đã kiểm trong venv giả lập Pi. **Chưa chạy trên Pi thật** — làm theo [docs/PI4.md](docs/PI4.md) |
 
 ## Cấu trúc
 ```text
-src/cv/              # config, check_env, download, prepare, preprocess, model, metrics, data, train, evaluate, figures, predict
+src/cv/              # config, check_env, download, prepare, preprocess(_np), model, metrics, data, train, evaluate, figures, predict, export_onnx, benchmark
 backend/             # FastAPI app, iot_rules (bảng quyết định PRD §4), store (RAM), mock_device
 frontend/index.html  # dashboard
 configs/iot.yaml     # ngưỡng đất (tạm, cần hiệu chuẩn), độ tươi dữ liệu, giới hạn
@@ -68,6 +70,11 @@ VIRTUAL_ENV=.venv uv pip sync requirements-lock.txt --index-strategy unsafe-best
 .venv/bin/uvicorn backend.app:app --host 0.0.0.0 --port 8000      # dashboard: http://127.0.0.1:8000
 .venv/bin/python -m backend.mock_device --plant-id pot1 --count 20  # terminal khác: cảm biến + ảnh test
 .venv/bin/python -m backend.mock_device --plant-id pot3 --count 200 --concurrency 4 --no-sensors  # đo tải
+
+# P5: export ONNX + parity (laptop), benchmark (laptop hoặc Pi), API dùng ONNX Runtime
+.venv/bin/python -m src.cv.export_onnx --config configs/cv.yaml
+.venv/bin/python -m src.cv.benchmark --config configs/cv.yaml --backend onnx
+SMARTAGRI_INFERENCE_BACKEND=onnx .venv/bin/uvicorn backend.app:app --host 0.0.0.0 --port 8000
 
 # Tests
 .venv/bin/python -m pytest -q

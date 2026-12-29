@@ -1,0 +1,16 @@
+# Raspberry Pi 4 (Raspberry Pi OS 64-bit / aarch64, Python 3.11 or 3.13): inference with ONNX Runtime,
+# API + dashboard, data download/prepare and tests. No torch: the model comes as model.onnx exported
+# on the training machine (python -m src.cv.export_onnx). Versions = the laptop lock; every binary
+# package below has an official aarch64 wheel on PyPI for cp311 and cp313 (checked 2026-12-29).
+# Install: python3 -m venv .venv && .venv/bin/pip install -r requirements-pi.txt
+numpy==2.4.6
+pillow==13.0.0
+pyyaml==6.0.4
+onnxruntime==1.32.0
+fastapi==0.168.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+httpx==0.29.0
+pyarrow==26.0.1
+huggingface_hub==2.7.0
+pytest==9.2.0

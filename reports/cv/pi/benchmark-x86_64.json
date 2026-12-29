@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "generated_at_utc": "2026-12-29T04:27:11Z",
+  "device": {
+    "board": null,
+    "machine": "x86_64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "cores": 16,
+    "ram_gib": 15.2,
+    "os": "Ubuntu 24.04.5 LTS",
+    "kernel": "7.0.0-44-generic",
+    "python": "3.11.17"
+  },
+  "backend": "onnx",
+  "engine": "cpu (onnxruntime 1.32.0, threads=auto)",
+  "packages": {
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "onnxruntime": "1.32.0"
+  },
+  "model_version": "agm-hs-mobilenetv3-small-v1",
+  "agreement": {
+    "reference": "reports/cv/pi/onnx_reference_test.csv (ONNX Runtime, laptop CPU)",
+    "n": 878,
+    "class_flips": 0,
+    "flipped_ids": [],
+    "ambiguous_flips_tolerated": 0,
+    "max_abs_prob_diff": 5e-05,
+    "tolerance": {
+      "max_abs_prob_diff": 0.001,
+      "ambiguous_below": 0.51
+    },
+    "class_flips_vs_p3_gpu": 0
+  },
+  "latency_ms": {
+    "n": 300,
+    "median": 2.26,
+    "p95": 2.42,
+    "mean": 2.28,
+    "max": 2.72,
+    "images": "AGM-HS test JPEGs (120x120)",
+    "includes": "jpeg decode + ROI + quality check + preprocessing + model (Predictor.latency_ms)"
+  },
+  "latency_ms_camera_size": {
+    "n": 100,
+    "median": 6.3,
+    "p95": 7.18,
+    "mean": 6.43,
+    "max": 8.05,
+    "images": "AGM-HS test images upscaled to 800x600 JPEG (decode cost of an ESP32-CAM SVGA frame; timing only)"
+  },
+  "cpu_temp_c": {
+    "start": 41.0,
+    "end": 55.0
+  },
+  "throttled": null
+}
